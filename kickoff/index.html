@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听不懂，就让 AI 重新讲 · 自由学习</title>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你可以自己决定怎样学习 · 自由学习</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#172d39;font:30px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;overflow:hidden;--green:#006f65;--red:#ba452b}
 #stage{width:1280px;height:720px;position:absolute;top:50%;left:50%;transform-origin:center;padding:0 64px}
@@ -7,57 +7,41 @@ header,footer{display:flex;align-items:center;gap:24px;height:80px;font-size:20p
 main{height:564px;display:flex;flex-direction:column;justify-content:center;gap:25px;cursor:pointer}h1,h2,p{margin:0}h1,h2,.serif{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.4}h1{font-size:74px}h2{font-size:49px}em{font-style:normal;color:var(--red)}b{color:var(--green)}small{display:block;color:#51665f;font-size:21px}section{display:flex;align-items:center;justify-content:space-between;gap:36px}article{flex:1}aside{color:#52625e;font-size:24px}blockquote{margin:0;padding:16px 28px;border-left:5px solid var(--green);background:#eaf0e9;font-size:32px;line-height:1.75}mark{background:#f8dfab;color:inherit} .math{font:italic 44px Georgia,serif}.det{display:inline-grid;grid-template-columns:auto auto;gap:8px 24px;border-inline:3px solid;padding:4px 18px;vertical-align:middle;font:normal 44px/1.1 Georgia,serif;margin-right:20px}.center{text-align:center}.center>*{margin:19px auto}.question{font-size:35px;font-weight:600}.paper{padding:22px 34px;background:white;box-shadow:0 5px 20px #273a3510;line-height:1.65;font-size:24px}.paper strong{display:block}.ink{font-size:38px;color:var(--green)}svg{display:block;flex-shrink:0}svg text{font:25px system-ui,sans-serif;fill:#172d39;text-anchor:middle}
 dialog{border:0;border-radius:16px;background:white;color:inherit;width:min(720px,90vw);max-height:85dvh;padding:28px;font:21px/1.8 system-ui;overflow:auto}dialog::backdrop{background:#102528ae}dialog button{float:right}dialog p{white-space:pre-line;margin-top:18px}.fade{animation:appear .32s ease-out}@keyframes appear{from{opacity:.2;transform:translateY(7px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<div id="stage"><header><strong>自由学习</strong> / 第一章　听不懂，就让 AI 重新讲<button id="notes">讲稿　N</button></header>
+<div id="stage"><header><strong>自由学习</strong> / 第一章　你可以自己决定怎样学习<button id="notes">讲稿　N</button></header>
 <main></main><footer><span id="count"></span><div id="track"><div id="bar"></div></div><span id="step"></span><button id="prev">← 上一步</button><button id="next"></button></footer></div>
 <dialog><button id="close">关闭 ×</button><b id="name"></b><p id="speech"></p><small id="cue"></small></dialog>
 <script>
 const $=id=>document.getElementById(id),main=document.querySelector('main'),dlg=document.querySelector('dialog');
-const det=(v='3 1 1 2')=>'<span class="det">'+v.split(' ').map(x=>'<span>'+x+'</span>').join('')+'</span>';
-const col=(a,b)=>'<section><article>'+a+'</article>'+b+'</section>';
-const center=a=>'<div class="center">'+a+'</div>';
-const quote=s=>'<blockquote>'+s+'</blockquote>';
-const green='#006f65',red='#ba452b';
-function diagram(n){
- let flip=n>=4,rev=n===5;
- let a='<svg width="560" height="426" viewBox="0 0 560 426" role="img" aria-label="'+(flip?'同一个单位正方形，交换两条边的先后顺序':'两向量围成的平行四边形与外接矩形')+'">';
- const line=(x,y,u,v,c='#cfd9d3',w=1)=>a+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>';
- const label=(x,y,t)=>a+='<text x="'+x+'" y="'+y+'">'+t+'</text>';
- const arrow=(x,y,u,v,c)=>{line(x,y,u,v,c,6);let t=Math.atan2(v-y,u-x);for(let d of [-.48,.48])line(u,v,u-19*Math.cos(t+d),v-19*Math.sin(t+d),c,6)};
- if(!flip){
- for(let x=80;x<=480;x+=100)line(x,50,x,350);for(let y=50;y<=350;y+=100)line(80,y,480,y);
- if(n>=2)a+='<path d="M80 350H380V250ZM180 150V50H480Z" fill="#efd79f"/><path d="M80 350V150H180ZM380 250H480V50Z" fill="#eeb4a2"/><path d="M80 50h100v100H80ZM380 250h100v100H380Z" fill="#d6d6e6"/>';
- if(n>=1)a+='<path d="M80 350L380 250L480 50L180 150Z" fill="#008d7926" stroke="#006f65" stroke-width="3"/>';
- arrow(80,350,380,250,green);arrow(80,350,180,150,red);
- label(60,380,'O');label(444,279,'(3, 1)');label(127,137,'(1, 2)');if(n)label(477,35,'(4, 3)');
- if(n>=2){for(let [x,y,t] of [[123,222,'1'],[446,191,'1'],[308,328,'1.5'],[251,89,'1.5'],[130,86,'1'],[432,325,'1']])label(x,y,t)}
- if(n>=1)label(280,211,n===3?'S = 5':'S = ?');
- }else{
- a+='<path d="M120 355V55H420V355Z" fill="#008d791c" stroke="#8ea79e" stroke-width="3"/>';
- arrow(120,355,420,355,rev?red:green);arrow(120,355,120,55,rev?green:red);
- label(280,396,rev?'② (1, 0)':'① (1, 0)');label(124,38,rev?'① (0, 1)':'② (0, 1)');label(300,173,'面积 = 1');
- a+='<path d="M220 355 A100 100 0 0 0 120 255" stroke="#243747" fill="none" stroke-width="4"/>';
- a+='<path fill="#243747" d="'+(rev?'M220 355l-10 -18h20Z':'M120 255l18 -9v18Z')+'"/>';label(322,276,rev?'顺时针':'逆时针')
- }return a+'</svg>'
+const pages=[["交完了作业，我学到了什么？","回想一下上周。上课跟着课表走，课后把老师布置的题做完，期末按考试范围复习。要是有一步没听懂，可下节课已经讲到别处了，你一般会怎么办？\n\n同一堂课，有人觉得太快，有人早就会了，还有人算完了题，却不知道为什么要算。交作业的时间是统一的，大家的疑问却很不一样。\n\n现在，AI 甚至可以帮我们完成原来要花很长时间才能交出的成果。给它一张照片，它能重建物体的三维形状。给它一个生物学现象，它可以提出几种有待检验的解释。数学里大家已经听过不少解题的例子。最近 OpenAI 还发布了《算术张量几何》预印本，尝试用新的框架组织问题。说 AI 只能照着已有步骤执行，已经很难概括这些工作了。\n\n那我想请大家想一想，假如一份作业交上去的结果完全相同，你希望做完以后，自己多了什么能力？\n\n期末要独立计算，该练的当然要练。可我自己越来越愿意把时间花在理解为什么这样算、证明的关键一步从哪里来。有时我先想证明思路，让 AI 沿着它推一遍，指出还缺哪些理由。学完线性代数，几年以后我尤其想留下的，是遇到复杂问题时会想到把它拆开，先研究简单的部分。你们的答案可能和我不同。","先问课堂经历，再展开跨领域例子，最后把两个问题交给听众。"],["同一门课，可以走不同的路","我们准备给大家一张学习路线图。它会告诉你主干在哪里，接下来大致要用什么。大家不必在每一站停留同样久。\n\n比如刚上大一，第一次学行列式。有同学会算了，还是不知道这个数有什么用。只发“行列式”，AI 给了定义、性质和算法，最后还说可以帮忙算。可这位同学已经会算了。\n\n以前在课堂上，我们可能先想，是不是我太笨了？也可能是讲的人刚好跳过了你需要的那一步。AI 没有让你照单全收的权威。听不懂就让它重讲，不用担心耽误全班的时间。看看另一种问法。\n\n这次回答用上了高中向量，画出了平行四边形。真正改变讲解方向的，是你告诉它自己会什么，哪里还说不通。你也可以直接说“第一句就没懂”，或者提出自己的猜想，请它找反例。AI 也会出错，有疑问就让它拿出依据。\n\n如果已经能继续下一步，先往下走。以后做题、自己整理体系时，再回来把它练熟。已经学过一遍、主要想复习的同学，可以直接来听体系讲解。\n\n这就是我们想尝试的第一步。可如果每个知识点都能请 AI 单独讲明白，我们为什么还要聚在一起讲体系？","先看主干，再对照两种问法，随后回到路线图。行列式只用来说明路径怎样改变。"]];
+const ink='#163746',g='#00776e',r='#b54529',m='#596d74',p='#acc2bc';
+const T=(x,y,s,b=25,c=ink,w=500)=>'<text x="'+x+'" y="'+y+'" style="font-size:'+b+'px;fill:'+c+';font-weight:'+w+';text-anchor:start">'+s+'</text>';
+const L=(d,c=g,w=4)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const D=(x,y,c=g)=>'<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+c+'"/>';
+const scene=(n,a)=>'<svg viewBox="0 0 1152 554" width="1152" height="554" role="img" aria-label="'+pages[n][0]+'">'+T(10,61,pages[n][0],49,ink,700)+a+'</svg>';
+function first(j){
+ let a=L('M32 129H1100',p)+['跟课','做题','交作业','准备考试'].map((v,b)=>D(42+b*315,129,ink)+T(24+b*315,174,v,25)).join('');
+ if(!j)return scene(0,a+T(28,278,'“这一步怎么来的？”',34,g)+T(375,343,'“我已经会了。”',34,m)+T(650,409,'“算出来有什么用？”',34,r)+T(25,520,'同一堂课，谁来决定下一步讲什么？',34,ink,700));
+ a+=L('M678 193V212H30',r,2)+T(27,259,'从完成任务到提出新想法，AI 已经参与了哪些工作？',29,r,600);
+ a+=L('M28 315l40 -18 40 18v52l-40 18 -40 -18ZM28 315l40 18 40 -18M68 333v52M28 341l40 18 40 -18M48 306l40 18v52');
+ a+=L('M393 340H427Q440 340 462 305M427 340H462M427 340Q440 340 462 375')+D(393,340)+D(462,305,r)+D(462,340)+D(462,375);
+ a+=L('M783 381L814 301 855 358ZM783 381L814 343 814 301M814 343L855 358')+D(783,381)+D(814,301)+D(855,358)+D(814,343,r);
+ [['重建三维物体','从一张照片推断形状'],['提出生物学假说','为同一现象寻找解释'],['探索数学新框架','算术张量几何 · 预印本']].forEach(([t,s],b)=>{a+=T(130+b*375,337,t,27,ink,700)+T(130+b*375,375,s,21,m)});
+ return scene(0,a+L('M26 435H1125',p,2)+(j===1?T(28,509,'如果 AI 也能做出这份作业，你希望自己学会什么？',35,g,700):T(27,507,'期末要我独立完成什么？',31,m,600)+T(540,507,'几年以后，我希望自己还会什么？',34,g,700)))
 }
-const pages=[
-["这个 5 是什么？","假如这周刚上线性代数，第一道作业是个二阶行列式。主对角线相乘，减掉另外两个数的乘积。五，答案对了。\n\n这时候室友探过头来问，算出来这个五，是什么东西？你会怎么回答？","先让大家心算，再显示问题。等几个回答。"],["我已经会算了","假如你打开对话框，输入三个字，行列式。来看看真实的回答。第一句，方阵，标量函数。你可能连这两个词都没见过。往下滑，还有一长串性质、各种算法。\n\n最后一句倒是读懂了。可是，我会算啊。要是你，你会把窗口关了，还是再回一句？","按三次依次展示回答开头、中间和结尾。原回答有删节。"],["第一句我就没听懂","以前上课，老师说“这一步很显然”，接着就写下一行了。你可能还在想，怎么就我没看出来？其实你不知道旁边的人看懂了没有。也很可能是老师刚好跳过了你需要的那一步。\n\n当着全班的面，尤其老师已经讲过两遍，再问一次确实需要勇气。我们可以先找 AI 练习。它不给你打分，也没有一屋子同学在等你。它写了一整屏，你照样可以说，停，第一句我就没懂。","留几秒让听众读完。"],["只说没看懂，行吗？","当然行。这是第一种问法。它确实在努力讲得通俗一些。可如果你们课本第一章就讲行列式，现在连矩阵都还没学，‘矩阵代表的变换’又得怎么理解？\n\n你可以直接问它这个词。也可以告诉它，你们这周到底学到了哪儿。","先读提问，再揭示原回答。请大家找出自己还没学过的词。"],["把自己的困难说出来","再看另一次测试。这段话里没有什么特殊指令。前半句告诉它，怎么算我已经会了，别再教我交叉相乘。后半句告诉它，我有高中学过的知识可以用，而且我想看图。\n\n这回它真的从高中向量点积讲起了。推导还是有点长。大家如果只想先看一个例子，完全可以让它在这儿停一下。","点按标出原问中的几句话，再显示回答节选。两种问法为分别展示的实测片段。"],["在纸上找到这个 5","我们把它的示意图重新画一下。先看第一列，从原点往右三格，往上一格。第二列是右一格，往上两格。平移两条边，补成一个平行四边形。\n\n假如你怀疑面积真有五格吗，我们就自己验一遍。外面的长方形有十二格。黄色两个三角形合起来三格，橙色两个合起来两格，还有两个灰色的小方格。剩下的正好五格。\n\n这只验了一道题。想知道为什么一般都成立，还可以回头看刚才的向量证明。","先猜第四个顶点。分步显示补边、割补、结果。"],["我的理解对吗？","接着看真实对话。这里最有用的几个字是‘我大概理解了，所以……’。哪怕后面那句话有点问题，也值得先把自己的理解说出来。\n\n你看，前面那一大段回答里，其实有三个字特别关键。","先请听众猜漏了哪三个字，再显示原回答。"],["同一个正方形，为什么会变号？","用回答里的例子。第一列朝右，第二列朝上。看从第一支箭头转到第二支的小转角，是逆时针。现在交换两列。图形占的地方没变，可转向变成了顺时针。\n\n原来面积都是一，正负号还记下了两支箭头的顺序。","先遮住第二种情况，请大家预测。绿色始终代表第一列。"],["听懂了，也可以问凭什么","这是后面的一次追问。前面其实已经有一段证明了，可 AI 讲过，不等于你跟上了。再问一遍，它把原来的一行拆开，先讲底和高，再讲怎样把角消掉。\n\nAI 也会出错。你可以请它说出依据，再用自己熟悉的方法验一验。讲得太长就要短句，太抽象就请它画图、打比方，换了几种讲法还不通，也可以换个 AI。","显示第四次提问中的一句原话。留半分钟，请大家给最近一次没看懂的回答补一句追问。"],["学到哪里可以先停？","假如下一道题让你解释，交换两列之后为什么变号。现在需要先把范德蒙德行列式也学完吗？\n\n我们会给大家一张路线图，告诉你接下来会用到什么。第一遍先抓住主干，学到能接着走就好。以后做题、听体系讲解、自己整理，还会回来用很多次。再花半小时之前，可以想想这半小时能帮你解决哪个问题。","先让听众选，再点按揭示判断标准。"],["下一次，试着多问一句","刚才你让讲解停在了自己卡住的地方，选择用什么知识、用什么图来理解，还决定了什么时候可以继续。这就是学习主动权。\n\n不过，如果一开始就错过了‘平行四边形面积’这句话，我们怎么会想到把行列式画出来呢？接下来，我们要谈谈一个人怎样发现这些联系。","第一章结束。留出讨论时间。"]];
-const views=[
-[2,j=>center('<small>线性代数　/　第一周的作业</small><div class="math">'+det()+' = 3 × 2 − 1 × 1 = <em>5</em></div><h1>'+(j?'这个 <em>5</em> 到底是什么？':'这道题，你会算吗？')+'</h1>')],
-[4,j=>'<small>真实对话节选　·　DeepSeek 实测　/　国内网络环境</small>'+quote('行列式')+[
-'<aside>如果只发这三个字，你猜会收到什么？</aside>',
-'<div class="paper"><strong>行列式（determinant）</strong>是定义在方阵上的一个标量函数，记作 det A 或 |A|。它只对方阵有意义。<strong>1. 基本定义</strong>二阶行列式：　'+det('a b c d')+' = ad − bc　…</div>',
-'<div class="paper"><strong>2. 几何意义</strong>二阶行列式的绝对值表示两个向量张成的平行四边形面积。<strong>3. 常用性质</strong>…　det(AB) = det A det B　…<strong>4. 常见计算方法</strong>…　范德蒙德行列式　…<strong>5. 一个重要结论</strong>…</div>',
-'<div class="paper">如果你有具体的行列式题目，可以把题目发出来，我可以帮你一步步计算。</div><h2 class="center">可是，<em>我会算啊。</em></h2>'][j]],
-[1,()=>center('<h1>听不懂，先当作 AI 没讲清楚。<br><em>别急着怀疑自己。</em></h1>')],
-[2,j=>'<h2>只说“没看懂”，行吗？</h2>'+quote('没看懂，能不能说得通俗一点？我刚上大一。')+(j?'<p>给一个方阵配一个数。这个数能告诉你：这个<mark>矩阵代表的变换</mark>，把面积/体积放大了多少倍；以及这个矩阵能不能“倒回去”。</p><b>要是我们还没学矩阵呢？</b>':'<small>第一种问法　·　真实对话</small>')],
-[3,j=>'<h2>告诉它，自己卡在哪一步。</h2>'+quote(['我知道二阶行列式怎么算了','，但不知道','为什么要这样算','，这个东西到底有什么用？能不能用','高中学过的知识','给我讲讲？','最好画个图。'].map((s,i)=>j&&i%2===0?'<mark>'+s+'</mark>':s).join(''))+(j===2?'<small>据回答整理　/　用高中向量知识证明“为什么是 ad−bc”</small><div class="math">S² = |u|² |v|² − (u · v)² = (ad − bc)²</div>':j?'<b>会什么，哪里不明白，想让它怎么讲。</b>':'<small>第二种问法　·　真实对话</small>')],
-[4,j=>col('<small>讲者重绘　/　每格面积为 1</small><h2>在图里找到那个 5</h2><br>'+det()+' = 5<br><br>'+['每一列，画成一支箭头。','平移两条边，补成平行四边形。','从 12 格中减去<br>两对三角形和两个小方格。','<span class="ink">12 − 3 − 2 − 2 = 5</span>'][j],diagram(j))],
-[2,j=>'<small>真实追问</small>'+quote('我大概理解了，所以行列式就是平行四边形的面积？但是面积不是应该非负吗？为什么行列式可以是负数？')+(j?'<p>行列式的<mark>绝对值</mark>是面积；行列式本身是“有向面积”。</p>':'<h2>这里，漏掉了哪三个字？</h2>')],
-[2,j=>col('<small>据对话重绘　/　绿色为第一列</small><h2>同一个正方形，<br>为什么会变号？</h2><br>'+det(j?'0 1 1 0':'1 0 0 1')+' = '+(j?'−1':'+1')+'<br><br><b>'+(j?'交换两列，转向反了。':'从第一支箭头转向第二支。')+'</b>',diagram(4+j))],
-[1,()=>'<h2>听懂了，也可以问“凭什么”。</h2><small>真实追问节选</small>'+quote('能不能不用行列式本身的知识，证明给我看？')+'<p>AI 也会出错。让它说明依据，再用你会的办法验一遍。</p>'],
-[2,j=>'<small>下一道练习　/　解释交换两列后行列式为什么变号</small><h2>现在要学完这整份回答吗？</h2><p><b>二阶行列式　　有向面积　　交换两列</b></p><aside>按行展开　　　范德蒙德行列式　　　特征值法</aside>'+(j?'<p class="question">第一遍先把主干接起来，<em>学到能往下走。</em></p>':'')],
-[1,()=>center('<small>第一章　/　自主学习</small><h1>下一次，试着<em>多问一句。</em></h1><p>想起最近一次没听懂的解释，你会怎样接着问？</p>')]
-];
+function second(j){
+ let a=L('M48 342H1101',p,5);
+ if(j===0)a+=T(24,172,'我们提供一张学习路线图。',36,g,700)+T(24,232,'你可以决定在哪儿停下来，想听怎样的解释。',29);
+ if(j===1||j===2){
+ a+=T(24,121,'真实对话节选   /   DeepSeek 实测',21,m)+T(24,186,j===1?'“行列式”':'“我知道二阶行列式怎么算了，但不知道为什么要这样算，这个东西到底有什么用？',26,ink,600);
+ if(j===2)a+=T(36,231,'能不能用高中学过的知识给我讲讲？最好画个图。”',27,g,700);
+ a+=L('M322 326V281H25',g,2)+T(26,485,j===1?'“如果你有具体的行列式题目，可以把题目发出来，我可以帮你一步步计算。”':'这次，回答从高中向量和面积讲起。',26,m)+T(26,537,j===1?'可是，我已经会算了。':'听不懂，就让 AI 重新讲。',32,r,700)
+ }
+ if(j>=3)a+=L('M48 342H322C406 342 370 222 476 222H664C759 222 711 342 821 342H1101',g,6)+T(26,186,'“我会算，',26,r,600)+T(26,228,'可这个数表示什么？”',26,r,600)+T(424,185,'回到高中向量，画一画',26,g,700)+D(555,222)+L('M822 233H981L1044 134H885ZM822 233L885 134M822 233H981',g,4)+T(887,194,'面积',26)+T(816,274,'据对话重绘',18,m);
+ if(j===4)a+=L('M820 404Q573 493 322 404l16 21M322 404l28 -4',m,3)+T(391,488,'在应用和整理中回头再看',24,m);
+ ['出发','行列式','继续主干','体系讲解'].forEach((s,b)=>{let x=[48,322,821,1046][b];a+=D(x,342,b===1?r:g)+T(x-s.length*13,390,s,26)});
+ return scene(1,a+(j===0?T(24,510,'已经学过一遍？可以直接从体系讲解开始。',28,m):j===3?T(25,499,'第一遍，学到能往下走。',34,g,700):j===4?T(25,537,'每个知识点都听懂了，就能理解一门学科了吗？',32,ink,700):''))
+}
+const views=[[3,first],[5,second]];
 let i=0,j=0;
 function render(){
  let [size,view]=views[i];main.innerHTML=view(j);$('count').textContent=String(i+1).padStart(2,'0')+' / '+pages.length;
