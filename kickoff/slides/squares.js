@@ -74,39 +74,26 @@ function motion(ms){
   }
   paint(html,'三份三角形分别旋转后叠加。');
 }
-let frame,phase='initial';
-const captions={initial:'播放旋转叠加',playing:'演示中…',nine:'推导一般公式',general:'↻ 重新播放'};
-function setPhase(value){
-  phase=value;
-  el('play').textContent=captions[value];
-  el('play').disabled=value==='playing';
-}
+let frame,playing=false;
 function run(){
-  setPhase('playing');answer.innerHTML='';
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  playing=true;
   const start=performance.now();
   function tick(now){
-    const ms=now-start+(reduced?4200:0);
+    const ms=now-start;
     if(ms<4200)motion(ms);
     else if(ms<6000){if(!svg.querySelector('.value'))sums()}
-    else {nines();setPhase('nine');return}
+    else {nines();playing=false;return}
     frame=requestAnimationFrame(tick);
   }
-  // Replaying from general form must not retain the annotated diagram.
-  startTriangle();answer.innerHTML='';
   frame=requestAnimationFrame(tick);
 }
 const page=el('squares');
 page.draw=(step,animate)=>{
-  cancelAnimationFrame(frame);
-  page.querySelector('[data-action=prev]').textContent=step?'← 上一步':'← 上一页';
-  page.querySelector('[data-action=next]').textContent=step===2?'下一页 →':'下一步 →';
+  cancelAnimationFrame(frame);playing=false;
   answer.innerHTML='';
   if(step===1 && animate){ run(); return }
   [startTriangle,nines,generalize][step]();
-  setPhase(['initial','nine','general'][step]);
 };
-page.finish=()=>{if(phase==='playing'){page.draw(1,false);return true}};
-el('play').onclick=()=>phase==='general'?Reveal.navigateFragment(0):Reveal.next();
+page.finish=()=>{if(playing){page.draw(1,false);return true}};
 page.draw(0,false);
 })();

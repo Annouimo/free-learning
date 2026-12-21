@@ -9,13 +9,12 @@
 </head><body><div class="reveal"><div class="slides"><section id="cover" class="cover">
 <div class="page">
 <div class="poster"><small>启动会</small><h1>自由学习</h1><p>从知识探索到知识重构</p></div>
-<button data-action="start">进入放映　→</button>
 </div>
 </section>
 
 <section id="story" class="intro">
 <div class="page">
-<header><div><b>自由学习</b>启动会　 /　第一部分</div><div>01 / 02</div></header><div>
+<div>
 <h1>大家都在点头，只有我没听懂？</h1>
 <img src="class.webp" alt="同一个学生在教室里听课，回宿舍对着电脑提问，最后在灯下翻书。">
 <div class="story">
@@ -24,13 +23,13 @@
 <div><h2>翻了半天书，终于懂了</h2><p>可后来，听另一位老师讲同一个问题，我几乎一下就听明白了。那天在教室里，我到底卡在哪儿了？</p></div>
 </div>
 <aside><strong>听不懂，先别急着怀疑自己的理解能力。</strong>　同一个问题，换一种讲法，会有多大差别？</aside>
-</div><footer><span>数学真的有那么难吗？</span><div><button data-action="prev">← 上一页</button> <button data-action="next">下一页 →</button></div></footer>
+</div>
 </div>
 </section>
 
 <section id="squares" class="intro">
 <div class="page">
-<header><div><b>自由学习</b>启动会　 /　第一部分</div><div>02 / 02</div></header><div id="math">
+<div id="math">
 <div class="row"><h1>这个公式是怎么想出来的？</h1>
 <div class="formula"><span data-tex>1^2+2^2+\cdots+n^2=\dfrac{n(n+1)(2n+1)}6</span></div></div>
 <div class="columns">
@@ -50,7 +49,7 @@
 <p>故对一切正整数 n，原式成立。　□</p>
 </div>
 <div class="explore">
-<div class="row"><h2>从高斯配对到三角形叠加</h2><button id="play">↻ 播放旋转叠加</button></div>
+<div class="row"><h2>从高斯配对到三角形叠加</h2></div>
 <div class="gauss">
 <span class="caption">倒序配对</span>
 <div class="pairs" aria-label="一到四倒序配对，每列和为五"><span>1</span><span>2</span><span>3</span><span>4</span><span>4</span><span>3</span><span>2</span><span>1</span><b>5</b><b>5</b><b>5</b><b>5</b></div>
@@ -60,14 +59,13 @@
 <div id="answer" class="formula result" aria-live="polite"></div>
 </div></div>
 <aside><strong>我们学会了<span class="green">如何证明一个公式</span>，却很少有人告诉我们，<span class="red">这个公式是怎么想出来的。</span></strong></aside>
-</div><footer><span>数学真的有那么难吗？</span><div><button data-action="prev">← 上一页</button> <button data-action="next">下一页 →</button></div></footer>
+</div>
 <i class="fragment marker"></i><i class="fragment marker"></i>
 </div>
 </section>
 
 <section id="ai" class="ai">
 <div class="page">
-<header><div><b>自由学习</b>启动会　 /　第二部分</div>01 / 01</header>
 <h1>第一次没听懂，<em>下一句怎么问？</em></h1>
 <figure aria-label="从一次没有听懂的回答，转向不同的理解方式">
 <svg class="lines" viewBox="0 0 1484 524" fill="none" aria-hidden="true">
@@ -99,20 +97,17 @@
 <div class="tips">
 <div><b>说明基础</b>只用高中知识讲一遍。</div><div><b>放慢进度</b>先停一下，这一步我没跟上。</div><div><b>选择深度</b>证明先放一放，我想先懂思路。</div><div><b>提出质疑</b>这里好像不对，能验一下吗？</div>
 </div>
-<footer><span>你可以自己决定怎样学习</span><div><a data-action="prev">← 上一页</a> <a data-action="next">第三部分 →</a></div></footer>
 </div>
 </section>
 
 <template id="act-template">
-<div class="page"><div class="show"><header><div><small data-key="chapter"></small><h1 data-key="title"></h1></div><div data-key="formula"></div></header>
-<canvas width="2400" height="903" aria-label="二维线性变换示意图"></canvas>
-<footer><div><div data-key="progress"></div><div data-key="caption" aria-live="polite"></div></div>
-<nav><button data-action="prev" data-key="prev">← 上一步</button><button data-action="again" data-key="again">↻ 重播</button><button data-action="next" data-key="next">下一步 →</button></nav></footer>
+<div class="page"><div class="show"><header><h1 data-key="title"></h1><div data-key="formula"></div></header>
+<canvas width="2400" height="1080" aria-label="二维线性变换示意图"></canvas>
+<div data-key="caption" aria-live="polite"></div>
 </div></div>
 </template>
 <template id="map-template">
 <div class="page"><div class="paper">
-<div class="meta"><span><b>自由学习</b>　启动会　 /　第三部分</span><span data-key="mapStage"></span></div>
 <h1>每个知识点都听懂了，<em>然后呢？</em></h1>
 <svg data-key="map" viewBox="0 0 1484 544" role="img" aria-label="六个知识点逐步连接到线性变换">
 <defs>
@@ -134,14 +129,12 @@
 </g>
 </svg>
 <aside>学过一门课里的所有知识点，<em>就意味着学懂了这门课吗？</em></aside>
-<footer><span>听懂了，然后呢？</span><nav><button data-action="back2" data-key="back2">← 第二部分</button><button data-action="skip" data-key="skip">看总结</button><button data-action="begin" data-key="begin" class="primary">进入演示 →</button></nav></footer>
 </div></div>
 </template>
 
 <section id="comparison" class="linear">
 <div class="page">
 <div class="paper" id="closing">
-<div class="meta"><span><b>自由学习</b>　启动会　 /　第三部分</span>线性代数　·　回顾</div>
 <h1>刚才这个知识体系，<em>是谁的？</em></h1>
 <img src="learning.webp" alt="同一位学生听讲、照例题练习，最后亲自排列图解、寻找联系。">
 <div class="activities">
@@ -150,14 +143,12 @@
 <article><h2><strong>建立自己的体系</strong><em>创造与重构</em></h2><p>合上书，我能从空间压缩讲起，解释为什么通解是特解加齐次通解吗？</p></article>
 </div>
 <aside>听懂别人的体系，是在理解别人创造的成果。<em>建立自己的体系，是在亲自经历创造的过程。</em></aside>
-<footer><span>听懂了，然后呢？</span><nav><button data-action="last">← 回到结构图</button><button data-action="review">回看解集平移</button><button class="primary" data-action="join">第四部分 →</button></nav></footer>
 </div>
 </div>
 </section>
 
 <section id="plan" class="participate">
 <div class="page">
-<header><div><b>自由学习</b>启动会　 /　第四部分</div><span >01 / 02</span></header>
 <div>
 <h1>我们准备怎样<em>一起学习？</em></h1>
 <div class="cols">
@@ -195,13 +186,13 @@
 <path d="M1255 0V20Q1255 40 1235 40H1020M464 40H249Q229 40 229 20V5M218 17L229 5 240 17" fill="none" stroke="#267568" stroke-width="3"/>
 <text x="742" y="49" text-anchor="middle" fill="#155b53" font-size="28" font-weight="600">讲不清的地方，就是下一次探索的起点</text>
 </svg>
-</div><footer><span >三个阶段的分工</span><nav><button data-action="prev">← 第三部分</button><button data-action="next">怎样加入 →</button></nav></footer>
+</div>
 </div>
 </section>
 
 <section id="invitation" class="participate">
 <div class="page">
-<header><div><b>自由学习</b>启动会　 /　第四部分</div><span >02 / 02</span></header><div id="welcome">
+<div id="welcome">
 <h1>欢迎加入<em>自由学习</em></h1>
 <div class="join">
 <div class="routes">
@@ -218,7 +209,7 @@
 </div>
 </div>
 <aside>我们也在摸索怎样学得更好。<em>欢迎你来一起试，一起改。</em></aside>
-</div><footer><span >自由学习</span><nav><button data-action="prev">← 上一步</button><button data-action="home">回到封面 →</button></nav></footer>
+</div>
 </div>
 </section>
 </div></div>

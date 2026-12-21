@@ -29,8 +29,8 @@ function label(str,v,color=white,dx=0,dy=0,size=27){
  c.font='500 '+size+'px "PingFang SC","Noto Sans CJK SC",sans-serif';
  c.lineJoin='round';c.lineWidth=8;c.strokeStyle='#070d13';c.strokeText(str,x+dx,y+dy);c.fillStyle=color;c.fillText(str,x+dx,y+dy);
 }
-function plane(x=800,s=79){
- cx=x;cy=301;unit=s;
+function plane(x=800,s=88){
+ cx=x;cy=360;unit=s;
  for(let i=-17;i<=17;i++){
   const col=i===0?'#68808e':'#30404d';
   line([i,-8],[i,8],col,i===0?2:1.3);line([-17,i],[17,i],col,i===0?2:1.3);
@@ -204,13 +204,13 @@ function areaScene(t,many){
 }
 function compare(){
  for(const right of [false,true]){
-  c.save();c.beginPath();c.rect(right?815:25,0,760,338);c.clip();
-  plane(right?1195:405,50);cy=173;
+  c.save();c.beginPath();c.rect(right?815:25,0,760,410);c.clip();
+  plane(right?1195:405,61);cy=205;
   if(right){movingPlane(1);line(O,[2,2],gold,6)}
   else{grid(A);square(A);basis(A)}
-  c.restore();cy=391;
+  c.restore();cy=477;
   const rows=right?['B     det B = 0    ·    秩 1','不可逆','无解或无穷多解']:['A     det A = 3    ·    秩 2','可逆','唯一解'];
-  rows.forEach((str,j)=>label(str,O,j===0?cyan:j===2?gold:white,0,j*75,32));
+  rows.forEach((str,j)=>label(str,O,j===0?cyan:j===2?gold:white,0,j*87,35));
  }
 }
 function eigenGrid(i,t){
@@ -220,7 +220,7 @@ function eigenGrid(i,t){
  if(i===19){
   const rewind=1-ease(t/.24);
   plane();c.globalAlpha=rewind;grid(linear(rewind));c.globalAlpha=1;
-  if(u){c.fillStyle='rgba(7,13,19,'+u+')';c.fillRect(0,0,1600,602)}
+  if(u){c.fillStyle='rgba(7,13,19,'+u+')';c.fillRect(0,0,1600,720)}
   c.globalAlpha=u;
  }
  grid(R);c.globalAlpha=1;
@@ -239,8 +239,8 @@ function eigenGrid(i,t){
  }
 }
 function render(i,t){
- c.clearRect(0,0,1600,602);
- cx=800;cy=301;unit=79;
+ c.clearRect(0,0,1600,720);
+ cx=800;cy=360;unit=88;
  if(i>=19)return eigenGrid(i,t);
  if(i===18)return compare();
  plane();
@@ -351,13 +351,8 @@ function mapFrame(k,t){
  $('links').innerHTML=paths;$('nodes').innerHTML=items;
 }
 function mapPage(k){
- $('mapStage').textContent=k<=0?'线性代数　·　引入':'知识重构　·　'+k+' / 4';
  page.querySelector('h1').innerHTML=k===4?'现在，这些知识<em>联系起来了。</em>':k<0?'每个知识点都听懂了，<em>然后呢？</em>':k===0?'从哪里开始，能把它们<em>串起来？</em>':titles[k-1];
  page.querySelector('aside').textContent=notes[k+1];
- page.querySelector('footer span').textContent=k<0?'听懂了，然后呢？':k===4?'从知识探索到知识重构':'接下来　'+titles[k];
- $('begin').textContent=k<0?'换个起点 →':k===4?'继续 →':'第 '+(k+1)+' 幕 →';
- $('back2').textContent=k<0?'← 第二部分':'← 上一步';
- $('skip').hidden=k===4;
 }
 function mount(id,type,steps,preview){
  const slide=document.createElement('section');
@@ -386,12 +381,9 @@ for(let n=-5;n<=5;n++){
    mapPage(map);duration=map<0?0:1050;
   }else{
    const [,ms,caption,formula]=scenes[id];duration=ms;
-   $('chapter').textContent='自由学习　/　第三部分　　 第 '+(act+1)+' 幕　/　4';
    $('title').textContent=titles[act];
    $('formula').innerHTML=id===6||id===5?infoA:id>=8&&id<=11?infoB:formula;
    $('caption').textContent=caption;
-   $('progress').innerHTML=steps.map((_,j)=>'<i class="'+(j<=n?'on':'')+'"></i>').join('')+'　'+(n+1)+' / '+steps.length;
-   $('next').textContent=n===steps.length-1?'回看联系 →':'下一步 →';
   }
   playing=!!duration&&animate;
   const start=performance.now();

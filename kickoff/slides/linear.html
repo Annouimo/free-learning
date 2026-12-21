@@ -1,13 +1,11 @@
 <template id="act-template">
-<div class="page"><div class="show"><header><div><small data-key="chapter"></small><h1 data-key="title"></h1></div><div data-key="formula"></div></header>
-<canvas width="2400" height="903" aria-label="二维线性变换示意图"></canvas>
-<footer><div><div data-key="progress"></div><div data-key="caption" aria-live="polite"></div></div>
-<nav><button data-action="prev" data-key="prev">← 上一步</button><button data-action="again" data-key="again">↻ 重播</button><button data-action="next" data-key="next">下一步 →</button></nav></footer>
+<div class="page"><div class="show"><header><h1 data-key="title"></h1><div data-key="formula"></div></header>
+<canvas width="2400" height="1080" aria-label="二维线性变换示意图"></canvas>
+<div data-key="caption" aria-live="polite"></div>
 </div></div>
 </template>
 <template id="map-template">
 <div class="page"><div class="paper">
-<div class="meta"><span><b>自由学习</b>　启动会　 /　第三部分</span><span data-key="mapStage"></span></div>
 <h1>每个知识点都听懂了，<em>然后呢？</em></h1>
 <svg data-key="map" viewBox="0 0 1484 544" role="img" aria-label="六个知识点逐步连接到线性变换">
 <defs>
@@ -29,6 +27,5 @@
 </g>
 </svg>
 <aside>学过一门课里的所有知识点，<em>就意味着学懂了这门课吗？</em></aside>
-<footer><span>听懂了，然后呢？</span><nav><button data-action="back2" data-key="back2">← 第二部分</button><button data-action="skip" data-key="skip">看总结</button><button data-action="begin" data-key="begin" class="primary">进入演示 →</button></nav></footer>
 </div></div>
 </template>
