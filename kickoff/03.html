@@ -96,11 +96,12 @@ const steps=[
  [1,2300,'矩阵的两列，分别是两个标准基向量变换后的坐标。',m+' = [ '+hue('Ae₁',red)+'　'+hue('Ae₂',green)+' ]'],
  [1,3400,'组合系数不变。只要知道两根基向量去了哪里，其他向量也就确定了。',hue('Ax',gold)+' = '+hue('2Ae₁',red)+' − '+hue('Ae₂',green)],
  [2,5700,'沿虚线往回看，每个终点都只对应一个起点。',m+'　A⁻¹Ax = x'],
- [2,2000,'秩就是可达空间的维数。现在，整个平面上的点都能到达。',m+'　rank A = 2'],
- [2,7600,'现在改变矩阵的两个对角元素。只有两列重合时，这里的秩才降到 1。',''],
+ [2,1700,'平面变形后仍是一个平面。矩阵的秩，就是所有输出张成的空间的维数。','A = '+m+'　rank A = 2'],
+ [2,8300,'换一个矩阵 B。观察两根基向量和它们围出的单位正方形。','B = '+singular],
  [3,500,'目标 (2, 1) 在蓝线之外，没有起点能到达。',singular+mat('x','y')+' = '+mat(2,1)],
- [3,6600,'同一张网格上，黄色直线上的所有点都被送到橙色目标。',singular+mat('x','y')+' = '+mat(2,2)],
- [3,4800,'哪些向量被送到原点？它们组成另一条直线，也就是零空间。','B(x, y) = (x + y, x + y)'],
+ [3,5200,'跟着网格上的五个黄点走，看看它们最后落在哪里。',singular+mat('x','y')+' = '+mat(2,2)],
+ [3,5100,'把起点连成一条直线。线上每个点的两个坐标之和都是 2。','B(x, y) = (x + y, x + y)'],
+ [3,6900,'黄色直线映到 (2, 2)，绿色直线映到原点。倒放后，看看两条线有什么关系。','B(x, y) = (x + y, x + y)'],
  [3,3900,'加上齐次解，输出不变。任意两解之差也都在零空间里。',hue('x',gold)+' = '+hue('xₚ',red)+' + '+hue('xₕ',green)],
  [4,3200,'回到最初的矩阵。哪两条直线上的向量只发生伸缩？',m+' v = λv'],
  [4,4200,'沿一个方向放大三倍，另一个方向保持不变。合起来就是最初的结果。',m+x+' = '+mat(3,0)]
@@ -122,67 +123,75 @@ function inverse(t){
 }
 function rankScene(t){
  grid(A);square(A);basis(A);
- const extent=ease(t);
- for(let i=-4;i<=4;i++)for(let j=-2;j<=2;j++){
-  if(i===0&&j===0)continue;
-  dot([i*extent,j*extent],cyan,4);
- }
- label('可达范围：整个平面',[-6.2,2.7],cyan);
- label('两列张成平面',[2,1],white,153,-4);
+ label('两个独立的方向',[2,1],white,152,6);
+ if(t>.36)label('二维平面　秩为 2',[-6,2.6],cyan);
+}
+// The parameter is playback time, never a live matrix entry.
+const flowB=u=>v=>mix(v,B(v),u);
+function movingPlane(u){
+ const T=flowB(u);
+ if(u===1)line([-6,-6],[6,6],cyan,4);
+ else grid(T);
+ return T;
 }
 function compression(t){
- // Pause on the line, open slightly, then collapse again.
- const delta=1-ease((t-.06)/.35)+.2*(ease((t-.54)/.12)-ease((t-.78)/.14));
- const d=Math.round(100*delta)/100, diag=(1+d).toFixed(2);
- const T=([x,y])=>[(1+d)*x+y,x+(1+d)*y];
- const key=diag;
- if($('formula').dataset.diag!==key){
-  $('formula').dataset.diag=key;
-  $('formula').innerHTML='A → '+(d===0?'B = ':'')+mat(diag,1,1,diag)+'　'+hue('秩 '+(d===0?1:2),cyan);
+ const header=t<.18?'A = '+m:'B = '+singular;
+ const status=t<.18?'先回到原始平面。':t<.93?'换一个矩阵 B。观察两根基向量和单位正方形怎样变化。':'平面被压成一条直线，单位正方形的面积变成了零。';
+ if($('caption').textContent!==status){$('caption').textContent=status;$('formula').innerHTML=header}
+ if(t<.18){
+  const T=linear(1-ease(t/.18));grid(T);square(T);basis(T);
+  label('回到原来的网格',[-6,2.6],dim);
+  return;
  }
- if(d>0){grid(T);square(T);basis(T)}
+ const u=ease((t-.29)/.28)-.24*ease((t-.65)/.1)+.24*ease((t-.81)/.12);
+ const T=movingPlane(u);
+ if(u<1){square(T);basis(T)}
  else{
-  line([-6,-6],[6,6],cyan,4);line(O,[2,2],gold,6);dot(U,white);
-  label('两列重合  (1, 1)',U,white,144,6);
+  line(O,[2,2],gold,6);dot(U,white);
+  label('两列重合  (1, 1)',U,white,148,8);
  }
- label('单位正方形变换后的面积',[-6.4,2.65],dim,0,0,23);
- label('S = |det| = '+((1+d)**2-1).toFixed(4).replace(/0{1,2}$/,''),[-6.4,1.98],gold,0,0,35);
- label(d===0?'可达范围：一条直线':'可达范围：整个平面',[-6.4,1.2],cyan);
-}
-// Every point on base + s(1,-1) has the same image under B.
-function fiber(base,color,extent=1){
- const v=mul(extent*8,V);
- line(add(base,v),add(base,mul(-1,v)),color,4);
-}
-function gather(base,col,t){
- const target=B(base);
- const grow=ease((t-.48)/.12);
- const squeeze=ease((t-.62)/.25);
- if(grow){
-  fiber(base,col+'66',grow);
-  if(squeeze<1)fiber(mix(base,target,squeeze),col,grow*(1-squeeze));
+ if(t>=.93){
+  label('det B = 0',[-6,2.6],gold,0,0,34);
+  label('一维直线　秩为 1',[-6,1.93],cyan);
  }
- const motion=ease((t-.16)/.20)-ease((t-.39)/.12)+squeeze;
+}
+function fiber(base,color){
+ line(add(base,mul(-9,V)),add(base,mul(9,V)),color,4);
+}
+// Map both endpoints of a visible segment with the very same map as the grid.
+function carry(T,base,col,connect){
+ if(connect)line(T(add(base,mul(-9,V))),T(add(base,mul(9,V))),col,5);
  for(let k=-2;k<=2;k++){
-  if(t<.026*(k+2))continue;
   const a=add(base,mul(k,V));
-  ring(a,col,8);
-  dot(mix(a,target,motion),col,7);
+  ring(a,col+'91',8);dot(T(a),col,8);
  }
- if(t>.88)fiber(base,col+'aa',ease((t-.88)/.12));
 }
 function solutions(i,t){
  const q=i===9?ease(t/.16):i>9?1:0;
  const target=[2,1+q],orange='#ff9f54';
- line([-6,-6],[6,6],cyan,4);
- label('可达范围  y = x',[-2.4,-2.4],cyan,-132,0);
- if(i===8)label('无解',target,orange,65,56,30);
- if(i===9&&t>=.16)gather(U,gold,(t-.16)/.84);
- if(i>9)fiber(U,gold);
- if(i===10||i===9&&t>.9)label('全部起点   x + y = 2',[3,-1],gold,174,8);
- if(i===10)gather(O,green,t);
- if(i===11){
+ if(i===8){
+  movingPlane(1);
+  label('所有输出都在蓝线上',[-2.4,-2.4],cyan,-182,0);
+  label('无解',target,orange,65,56,35);
+ }else if(i<=11){
+  const both=i===11;
+  // Rewind the preceding pass, mark the sources, compress and pause.
+  let u=1-ease(t/.23)+ease((t-.41)/.38);
+  if(both)u-=ease((t-.86)/.14);
+  u=Math.max(0,Math.min(1,u));
+  const T=movingPlane(u);
+  if(i>9||t>.23)carry(T,U,gold,i===11||i===10&&t>=.23);
+  if(both&&t>=.23){
+   carry(T,O,green,true);
+   ring(O,green,13);
+   if(u===0)label('零空间   x + y = 0',[-2,2],green,-157,4);
+  }
+  if(u===0&&i>=10)label('x + y = 2',[3,-1],gold,109,2);
+  if(u===1&&t>.75)label(both?'两条直线，各自缩成一个点':i===10?'整条黄线缩成一个点':'五个起点，同一个终点',[-6,2.5],gold);
+ }else{
+  fiber(U,gold);
   fiber(O,green);
+  label('零空间   x + y = 0',[-2,2],green,-150,4);
   const p=[2*ease((t-.14)/.58),0];
   if(p[0]<2)fiber(p,green);
   arrow(p,red,7);
@@ -197,17 +206,14 @@ function solutions(i,t){
    }
   }
  }
- if(i>=10){
-  dot(O,green,9);label('O',O,green,-28,26);
-  if(i===11||t>.87)label('零空间   x + y = 0',[-2,2],green,-150,4);
- }
- ring(target,orange,15);dot(target,orange,8);
+ ring(target,orange,16);
+ if(i<=8)dot(target,orange,8);
  if(q===1||q===0)label(q?'目标 (2, 2)':'目标 (2, 1)',target,orange,110,0);
 }
 function render(i,t){
  c.clearRect(0,0,1600,602);
  plane();
- if(i>=8&&i<=11){solutions(i,t);return}
+ if(i>=8&&i<=12){solutions(i,t);return}
  const u=ease((t-.13)/.77);
  if(i===0){
   const v=linear(u)(X);
@@ -249,11 +255,11 @@ function render(i,t){
  else if(i===6)rankScene(t);
  else if(i===7)compression(t);
  else{
-  const f=i===12?u:ease((t-.32)/.52);
+  const f=i===13?u:ease((t-.32)/.52);
   const T=linear(f);
   grid(T);
   line(mul(-6,U),mul(6,U),red,3);line(mul(-6,V),mul(6,V),green,3);
-  if(i===12){
+  if(i===13){
    for(let j=0;j<24;j++){
     const a=j*Math.PI/12;
     if(j%6!==3)arrow(T([Math.cos(a),Math.sin(a)]),'#cedfedaa',2.4);
@@ -276,7 +282,7 @@ function go(i,animate=true){
  const [scene,duration,caption,formula]=steps[i];index=i;
  $('chapter').textContent='自由学习　/　第三部分　　 第 '+(scene+1)+' 幕　/　5';
  $('title').textContent=titles[scene];$('formula').innerHTML=formula;
- delete $('formula').dataset.diag;
+
  $('caption').textContent=caption;
  const first=steps.findIndex(a=>a[0]===scene),count=steps.filter(a=>a[0]===scene).length;
  $('progress').innerHTML=Array.from({length:count},(_,j)=>'<i class="'+(j<=i-first?'on':'')+'"></i>').join('')+'　'+(i-first+1)+' / '+count;
