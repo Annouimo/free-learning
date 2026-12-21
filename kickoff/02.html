@@ -74,11 +74,11 @@ a:hover{background:#e4eadd}
 <div class="controls">
 <div><b>说明基础</b>只用高中知识讲一遍。</div><div><b>放慢进度</b>先停一下，这一步我没跟上。</div><div><b>选择深度</b>证明先放一放，我想先懂思路。</div><div><b>提出质疑</b>这里好像不对，能验一下吗？</div>
 </div>
-<footer><span>你可以自己决定怎样学习</span><a id="back" href="01.html#sum">← 上一页</a></footer>
+<footer><span>你可以自己决定怎样学习</span><div><a id="back" href="01.html#sum">← 上一页</a> <a id="forward" href="03.html">第三部分 →</a></div></footer>
 </main>
 <script>
 const stage=document.getElementById('stage');
 function fit(){stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')'}
 fit();addEventListener('resize',fit);
-addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&!e.repeat)document.getElementById('back').click()});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&!e.repeat)document.getElementById('back').click();if(e.key==='ArrowRight'&&!e.repeat)document.getElementById('forward').click()});
 </script></body></html>
