@@ -93,7 +93,7 @@ button:disabled{opacity:.38;cursor:default}
 <article><h2><strong>建立自己的体系</strong><em>创造与重构</em></h2><p>合上书，我能从空间压缩讲起，解释为什么通解是特解加齐次通解吗？</p></article>
 </div>
 <aside>听懂别人的体系，是在理解别人创造的成果。<em>建立自己的体系，是在亲自经历创造的过程。</em></aside>
-<footer><span>听懂了，然后呢？</span><nav><button id="last">← 回到第五幕</button><button id="review" class="primary">回看解集平移 ↗</button></nav></footer>
+<footer><span>听懂了，然后呢？</span><nav><button id="last">← 回到第五幕</button><button id="review">回看解集平移</button><button class="primary" id="join">第四部分 →</button></nav></footer>
 </section>
 </main>
 <script>
@@ -370,6 +370,7 @@ $('begin').onclick=()=>go(0);
 $('skip').onclick=()=>book('closing');
 $('last').onclick=()=>go(steps.length-1,false);
 $('review').onclick=()=>go(12);
+$('join').onclick=()=>location.href='04.html';
 function go(i,animate=true){
  if(i<0)return book('opening');
  if(i>=steps.length)return book('closing');
@@ -401,12 +402,12 @@ addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(index<0||index===steps.length){
   if(e.key==='ArrowLeft')$(index<0?'back2':'last').click();
-  if(e.key==='ArrowRight'&&index<0)$('begin').click();
+  if(e.key==='ArrowRight')$(index<0?'begin':'join').click();
   return;
  }
  if(e.key==='ArrowLeft')$('prev').click();
  if(e.key==='ArrowRight')$('next').click();
  if(e.key==='r')$('again').click();
 });
-book('opening');
+book(location.hash==='#closing'?'closing':'opening');
 </script></body></html>
