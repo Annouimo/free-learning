@@ -25,12 +25,76 @@ button:disabled{opacity:.38;cursor:default}
 #progress{display:flex;gap:7px;align-items:center;color:#94abba;font-size:18px}
 #progress i{display:block;background:#30424e;width:42px;height:4px}
 #progress i.on{background:#75d6d4}
+.paper{position:absolute;inset:0;background:#faf7ed;color:#192f33;padding:30px 58px}
+.paper[hidden]{display:none}
+.paper .meta,.paper footer{display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:2px;color:#42615e;font-weight:600}
+.meta b,.paper em{color:#b44621;font-style:normal}
+.paper h1{font-size:52px;margin:11px 0 15px}
+.paper footer{height:64px;bottom:18px;border-color:#b6beb4;padding-top:12px}
+.paper button{background:transparent;color:#245954;font-size:21px;border-color:#839993;padding:8px 20px}
+.paper button.primary{background:#155b53;color:white}
+.paper button:hover{border-color:#162f31}
+.paper aside{position:absolute;bottom:100px;left:58px;right:58px;text-align:center;background:#f2e6cc;padding:18px;font:700 30px/1.4 "Songti SC","Noto Serif CJK SC",serif}
+#map{display:block;width:100%;height:544px}
+#map text{fill:#1e3a3d}
+#map .name{font-size:25px;font-weight:600}
+#map .ask{font-size:22px;fill:#285d59}
+#map .head{font:700 30px "Songti SC","Noto Serif CJK SC",serif}
+#map .tick{fill:#287460;font-weight:bold}
+#closing img{display:block;width:100%;height:337px;object-fit:cover;object-position:center 48%}
+.activities{display:grid;grid-template-columns:repeat(3,1fr);margin-top:17px}
+.activities article{padding:0 24px;border-right:1px solid #c2c9c2}
+.activities article:last-child{border:0}
+.activities h2{font-size:24px;margin:0 0 9px;color:#436460}
+.activities strong{font:700 32px "Songti SC","Noto Serif CJK SC",serif;color:#192f33;margin-right:20px}
+.activities p{margin:0;line-height:1.55;font-size:24px}
 </style></head>
 <body><main id="stage">
-<header><div><small id="chapter"></small><h1 id="title"></h1></div><div id="formula"></div></header>
+<div id="show"><header><div><small id="chapter"></small><h1 id="title"></h1></div><div id="formula"></div></header>
 <canvas width="2400" height="903" aria-label="二维线性变换示意图"></canvas>
 <footer><div><div id="progress"></div><div id="caption" aria-live="polite"></div></div>
 <nav><button id="prev">← 上一步</button><button id="again">↻ 重播</button><button id="next">下一步 →</button></nav></footer>
+</div><section class="paper" id="opening" hidden>
+<div class="meta"><span><b>自由学习</b>　启动会　 /　第三部分</span>线性代数　·　引入</div>
+<h1>每个知识点都听懂了，<em>然后呢？</em></h1>
+<svg id="map" viewBox="0 0 1484 544" role="img" aria-label="左边是六个分别学过的概念，右边从线性变换出发，用六个问题将它们联系起来">
+<defs>
+<marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto-start-reverse"><path d="M0 0L5 2.5 0 5Z" fill="#be5026"/></marker>
+<g id="matrix"><path d="M-30 -25h-6v50h6M30 -25h6v50h-6" stroke="#194f51" stroke-width="2.5" fill="none"/><text y="8" text-anchor="middle" font-family="Georgia,serif" font-size="23">Ax</text></g>
+<g id="area"><path d="M-38 19L-13 -20H38L13 19Z" stroke="#267168" stroke-width="3" fill="#a1cec0"/><path d="M-13 -20V19" stroke="#a94726" stroke-width="2" stroke-dasharray="4 3"/></g>
+<g id="rank"><path d="M-40 -18H40M-40 0H40M-40 18H40M-25 -26V26M0 -26V26M25 -26V26" stroke="#729993" stroke-width="1.5"/><path d="M-32 24L32 -24" stroke="#b84d28" stroke-width="5"/></g>
+<g id="system"><path d="M-32 25L22 -25M-20 -25L36 25" stroke="#23645f" stroke-width="3"/><circle r="6" fill="#bf5325" cy="-4"/></g>
+<g id="kernel"><path d="M-35 -24L35 24" stroke="#287969" stroke-width="3"/><path d="M-35 0H35M0 -27V27" stroke="#89a8aa" stroke-width="2"/><circle r="6" fill="#b84d28"/></g>
+<g id="eigen"><path d="M-36 23L33 -21" stroke="#be5026" stroke-width="3" marker-end="url(#tip)"/><path d="M-36 23L0 0" stroke="#164f4f" stroke-width="5"/><circle r="5" fill="#164f4f"/></g>
+</defs>
+<path d="M0 0H1484M549 15V522" stroke="#b3c1b9" stroke-width="2"/>
+<text x="257" y="49" class="head" text-anchor="middle">这些，我都学过</text>
+<text x="1045" y="49" class="head" text-anchor="middle">换个起点，能把它们串起来吗？</text>
+<path d="M524 271H574M559 256L574 271 559 286" stroke="#be5026" stroke-width="4" fill="none"/>
+<g id="branches"></g>
+<g transform="translate(755 286)">
+<circle r="115" fill="#113c40"/>
+<clipPath id="round"><circle r="112"/></clipPath>
+<g clip-path="url(#round)" id="mesh"></g>
+<rect x="-97" y="-23" width="194" height="49" rx="8" fill="#113c40"/>
+<text y="12" text-anchor="middle" style="fill:#fff9e4;font-size:32px;font-weight:700">线性变换</text>
+</g>
+</svg>
+<aside>学过一门课里的所有知识点，<em>就意味着学懂了这门课吗？</em></aside>
+<footer><span>听懂了，然后呢？</span><nav><button id="back2">← 第二部分</button><button id="skip">看总结</button><button id="begin" class="primary">进入演示 →</button></nav></footer>
+</section>
+<section class="paper" id="closing" hidden>
+<div class="meta"><span><b>自由学习</b>　启动会　 /　第三部分</span>线性代数　·　回顾</div>
+<h1>刚才这个知识体系，<em>是谁的？</em></h1>
+<img src="learning.webp" alt="同一位学生听讲、照例题练习，最后亲自排列图解、寻找联系。">
+<div class="activities">
+<article><h2><strong>听课、看书</strong>接收与理解</h2><p>老师把平面压成一条线。我看懂了为什么有些点到不了。</p></article>
+<article><h2><strong>常规刷题</strong>模仿与练习</h2><p>照着例题做消元。换一组数字，我也能求出特解，写出通解。</p></article>
+<article><h2><strong>建立自己的体系</strong><em>创造与重构</em></h2><p>合上书，我能从空间压缩讲起，解释为什么通解是特解加齐次通解吗？</p></article>
+</div>
+<aside>听懂别人的体系，是在理解别人创造的成果。<em>建立自己的体系，是在亲自经历创造的过程。</em></aside>
+<footer><span>听懂了，然后呢？</span><nav><button id="last">← 回到第五幕</button><button id="review" class="primary">回看解集平移 ↗</button></nav></footer>
+</section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -277,7 +341,39 @@ function render(i,t){
  }
 }
 let index=0,frame,playing=false;
+const concepts=[
+ ['matrix','矩阵乘法','一个向量会去哪里？'],
+ ['area','行列式','有向面积变为几倍？'],
+ ['rank','秩','变换后还剩几个维度？'],
+ ['system','方程组','哪些起点能到达目标？'],
+ ['kernel','零空间','哪些向量被送到原点？'],
+ ['eigen','特征向量','哪些向量只被数乘？']
+];
+$('branches').innerHTML=concepts.map(([id,name,q],i)=>{
+ const j=[3,0,5,2,1,4][i],x=129+249*(j%2),y=124+146*Math.floor(j/2),r=107+73*i;
+ return '<g transform="translate('+x+' '+y+')"><use href="#'+id+'"/><text class="name" text-anchor="middle" y="65">'+name+'</text><text class="tick" x="64" y="-7">✓</text></g>'+
+ '<path d="M815 286 C910 286 883 '+r+' 969 '+r+'" fill="none" stroke="#75a899" stroke-width="2.5"/>'+
+ '<circle cx="969" cy="'+r+'" r="4" fill="#267568"/><text class="ask" x="990" y="'+(r+8)+'">'+q+'</text>'+
+ '<use href="#'+id+'" transform="translate(1291 '+r+') scale(.8)"/><text class="name" x="1340" y="'+(r+9)+'">'+name+'</text>';
+}).join('');
+for(let n=-5;n<=5;n++){
+ const y=n*30;
+ $('mesh').innerHTML+='<path d="M-180 '+(y+90)+'L180 '+(y-90)+'M'+(y-90)+' 180L'+(y+90)+' -180" stroke="#6bd3c8" stroke-width="1.7"/>';
+}
+function book(page){
+ cancelAnimationFrame(frame);playing=false;index=page==='opening'?-1:steps.length;
+ $('opening').hidden=index!==-1;$('closing').hidden=index===-1;
+ $('show').hidden=true;
+}
+$('back2').onclick=()=>location.href='02.html';
+$('begin').onclick=()=>go(0);
+$('skip').onclick=()=>book('closing');
+$('last').onclick=()=>go(steps.length-1,false);
+$('review').onclick=()=>go(12);
 function go(i,animate=true){
+ if(i<0)return book('opening');
+ if(i>=steps.length)return book('closing');
+ $('opening').hidden=$('closing').hidden=true;$('show').hidden=false;
  cancelAnimationFrame(frame);
  const [scene,duration,caption,formula]=steps[i];index=i;
  $('chapter').textContent='自由学习　/　第三部分　　 第 '+(scene+1)+' 幕　/　5';
@@ -286,9 +382,9 @@ function go(i,animate=true){
  $('caption').textContent=caption;
  const first=steps.findIndex(a=>a[0]===scene),count=steps.filter(a=>a[0]===scene).length;
  $('progress').innerHTML=Array.from({length:count},(_,j)=>'<i class="'+(j<=i-first?'on':'')+'"></i>').join('')+'　'+(i-first+1)+' / '+count;
- $('prev').textContent=i?'← 上一步':'← 第二部分';
- $('next').disabled=i===steps.length-1;
- $('next').textContent=i===steps.length-1?'演示结束':steps[i+1][0]===scene?'下一步 →':'下一幕 →';
+ $('prev').textContent=i?'← 上一步':'← 回到引入';
+ 
+ $('next').textContent=i===steps.length-1?'看总结 →':steps[i+1][0]===scene?'下一步 →':'下一幕 →';
  playing=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const start=performance.now();
  function tick(time){
@@ -298,14 +394,19 @@ function go(i,animate=true){
  }
  tick(start);
 }
-$('next').onclick=()=>{if(playing)go(index,false);else if(index<steps.length-1)go(index+1)};
-$('prev').onclick=()=>{if(index)go(index-1,false);else location.href='02.html'};
+$('next').onclick=()=>{if(playing)go(index,false);else go(index+1)};
+$('prev').onclick=()=>{go(index-1,false)};
 $('again').onclick=()=>go(index);
 addEventListener('keydown',e=>{
  if(e.repeat)return;
+ if(index<0||index===steps.length){
+  if(e.key==='ArrowLeft')$(index<0?'back2':'last').click();
+  if(e.key==='ArrowRight'&&index<0)$('begin').click();
+  return;
+ }
  if(e.key==='ArrowLeft')$('prev').click();
  if(e.key==='ArrowRight')$('next').click();
  if(e.key==='r')$('again').click();
 });
-go(0);
+book('opening');
 </script></body></html>
