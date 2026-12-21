@@ -1,65 +1,261 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你可以自己决定怎样学习 · 自由学习</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自由学习 · 你可以自己决定怎样学习</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#172d39;font:30px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;overflow:hidden;--green:#006f65;--red:#ba452b}
-#stage{width:1280px;height:720px;position:absolute;top:50%;left:50%;transform-origin:center;padding:0 64px}
-header,footer{display:flex;align-items:center;gap:24px;height:80px;font-size:20px}header{border-bottom:1px solid #cdd6ce;letter-spacing:2px}header strong{color:var(--green)}footer{height:76px;letter-spacing:1px}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:10px 16px;border-radius:8px}button:hover{background:#e2ebe6}button:disabled{opacity:.35}header button{margin-left:auto}#next{background:#006f65;color:white;min-width:126px}#track{height:3px;background:#dce3dc;flex:1}#bar{height:100%;background:var(--green);transition:width .25s}
-main{height:564px;display:flex;flex-direction:column;justify-content:center;gap:25px;cursor:pointer}h1,h2,p{margin:0}h1,h2,.serif{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.4}h1{font-size:74px}h2{font-size:49px}em{font-style:normal;color:var(--red)}b{color:var(--green)}small{display:block;color:#51665f;font-size:21px}section{display:flex;align-items:center;justify-content:space-between;gap:36px}article{flex:1}aside{color:#52625e;font-size:24px}blockquote{margin:0;padding:16px 28px;border-left:5px solid var(--green);background:#eaf0e9;font-size:32px;line-height:1.75}mark{background:#f8dfab;color:inherit} .math{font:italic 44px Georgia,serif}.det{display:inline-grid;grid-template-columns:auto auto;gap:8px 24px;border-inline:3px solid;padding:4px 18px;vertical-align:middle;font:normal 44px/1.1 Georgia,serif;margin-right:20px}.center{text-align:center}.center>*{margin:19px auto}.question{font-size:35px;font-weight:600}.paper{padding:22px 34px;background:white;box-shadow:0 5px 20px #273a3510;line-height:1.65;font-size:24px}.paper strong{display:block}.ink{font-size:38px;color:var(--green)}svg{display:block;flex-shrink:0}svg text{font:25px system-ui,sans-serif;fill:#172d39;text-anchor:middle}
-dialog{border:0;border-radius:16px;background:white;color:inherit;width:min(720px,90vw);max-height:85dvh;padding:28px;font:21px/1.8 system-ui;overflow:auto}dialog::backdrop{background:#102528ae}dialog button{float:right}dialog p{white-space:pre-line;margin-top:18px}.fade{animation:appear .32s ease-out}@keyframes appear{from{opacity:.2;transform:translateY(7px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--ink:#193749;--muted:#52656d;--blue:#245681;--blue-bg:#e8f0f8;--green:#176c56;--green-bg:#e8f3ed;--orange:#bd5d25;--orange-bg:#fff1df;--purple:#705292;--purple-bg:#eee8f5;--paper:#fbfaf5;--line:#d5dcd8}
+*{box-sizing:border-box}
+body{margin:0;background:#e3e7e4;color:var(--ink);font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+#screen{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center;background:radial-gradient(ellipse at 98% 3%,#edf3e7 0,transparent 24%),var(--paper);overflow:hidden;display:flex;flex-direction:column;padding:26px 44px 19px;gap:9px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c7d5ce;padding:0 2px 10px;font-size:17px;font-weight:650;color:#426458;letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:12px}
+.brand i{display:grid;place-items:center;font-style:normal;background:#216b54;color:white;border-radius:8px;font-size:20px;width:34px;height:34px}
+main{flex:1;min-height:0;position:relative}.page{height:100%;display:flex;flex-direction:column;gap:13px}.page[hidden]{display:none}
+h1,h2,h3,p{margin:0}h1{font-size:44px;line-height:1.2;font-weight:850;letter-spacing:-.045em}h1 em{font-style:normal;color:var(--orange)}
+.lede{font-size:22px;color:var(--muted);line-height:1.48}
+.title{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}.title>div{flex:1}.title .lede{margin-top:7px}
+h2{font-size:27px;line-height:1.3;font-weight:800}h3{font-size:21px;line-height:1.35}p,li{font-size:20px;line-height:1.45}b,strong{font-weight:800}
+.cols{display:grid;grid-template-columns:1fr 1.1fr 1.04fr;gap:15px;min-height:0;flex:1}
+.panel{border:1px solid #d6dfda;border-radius:16px;overflow:hidden;background:white;display:flex;flex-direction:column;min-width:0}
+.panel .cap{display:flex;align-items:center;justify-content:space-between;padding:12px 17px;font-weight:800;font-size:24px;color:#fff}
+.blue .cap{background:var(--blue)}.teal .cap{background:var(--green)}.amber .cap{background:var(--orange)}
+.inside{padding:13px 16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.strip{background:#e9f0f8;border-radius:9px;padding:10px 13px;color:var(--blue);font-size:19px;line-height:1.35}.strip strong{display:block;font-size:21px}
+.arrowdown{text-align:center;color:#718da3;font-size:17px;line-height:10px}
+.callout{border-radius:10px;padding:11px 15px;background:#eef4ef;color:#1e5e4c;font-size:22px;line-height:1.35;font-weight:750}
+.cardrow{display:grid;grid-template-columns:144px 1fr;gap:12px;align-items:center;background:#f5f7f4;padding:9px;border-radius:10px;min-height:112px}
+.cardrow svg{width:144px;height:92px}
+.cardrow strong{display:block;font-size:21px;line-height:1.22;color:#245d4c;margin-bottom:5px}
+.cardrow p{font-size:17.5px;line-height:1.4}
+.src{font-size:12px;color:#62766b;line-height:1.2;text-decoration:underline;text-underline-offset:2px}
+.rightrow{display:grid;grid-template-columns:35px 1fr;gap:9px;padding:8px 10px;background:var(--orange-bg);border-radius:9px;align-items:start}
+.rightrow span{font:800 21px/31px system-ui;text-align:center;background:#ffd7ac;color:#9b4b1e;border-radius:50%;width:31px;height:31px}
+.rightrow b{display:block;font-size:21px;color:#a64e22}.rightrow p{font-size:18px;line-height:1.4}
+.conclusion{display:flex;align-items:center;gap:20px;background:#173d46;color:white;border-radius:12px;padding:12px 21px;min-height:72px}
+.conclusion strong{font-size:25px;line-height:1.3;white-space:nowrap;color:#f5dc9e}.conclusion p{font-size:20px;color:#fff}
+svg text{font-family:inherit}
+.muted{color:var(--muted)}.small{font-size:16px;line-height:1.4}
+.dialogues{display:grid;grid-template-columns:1fr 1fr 0.95fr;gap:14px;min-height:0;flex:1}
+.dialogues .cap{font-size:23px}.chat{background:#f4f6f5;border:1px solid #e4e7e4;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:11px;min-height:0;flex:1}
+.who{font-weight:800;color:#62736e;font-size:14px;line-height:1}
+.bubble{padding:11px 13px;background:#fff;border-radius:10px;box-shadow:0 1px 3px #263a3212;font-size:19px;line-height:1.5;overflow-wrap:break-word}
+.bubble.user{background:#e1eaf5;border-bottom-right-radius:3px;margin-left:31px}
+.greenchat .bubble.user{background:#e0f0e7}.bubble.ai{margin-right:19px}
+.bubble p{font-size:18px;margin-top:5px}.bubble .eq{font-family:Georgia,serif;font-size:23px;margin:5px 0}
+mark{background:#fbe4b0;color:#69401c;border-radius:3px;padding:1px 2px}
+.tip{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid #e6e9e4}.tip:last-child{border:0}
+.tip i{background:#e6f0ec;border-radius:9px;width:40px;height:40px;display:grid;place-items:center;color:var(--green);font-style:normal;font-weight:bold;font-size:23px}
+.tip h3{color:var(--green)}.tip p{font-size:18px;line-height:1.45;margin-top:2px}
+.authority{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:1px}
+.authority>div{display:flex;align-items:center;gap:12px;background:#e9eef5;padding:10px 15px;border-radius:10px;font-size:18px;line-height:1.4}.authority>div:last-child{background:#e6f2e8}
+.authority b{font-size:20px;white-space:nowrap}
+.map-layout{display:grid;grid-template-columns:1.76fr 1fr;gap:15px;flex:1;min-height:0}
+.mapbox{background:#fff;border:1px solid #dce3db;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:16px 16px 11px}
+.mapbox h2{color:var(--green);font-size:24px}.mapbox svg{width:100%;flex:1;min-height:0}
+.legend{display:flex;gap:23px;font-size:16px;color:var(--muted);align-items:center}.legend span:before{content:"";display:inline-block;background:var(--c);width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:7px}
+.standards{display:grid;gap:12px;grid-template-rows:auto auto 1fr}.rule{border:1px solid #dbe5da;border-radius:12px;overflow:hidden;background:white;padding:14px}.rule h2{font-size:23px;color:var(--green);margin-bottom:7px}.rule p{font-size:19px}.rule strong{color:var(--orange)}
+.mini-cycle{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:center;margin:10px 0 2px}.mini-cycle span{font-size:17px;font-weight:700;padding:9px 6px;border-radius:7px;background:#e3f0e7;text-align:center}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#e6f0eb;color:#246950;font-weight:700;padding:5px 9px;border-radius:6px;font-size:17px}
+footer{display:flex;align-items:center;gap:10px;height:42px;border-top:1px solid #d3dcd5;padding-top:8px;font-size:15px;color:#5a766a}
+footer .spacer{flex:1}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid #c4d4c9;padding:6px 15px;border-radius:8px;background:white;font-weight:700}
+button:hover{background:#e6eee8}button[disabled]{opacity:.36;cursor:default}
+button[data-page][aria-current=true]{color:white;background:#21674f;border-color:#21674f}
+#next{background:#21674f;color:white;border-color:#21674f;min-width:100px}
+.focus-btn{background:transparent;border:0;font-size:15px}
+.focusable{transition:opacity .25s ease,outline .25s ease;outline:3px solid transparent;outline-offset:2px}
+.focus-mode .focusable:not(.selected){opacity:.5}.focus-mode .focusable.selected{outline-color:#d2863c}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* All core information remains visible without scrolling or a presenter. */
+.inside{padding:10px 13px;gap:8px}
+.inside>svg{flex-shrink:0}
+.page:first-child .inside>svg{height:86px}
+.page:first-child .amber .inside>svg{height:66px}
+.strip{padding:8px 11px;font-size:18px}.strip strong{font-size:20px}
+.rightrow{padding:6px 8px;gap:7px}.rightrow p{font-size:17.5px}.rightrow b{font-size:20px}
+.cardrow{min-height:100px;grid-template-columns:126px 1fr;padding:7px;gap:10px}.cardrow svg{width:126px;height:84px}
+.callout{font-size:21px;padding:9px 12px}
+.chat{padding:7px;gap:6px}
+.bubble{padding:7px 10px;font-size:18px;line-height:1.35}
+.bubble p{font-size:17px;line-height:1.35;margin-top:3px}
+.bubble .eq{font-size:22px;margin:3px 0}
+.bubble svg{height:86px}
+.tip{padding:7px 0}.tip p{font-size:17.5px;line-height:1.4}
+.authority>div{padding:8px 12px}
 </style>
-<div id="stage"><header><strong>自由学习</strong> / 第一章　你可以自己决定怎样学习<button id="notes">讲稿　N</button></header>
-<main></main><footer><span id="count"></span><div id="track"><div id="bar"></div></div><span id="step"></span><button id="prev">← 上一步</button><button id="next"></button></footer></div>
-<dialog><button id="close">关闭 ×</button><b id="name"></b><p id="speech"></p><small id="cue"></small></dialog>
+</head>
+<body>
+<div id="screen">
+<header><div class="brand"><i>学</i><span>自由学习 · 启动会</span></div><span>第一章　你可以自己决定怎样学习</span></header>
+<main>
+<section class="page" aria-label="重新思考学习">
+ <div class="title"><div><h1>AI 时代，我们需要<em>重新思考学习的价值</em></h1><p class="lede">当 AI 可以承担越来越多的工作，完成任务的能力与人的理解、判断及成长，需要分别考虑。</p></div></div>
+ <div class="cols">
+  <article class="panel blue focusable">
+   <div class="cap">我们熟悉的学习方式</div>
+   <div class="inside">
+    <svg viewBox="0 0 390 108" width="100%" height="108" aria-label="一位教师面对具有不同疑问的学生">
+     <rect x="117" y="2" width="155" height="42" rx="5" fill="#416c6b"/><text x="192" y="21" text-anchor="middle" font-size="15" fill="white">第 1 章 → 第 2 章</text><path d="M140 31h104" stroke="#c5ddd4" stroke-width="2"/>
+     <circle cx="280" cy="19" r="10" fill="#dfb489"/><path d="M266 42q14-24 28 0v16h-28" fill="#557d94"/><path d="M267 37l-15-14" stroke="#66889e" stroke-width="5" stroke-linecap="round"/>
+     <g stroke="#a2b9c9" stroke-width="1.5" fill="#f7fbff"><rect x="4" y="11" width="102" height="28" rx="9"/><rect x="37" y="46" width="137" height="27" rx="9"/><rect x="207" y="53" width="175" height="28" rx="9"/></g>
+     <g font-size="13.5" text-anchor="middle" fill="#245681"><text x="55" y="29">还没听懂…</text><text x="105" y="64">这步为什么成立？</text><text x="294" y="71">我会算，但不知道有何用</text></g>
+     <g stroke="#a2b9c9" stroke-width="1.5"><path d="M53 39l9 43M105 73l37 13M295 81l-17 8"/></g>
+     <g fill="#7198b8"><circle cx="62" cy="86" r="8"/><path d="M48 106q14-27 28 0"/><circle cx="142" cy="86" r="8"/><path d="M128 106q14-27 28 0"/><circle cx="278" cy="89" r="8"/><path d="M264 108q14-26 28 0"/></g>
+    </svg>
+    <div class="strip"><strong>统一课程、进度和评价</strong>大规模教学有其现实需要，个人的疑问与兴趣却未必同步。</div>
+    <div class="arrowdown">▼</div>
+    <div class="strip"><strong>习惯按外部要求完成任务</strong>跟课、做题、交作业、准备考试，很少主动选择问题与学习路径。</div>
+    <div class="arrowdown">▼</div>
+    <div class="strip"><strong>会做题，未必理解知识</strong>计算和题型训练占用大量时间，概念的意义、联系与用途容易被忽略。</div>
+    <div class="callout" style="background:#dce9f6;color:#275581">在既有安排之外，我们还有哪些选择？</div>
+   </div>
+  </article>
+  <article class="panel teal focusable">
+   <div class="cap">AI 已经改变能力边界</div>
+   <div class="inside">
+    <div class="cardrow">
+     <svg viewBox="0 0 144 92" aria-label="单张照片到三维形状的示意">
+      <rect x="1" y="10" width="55" height="68" rx="4" fill="#e1e9df" stroke="#a8b9ac"/><rect x="6" y="51" width="45" height="22" fill="#d4c5a9"/>
+      <path d="M13 47h32v7H13zm2 7v18m27-18v18M15 20h28v27H15z" stroke="#7f6546" fill="#b8905a" stroke-width="3"/>
+      <path d="M60 44h15l-5-5m5 5-5 5" fill="none" stroke="#36816a" stroke-width="2"/>
+      <path d="M83 44l34-9 23 12-34 11zm0 0v35m23-21v28m34-39v27m-23-39v31M84 11l33-8v32l-34 9z" fill="#e0c49f" stroke="#6d8f82" stroke-width="2" stroke-linejoin="round"/><path d="M91 10v31m8-33v30m9-32v30m-25-15 34-9m-34 19 34-9m-25 20 23 12m-12-15 23 12m-12-15 23 12" fill="none" stroke="#74ab99" stroke-width="1.1"/><text x="28" y="89" text-anchor="middle" font-size="11" fill="#53685e">图像</text><text x="112" y="89" text-anchor="middle" font-size="11" fill="#53685e">三维重建</text>
+     </svg>
+     <div><strong>工程设计：从图像到三维</strong><p>SAM 3D 从单张图像重建物体的形状、纹理和布局。</p><a class="src" target="_blank" rel="noopener" href="https://github.com/facebookresearch/sam-3d-objects">项目与实际成果 ↗</a></div>
+    </div>
+    <div class="cardrow">
+     <svg viewBox="0 0 144 92" aria-label="细菌基因转移假说示意">
+      <rect x="1" y="48" width="48" height="31" rx="15" fill="#d5e7e5" stroke="#6a9a92" stroke-width="1.5"/><rect x="96" y="48" width="47" height="31" rx="15" fill="#f3dfc0" stroke="#c8a16b" stroke-width="1.5"/>
+      <path d="M13 61q10-13 22 0t-3 8q-13 8-19-8" fill="none" stroke="#478978" stroke-width="2.5"/>
+      <path d="M108 61q10-13 22 0t-3 8q-13 8-19-8" fill="none" stroke="#af8245" stroke-width="2.5"/>
+      <path d="M61 12l11-6 11 6v13l-11 6-11-6z" fill="#85b3a7" stroke="#3b7c69" stroke-width="1.5"/><path d="M72 31v20m0-4-10 9m10-9 10 9" stroke="#3b7c69" fill="none" stroke-width="2"/>
+      <path d="M48 47Q53 16 59 20M85 20Q97 22 101 46" stroke="#a26b3f" stroke-width="2" fill="none" stroke-dasharray="4 3"/><text x="71" y="88" text-anchor="middle" font-size="11" fill="#53685e">基因跨菌种传播？</text>
+     </svg>
+     <div><strong>生命科学：提出研究假说</strong><p>AI co-scientist 独立提出与已有实验相符的细菌基因转移机制假说。</p><a class="src" target="_blank" rel="noopener" href="https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/">研究说明 ↗</a></div>
+    </div>
+    <div class="cardrow">
+     <svg viewBox="0 0 144 92" aria-label="算术张量几何研究与几何网络示意">
+      <rect x="2" y="4" width="76" height="82" rx="4" fill="white" stroke="#b4b9b6"/><g font-family="Georgia,serif" font-size="8" fill="#334b40"><text x="9" y="16">Arithmetic</text><text x="9" y="26">tensor geometry</text><text x="9" y="37" font-size="6">December 11, 2026</text></g><path d="M10 48h58M10 53h48M10 58h57M10 70h57M10 75h46" stroke="#a6b6ad" stroke-width="1.4"/>
+      <g fill="none" stroke="#786091" stroke-width="1.8"><path d="M86 65l24-49 30 49zM86 65l24-21 30 21M110 16v28"/></g><g fill="#7c6099"><circle cx="86" cy="65" r="3.5"/><circle cx="110" cy="16" r="3.5"/><circle cx="110" cy="44" r="3.5"/><circle cx="140" cy="65" r="3.5"/></g>
+     </svg>
+     <div><strong>数学研究：探索新框架</strong><p>从数学推理、证明，到 OpenAI 发布《算术张量几何》研究预印本。</p><a class="src" target="_blank" rel="noopener" href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026">预印本 ↗</a></div>
+    </div>
+    <p class="small muted">示意图为重绘。研究假说与预印本仍需验证；这些进展说明 AI 的作用已经扩展到研究与创造过程。</p>
+    <div class="callout">当 AI 也能交出答案、模型和证明，我们希望自己从学习中获得什么？</div>
+   </div>
+  </article>
+  <article class="panel amber focusable">
+   <div class="cap">我们想更加重视的能力</div>
+   <div class="inside">
+    <div class="rightrow"><span>1</span><div><b>理解知识的意义与原理</b><p>知道为什么这样计算、为什么需要这个概念、它能解决什么问题。</p></div></div>
+    <div class="rightrow"><span>2</span><div><b>形成可以迁移的学科思维</b><p>例如线性代数中，把复杂对象分解，再研究简单组分。</p></div></div>
+    <svg viewBox="0 0 415 89" width="100%" height="82" aria-label="复杂向量分解为基础组分，分别处理再组合">
+     <g fill="none" stroke="#c7d4ce"><path d="M10 70H87M16 81V7M116 70h79M121 81V7M290 70h110M295 81V7"/></g>
+     <g stroke-width="4" fill="none" stroke-linecap="round"><path d="M16 70l59-49m-11 1 11-1-3 10" stroke="#be6a31"/><path d="M121 70h64m-8-5 8 5-8 5M185 70V21m-5 8 5-8 5 8" stroke="#356e90"/><path d="M295 70l86-32m-11-2 11 2-6 8" stroke="#be6a31"/></g>
+     <path d="M91 45h20m-6-4 6 4-6 4M208 45h72m-6-4 6 4-6 4" stroke="#b17a55" stroke-width="2" fill="none"/><g fill="#604e40" text-anchor="middle" font-size="12"><text x="51" y="87">复杂对象</text><text x="154" y="87">分解</text><text x="244" y="35">分别处理</text><text x="344" y="87">重新组合</text></g>
+    </svg>
+    <div class="rightrow"><span>3</span><div><b>建立知识体系</b><p>把原本分散的知识组织起来，用统一的视角理解它们。</p></div></div>
+    <div class="rightrow"><span>4</span><div><b>人与 AI 合理分工</b><p>人形成思路与判断，AI 辅助推导、计算和检验，发现缺口再一起修正。</p></div></div>
+    <p class="small muted">这是我们目前的学习价值判断，欢迎不同意见。</p>
+   </div>
+  </article>
+ </div>
+ <div class="conclusion"><strong>现实目标与长远成长</strong><p>期末考试仍需有针对性的独立训练。同时重新审视精力分配：几年之后，希望自己还能够理解什么、发现什么、创造什么？</p></div>
+</section>
+<section class="page" hidden aria-label="怎样与 AI 协作">
+ <div class="title"><div><h1>听不懂，就让 AI <em>重新讲</em></h1><p class="lede">同一个知识点，可以从不同的已有认识出发。把自己的疑问、想法和希望的讲解方式告诉 AI。</p></div></div>
+ <div class="dialogues">
+  <article class="panel blue focusable">
+   <div class="cap">只输入一个知识点</div>
+   <div class="inside">
+    <div class="chat">
+     <div class="bubble user"><div class="who">学生</div>行列式</div>
+     <div class="bubble ai"><div class="who">AI · 原答节选与摘要</div><b>行列式（determinant）</b>是定义在方阵上的一个标量函数……<p class="eq">det A = ad − bc</p><p>基本定义、几何意义、十条性质、计算方法、重要结论……</p><p>如果你有具体的行列式题目，可以把题目发出来，我可以帮你一步步计算。</p></div>
+     <div class="bubble user"><div class="who">学生 · 另一组测试</div>没看懂，能不能说得通俗一点？我刚上大一。</div>
+     <div class="bubble ai"><div class="who">AI · 回答节选</div>给一个方阵配一个数。这个数能告诉你：这个<mark>矩阵代表的变换</mark>，把面积/体积放大了多少倍……</div>
+    </div>
+    <p class="small muted">知道你的年级，还未必知道你已经学到了哪里。</p>
+   </div>
+  </article>
+  <article class="panel teal focusable greenchat">
+   <div class="cap">告诉 AI 自己的认识与疑问</div>
+   <div class="inside">
+    <div class="chat">
+     <div class="bubble user"><div class="who">学生 · 另一组测试</div><mark>我知道二阶行列式怎么算了</mark>，但不知道<mark>为什么要这样算</mark>，这个东西到底有什么用？能不能用<mark>高中学过的知识</mark>给我讲讲？最好画个图。</div>
+     <div class="bubble ai"><div class="who">AI · 回答内容摘要</div>从高中向量点积出发，推导平行四边形面积与行列式的关系，给出字符图示。
+     <svg viewBox="0 0 310 104" width="100%" height="115" aria-label="讲者依据回答重绘的向量面积示意"><g stroke="#e0e8e3"><path d="M28 10v82m35-82v82m35-82v82m35-82v82m35-82v82m35-82v82M28 10h175M28 38h175M28 66h175M28 94h175"/></g><path d="M28 94L133 66L168 10L63 38Z" fill="#92c6ab" fill-opacity=".45" stroke="#43876d" stroke-width="1.8"/><path d="M28 94l105-28-9 9m9-9-13-3" fill="none" stroke="#326e91" stroke-width="3"/><path d="M28 94l35-56-3 13m3-13-12 6" fill="none" stroke="#c0783d" stroke-width="3"/><g font-size="12" fill="#3e6456"><text x="107" y="46" text-anchor="middle">面积</text><text x="182" y="30">由已经学过的</text><text x="182" y="49">高中知识出发</text><text x="182" y="77" font-size="10">图为讲者重绘</text></g></svg>
+     </div>
+     <div class="bubble user"><div class="who">学生 · 接续追问</div>我大概理解了，所以行列式就是平行四边形的面积？但是面积不是应该非负吗？为什么行列式可以是负数？</div>
+    </div>
+    <p class="small muted">AI：行列式的绝对值是面积，行列式本身是“有向面积”。</p>
+   </div>
+  </article>
+  <article class="panel amber focusable">
+   <div class="cap">你可以怎样控制讲解</div>
+   <div class="inside">
+    <div class="tip"><i>问</i><div><h3>哪里不会，就问哪里</h3><p>「这一步我没跟上。」「先补一下这个前置知识。」</p></div></div>
+    <div class="tip"><i>简</i><div><h3>让它换一种讲法</h3><p>通俗、简明的语言，生活化比喻，或图形解释。讲不清可以再换。</p></div></div>
+    <div class="tip"><i>想</i><div><h3>表达自己的认识和猜测</h3><p>我学到哪里、已经懂什么、哪个地方不明白、我猜是怎样的。</p></div></div>
+    <div class="tip"><i>验</i><div><h3>听懂了也可以质疑</h3><p>AI 也会出错。觉得不合理，就要求它说明依据或用其他方法验证。</p></div></div>
+    <div class="callout" style="background:#fff0dc;color:#a45124">无需研究复杂的提示词。把真正想问的问题说出来就可以。</div>
+   </div>
+  </article>
+ </div>
+ <div class="authority focusable"><div><b>以前</b><span>课堂有进度和权威压力。没听懂时，学生容易先怀疑自己的能力。</span></div><div><b>现在</b><span>AI 不会给你打分，也不用顾虑全班的时间。<strong>听不懂，先当作 AI 没讲清楚，别急着怀疑自己。</strong></span></div></div>
+ <p class="small muted" style="font-size:15px">对话来自 DeepSeek 实测节选（国内常见使用场景，无需国际网络访问）；方法适用于其他 AI。部分回答为摘要，图为讲者重绘。</p>
+</section>
+<section class="page" hidden aria-label="自主学习路线">
+ <div class="title"><div><h1>同一张地图，每个人可以<em>走不同的路</em></h1><p class="lede">第一阶段由学生与 AI 自主学习基础知识。第二阶段体验体系讲解，第三阶段尝试建立自己的体系。</p></div></div>
+ <div class="map-layout">
+  <div class="mapbox focusable">
+   <h2>路线图说明方向，具体学习过程由你决定</h2>
+   <svg viewBox="0 0 930 465" role="img" aria-label="两种进入路径，以及自主探索、体系讲解、个人重构和回访">
+    <defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#306e86"/></marker><marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#287c65"/></marker><marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c18b47"/></marker></defs>
+    <rect x="13" y="9" width="904" height="338" rx="16" fill="#f4f8f4" stroke="#d2e1d5"/><text x="32" y="37" font-size="19" font-weight="800" fill="#36765e">第一阶段 · 自主学习</text>
+    <rect x="30" y="72" width="155" height="57" rx="9" fill="#dceaf6" stroke="#8daec9"/><text x="107" y="97" text-anchor="middle" fill="#245681" font-size="20" font-weight="700">初次学习</text><text x="107" y="117" text-anchor="middle" fill="#526d82" font-size="14">从主干开始</text>
+    <path d="M185 100H243" stroke="#306e86" stroke-width="3.5" marker-end="url(#ma)"/>
+    <g stroke="#88a7bc" stroke-width="1.5" fill="#dceaf6"><rect x="246" y="72" width="192" height="57" rx="9"/><rect x="487" y="72" width="166" height="57" rx="9"/><rect x="714" y="72" width="180" height="57" rx="9"/></g>
+    <g fill="#245681" text-anchor="middle" font-size="20" font-weight="700"><text x="342" y="97">向量与线性组合</text><text x="570" y="97">矩阵与变换</text><text x="804" y="97">后续主干…</text></g><g text-anchor="middle" font-size="14" fill="#526d82"><text x="342" y="117">先理解必要内容</text><text x="570" y="117">继续学习</text><text x="804" y="117">逐步深入</text></g>
+    <path d="M438 100H487M653 100H714" stroke="#306e86" stroke-width="3" marker-end="url(#ma)"/>
+    <path d="M570 129V158H278V192M570 158H550V192" fill="none" stroke="#287c65" stroke-width="3" marker-end="url(#mg)"/>
+    <rect x="179" y="192" width="198" height="67" rx="11" fill="#e2f0e7" stroke="#8ab59d"/><text x="278" y="219" font-size="19" text-anchor="middle" font-weight="700" fill="#287c65">行列式意义没懂</text><text x="278" y="244" font-size="16" text-anchor="middle" fill="#456b5a">回到高中向量、画图</text>
+    <rect x="449" y="192" width="202" height="67" rx="11" fill="#e2f0e7" stroke="#8ab59d"/><text x="550" y="219" text-anchor="middle" font-size="19" font-weight="700" fill="#287c65">计算已经会了</text><text x="550" y="244" text-anchor="middle" font-size="16" fill="#456b5a">追问为什么需要它</text>
+    <path d="M278 259V280H686V139Q686 129 696 129H714M550 259V280" stroke="#287c65" stroke-width="3" fill="none" marker-end="url(#mg)"/>
+    <text x="725" y="177" text-anchor="middle" font-size="17" fill="#287c65" font-weight="700">遇到行列式，按不同疑问探索</text><path d="M770 192v55q0 18-18 18H651" stroke="#8bb69e" stroke-width="2" fill="none"/>
+    <rect x="24" y="302" width="246" height="35" rx="8" fill="#fff0d8" stroke="#e4c490"/><text x="147" y="325" font-size="17" text-anchor="middle" font-weight="700" fill="#9b6228">已学过、主要想复习</text>
+    <path d="M804 129V353H502V368" stroke="#306e86" stroke-width="3" fill="none" marker-end="url(#ma)"/><path d="M147 337V392H370" stroke="#c18b47" stroke-width="3" fill="none" marker-end="url(#mo)"/>
+    <rect x="370" y="368" width="244" height="62" rx="11" fill="#e6eafa" stroke="#9aa7cf"/><text x="492" y="393" font-size="20" font-weight="800" text-anchor="middle" fill="#455989">第二阶段 · 体系讲解</text><text x="492" y="415" font-size="14" text-anchor="middle" fill="#5b688e">体验直观理解与知识联系</text>
+    <path d="M614 398H664" stroke="#306e86" stroke-width="3" marker-end="url(#ma)"/>
+    <rect x="669" y="368" width="248" height="62" rx="11" fill="#fff0d8" stroke="#e4c490"/><text x="793" y="393" font-size="20" font-weight="800" text-anchor="middle" fill="#9b6228">第三阶段 · 独立重构</text><text x="793" y="415" font-size="14" text-anchor="middle" fill="#906f49">建立自己的体系、分享反馈</text>
+    <path d="M793 430v21H341Q324 451 324 433V296" fill="none" stroke="#c18b47" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#mo)"/><text x="555" y="449" dy="-5" text-anchor="middle" font-size="15" fill="#9b6228">发现缺口 → 回到问题继续探索</text>
+   </svg>
+   <div class="legend"><span style="--c:#306e86">公共主线</span><span style="--c:#287c65">按疑问探索</span><span style="--c:#c18b47">复习与回访</span></div>
+   <p class="small muted">路线图仅为示意，实际课程会根据我们的知识体系重新组织。</p>
+  </div>
+  <aside class="standards focusable">
+   <div class="rule"><h2>我们提供什么？</h2><div class="chiprow"><span class="chip">学习路线图</span><span class="chip">AI 协作方法</span><span class="chip">必要的指导</span></div><p style="margin-top:9px">你决定下一步探索什么、怎样理解、何时继续。</p></div>
+   <div class="rule"><h2>第一遍学到什么程度？</h2><p><strong>以不影响后续学习为准。</strong>先把核心主干接起来，暂时用不到的细节和计算技巧可以留待之后。没有必要在第一次接触一个知识点时就非常熟练。</p></div>
+   <div class="rule"><h2>螺旋式学习：多次回来</h2><div class="mini-cycle"><span>基础认识</span><span>实际应用</span><span>重构体系</span></div>
+    <svg viewBox="0 0 400 105" width="100%" height="90" aria-label="多轮学习逐步加深认识">
+     <g fill="none" stroke="#c3d3ca"><path d="M14 88H388M14 62H388M14 36H388"/></g><path d="M18 88Q65 88 84 68T172 61T257 35T343 24L384 8" fill="none" stroke="#328266" stroke-width="4"/><g fill="#328266"><circle cx="84" cy="68" r="5"/><circle cx="172" cy="61" r="5"/><circle cx="257" cy="35" r="5"/><circle cx="343" cy="24" r="5"/></g><g fill="#456b5a" font-size="13"><text x="19" y="103">第一次</text><text x="137" y="78">再应用</text><text x="282" y="52">理解深化</text></g>
+    </svg><p>以后在做题、应用和整理知识体系时反复调用旧知识。<strong>注意认知投入的收益</strong>，优先弄清当前阻碍理解的问题。</p></div>
+  </aside>
+ </div>
+ <div class="conclusion"><strong>接下来</strong><p>即使每个知识点都能请 AI 单独讲明白，怎样才能真正理解一门学科？第二阶段，我们一起体验直观理解和知识体系。</p></div>
+</section>
+</main>
+<footer><span>自由学习 · 第一章</span><button class="focus-btn" id="focus">聚焦讲解</button><div class="spacer"></div><button id="prev">← 上一页</button><button data-page="0" aria-current="true">1　学习价值</button><button data-page="1" aria-current="false">2　AI 协作</button><button data-page="2" aria-current="false">3　学习路线</button><button id="next">下一页 →</button></footer>
+</div>
 <script>
-const $=id=>document.getElementById(id),main=document.querySelector('main'),dlg=document.querySelector('dialog');
-const pages=[["交完了作业，我学到了什么？","回想一下上周。上课跟着课表走，课后把老师布置的题做完，期末按考试范围复习。要是有一步没听懂，可下节课已经讲到别处了，你一般会怎么办？\n\n同一堂课，有人觉得太快，有人早就会了，还有人算完了题，却不知道为什么要算。交作业的时间是统一的，大家的疑问却很不一样。\n\n现在，AI 甚至可以帮我们完成原来要花很长时间才能交出的成果。给它一张照片，它能重建物体的三维形状。给它一个生物学现象，它可以提出几种有待检验的解释。数学里大家已经听过不少解题的例子。最近 OpenAI 还发布了《算术张量几何》预印本，尝试用新的框架组织问题。说 AI 只能照着已有步骤执行，已经很难概括这些工作了。\n\n那我想请大家想一想，假如一份作业交上去的结果完全相同，你希望做完以后，自己多了什么能力？\n\n期末要独立计算，该练的当然要练。可我自己越来越愿意把时间花在理解为什么这样算、证明的关键一步从哪里来。有时我先想证明思路，让 AI 沿着它推一遍，指出还缺哪些理由。学完线性代数，几年以后我尤其想留下的，是遇到复杂问题时会想到把它拆开，先研究简单的部分。你们的答案可能和我不同。","先问课堂经历，再展开跨领域例子，最后把两个问题交给听众。"],["同一门课，可以走不同的路","我们准备给大家一张学习路线图。它会告诉你主干在哪里，接下来大致要用什么。大家不必在每一站停留同样久。\n\n比如刚上大一，第一次学行列式。有同学会算了，还是不知道这个数有什么用。只发“行列式”，AI 给了定义、性质和算法，最后还说可以帮忙算。可这位同学已经会算了。\n\n以前在课堂上，我们可能先想，是不是我太笨了？也可能是讲的人刚好跳过了你需要的那一步。AI 没有让你照单全收的权威。听不懂就让它重讲，不用担心耽误全班的时间。看看另一种问法。\n\n这次回答用上了高中向量，画出了平行四边形。真正改变讲解方向的，是你告诉它自己会什么，哪里还说不通。你也可以直接说“第一句就没懂”，或者提出自己的猜想，请它找反例。AI 也会出错，有疑问就让它拿出依据。\n\n如果已经能继续下一步，先往下走。以后做题、自己整理体系时，再回来把它练熟。已经学过一遍、主要想复习的同学，可以直接来听体系讲解。\n\n这就是我们想尝试的第一步。可如果每个知识点都能请 AI 单独讲明白，我们为什么还要聚在一起讲体系？","先看主干，再对照两种问法，随后回到路线图。行列式只用来说明路径怎样改变。"]];
-const ink='#163746',g='#00776e',r='#b54529',m='#596d74',p='#acc2bc';
-const T=(x,y,s,b=25,c=ink,w=500)=>'<text x="'+x+'" y="'+y+'" style="font-size:'+b+'px;fill:'+c+';font-weight:'+w+';text-anchor:start">'+s+'</text>';
-const L=(d,c=g,w=4)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
-const D=(x,y,c=g)=>'<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+c+'"/>';
-const scene=(n,a)=>'<svg viewBox="0 0 1152 554" width="1152" height="554" role="img" aria-label="'+pages[n][0]+'">'+T(10,61,pages[n][0],49,ink,700)+a+'</svg>';
-function first(j){
- let a=L('M32 129H1100',p)+['跟课','做题','交作业','准备考试'].map((v,b)=>D(42+b*315,129,ink)+T(24+b*315,174,v,25)).join('');
- if(!j)return scene(0,a+T(28,278,'“这一步怎么来的？”',34,g)+T(375,343,'“我已经会了。”',34,m)+T(650,409,'“算出来有什么用？”',34,r)+T(25,520,'同一堂课，谁来决定下一步讲什么？',34,ink,700));
- a+=L('M678 193V212H30',r,2)+T(27,259,'从完成任务到提出新想法，AI 已经参与了哪些工作？',29,r,600);
- a+=L('M28 315l40 -18 40 18v52l-40 18 -40 -18ZM28 315l40 18 40 -18M68 333v52M28 341l40 18 40 -18M48 306l40 18v52');
- a+=L('M393 340H427Q440 340 462 305M427 340H462M427 340Q440 340 462 375')+D(393,340)+D(462,305,r)+D(462,340)+D(462,375);
- a+=L('M783 381L814 301 855 358ZM783 381L814 343 814 301M814 343L855 358')+D(783,381)+D(814,301)+D(855,358)+D(814,343,r);
- [['重建三维物体','从一张照片推断形状'],['提出生物学假说','为同一现象寻找解释'],['探索数学新框架','算术张量几何 · 预印本']].forEach(([t,s],b)=>{a+=T(130+b*375,337,t,27,ink,700)+T(130+b*375,375,s,21,m)});
- return scene(0,a+L('M26 435H1125',p,2)+(j===1?T(28,509,'如果 AI 也能做出这份作业，你希望自己学会什么？',35,g,700):T(27,507,'期末要我独立完成什么？',31,m,600)+T(540,507,'几年以后，我希望自己还会什么？',34,g,700)))
-}
-function second(j){
- let a=L('M48 342H1101',p,5);
- if(j===0)a+=T(24,172,'我们提供一张学习路线图。',36,g,700)+T(24,232,'你可以决定在哪儿停下来，想听怎样的解释。',29);
- if(j===1||j===2){
- a+=T(24,121,'真实对话节选   /   DeepSeek 实测',21,m)+T(24,186,j===1?'“行列式”':'“我知道二阶行列式怎么算了，但不知道为什么要这样算，这个东西到底有什么用？',26,ink,600);
- if(j===2)a+=T(36,231,'能不能用高中学过的知识给我讲讲？最好画个图。”',27,g,700);
- a+=L('M322 326V281H25',g,2)+T(26,485,j===1?'“如果你有具体的行列式题目，可以把题目发出来，我可以帮你一步步计算。”':'这次，回答从高中向量和面积讲起。',26,m)+T(26,537,j===1?'可是，我已经会算了。':'听不懂，就让 AI 重新讲。',32,r,700)
- }
- if(j>=3)a+=L('M48 342H322C406 342 370 222 476 222H664C759 222 711 342 821 342H1101',g,6)+T(26,186,'“我会算，',26,r,600)+T(26,228,'可这个数表示什么？”',26,r,600)+T(424,185,'回到高中向量，画一画',26,g,700)+D(555,222)+L('M822 233H981L1044 134H885ZM822 233L885 134M822 233H981',g,4)+T(887,194,'面积',26)+T(816,274,'据对话重绘',18,m);
- if(j===4)a+=L('M820 404Q573 493 322 404l16 21M322 404l28 -4',m,3)+T(391,488,'在应用和整理中回头再看',24,m);
- ['出发','行列式','继续主干','体系讲解'].forEach((s,b)=>{let x=[48,322,821,1046][b];a+=D(x,342,b===1?r:g)+T(x-s.length*13,390,s,26)});
- return scene(1,a+(j===0?T(24,510,'已经学过一遍？可以直接从体系讲解开始。',28,m):j===3?T(25,499,'第一遍，学到能往下走。',34,g,700):j===4?T(25,537,'每个知识点都听懂了，就能理解一门学科了吗？',32,ink,700):''))
-}
-const views=[[3,first],[5,second]];
-let i=0,j=0;
-function render(){
- let [size,view]=views[i];main.innerHTML=view(j);$('count').textContent=String(i+1).padStart(2,'0')+' / '+pages.length;
- $('bar').style.width=100*(i+(j+1)/size)/pages.length+'%';$('step').textContent=size>1?(j+1)+' / '+size:'';
- $('prev').disabled=i+j===0;$('next').textContent=j<size-1?'继续 →':i===views.length-1?'回到首页':'下一页 →';
- $('name').textContent=pages[i][0];$('speech').textContent=pages[i][1];$('cue').textContent=pages[i][2];
- for(let v of main.children)if(v.tagName!=='SECTION')v.classList.add('fade')
-}
-function go(d){
- if(d>0){if(++j===views[i][0]){j=0;i=(i+1)%views.length}}
- else if(j)j--;else if(i){i--;j=views[i][0]-1} render()
-}
-function fit(){$('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1280,innerHeight/720)+')'}
-onresize=fit;fit();render();
-$('next').onclick=main.onclick=()=>go(1);$('prev').onclick=()=>go(-1);
-function toggle(){if(dlg.open)dlg.close();else dlg.showModal()}
-$('notes').onclick=$('close').onclick=toggle;
-onkeydown=e=>{if(e.key.toLowerCase()==='n')return toggle();if(dlg.open)return;
- if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
- if(['ArrowLeft','PageUp'].includes(e.key))go(-1);if(e.key==='Home'){i=j=0;render()}}
-</script></html>
+const stage=document.getElementById('screen'),pages=[...document.querySelectorAll('.page')],buttons=[...document.querySelectorAll('[data-page]')],prev=document.getElementById('prev'),next=document.getElementById('next'),focus=document.getElementById('focus');let index=0,focused=-1;
+function fit(){stage.style.transform='translate(-50%, -50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')'}
+function clearFocus(){stage.classList.remove('focus-mode');document.querySelectorAll('.selected').forEach(el=>el.classList.remove('selected'));focused=-1;focus.textContent='聚焦讲解'}
+function show(n){index=Math.max(0,Math.min(pages.length-1,n));clearFocus();pages.forEach((p,i)=>p.hidden=i!==index);buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));prev.disabled=index===0;next.disabled=index===pages.length-1;history.replaceState(null,'','#'+(index+1))}
+function cycleFocus(){const nodes=[...pages[index].querySelectorAll('.focusable')];if(focused+1>=nodes.length){clearFocus();return}focused++;stage.classList.add('focus-mode');nodes.forEach((x,i)=>x.classList.toggle('selected',i===focused));focus.textContent='聚焦 '+(focused+1)+'/'+nodes.length+' · 再按切换'}
+buttons.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.page))));prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);focus.onclick=cycleFocus;
+window.addEventListener('resize',fit);window.addEventListener('keydown',e=>{if(e.key===' '&&e.target.closest('button,a'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}else if(e.key==='Home'){show(0)}else if(e.key==='Escape'){clearFocus()}else if(e.key.toLowerCase()==='f'){cycleFocus()}});
+fit();show(Number(location.hash.slice(1)||1)-1||0);
+</script>
+</body>
+</html>
