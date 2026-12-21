@@ -1,13 +1,21 @@
 # 启动会放映
 
-打开 [index.html](index.html) 即可放映。独立离线文件由构建生成，包含图片、公式字体和脚本。网站版在 HTTP 服务下可按 S 打开 Reveal.js 演讲者窗口，单文件版不加载这个插件。
+[开发预览](https://annouimo.github.io/free-learning/kickoff/) · [离线版](https://annouimo.github.io/free-learning/kickoff/kickoff.html)
 
-- 方向键推进或后退，空格前进。动画播放时按右方向键或空格可立即显示终态，R 重播当前动画。
-- O 打开或关闭总览，F 请求全屏，B 暂时黑屏。触屏可滑动翻页。底部橙线显示全场进度，Home 返回封面。
-- 旧入口 01.html 至 04.html 保留跳转。直接试讲可用 [平方和](index.html#/squares)、[知识图](index.html#/knowledge)、[第一幕](index.html#/act-1)、[第二幕](index.html#/act-2)、[第三幕](index.html#/act-3)、[第四幕](index.html#/act-4)。
+方向键、空格、触屏滑动翻页。R 重播，O 总览，F 全屏，B 黑屏，Home 返回封面。动画播放时按右键或空格直接显示终态。
 
-## 更新
+## 构建
 
-在 kickoff 目录使用 Node.js 22.12+ 或 24。运行 `npm ci` 后用 `npm run build` 更新静态入口、vendor 和 dist/kickoff.html。提交网站改动时一同更新静态入口。dist 仅用于单文件分发。
+在 kickoff 目录使用 Node.js 24，执行：
 
-页面源码在 slides/，顺序由 build.mjs 中的 pages 列表确定。theme.css 管理样式，deck.js 处理公式，events.js 将 Reveal 的页面和 Fragment 事件连接到动画。线性代数四幕与回顾图共享 linear.html 的两个模板和 linear.js 的绘图逻辑。
+```sh
+npm ci
+npm run build
+```
+
+- `src/` 保存页面、动画、公共样式和素材。
+- `dist/site/` 是可直接部署的静态网站。通过 HTTP 服务访问时可使用演讲者窗口（S）。
+- `dist/kickoff.html` 是可独立打开的离线版。
+- 构建生成的文件及第三方库不提交。dev 推送后 GitHub Actions 自动更新 Pages。
+- 稳定版本的静态网站产物经确认后复制到个人网站研究栏目；无需个人网站执行本仓库构建。
+- `drafts/` 存放曾用于讨论的设计稿。原稿、讲稿保留参考，讲稿可能与当前画面有差异。

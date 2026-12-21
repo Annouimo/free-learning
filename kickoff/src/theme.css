@@ -5,7 +5,7 @@ body{margin:0;background:#13252c}
 .page,.page *{box-sizing:border-box}
 .page .katex *{box-sizing:content-box}
 .page img,.page svg,.page canvas{max-width:none;max-height:none}
-.cover .page{background:linear-gradient(90deg,#051a2c80,transparent 65%),url("cover.webp") center / cover;color:#fff7df}
+.cover .page{background:linear-gradient(90deg,#051a2c80,transparent 65%),url("assets/cover.webp") center / cover;color:#fff7df}
 .linear .page{padding:0;line-height:1.4;background:#070d13;color:#edf4f8}
 .plan .page,.invitation .page{line-height:1.52}
 .reveal .slides .fragment.marker{position:absolute;width:0;height:0;pointer-events:none}
