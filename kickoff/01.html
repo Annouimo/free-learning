@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自由学习 · 数学真的有那么难吗？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1c292c;color:#192f33;font:24px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{position:absolute;inset:0;margin:auto;width:1600px;height:900px;background:#faf7ed;padding:30px 58px;transform-origin:center}
+body{overflow:hidden}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer{font-size:20px;font-weight:600;color:#42615e;letter-spacing:2px}
+header b{color:#bd4822;margin-right:20px}
+h1,h2,strong{font-family:"Songti SC","Noto Serif CJK SC",serif}
+h1{font-size:58px;letter-spacing:1px;margin:12px 0 22px}
+img{width:100%;height:360px;object-fit:cover;display:block}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:16px 0 26px}
+h2{font-size:29px;margin:0 0 7px}
+p{margin:0}
+aside{border-left:7px solid #d05224;padding-left:22px}
+strong{font-size:32px}
+footer{position:absolute;bottom:19px;left:58px;right:58px;border-top:1px solid #b6beb4;padding-top:12px}
+button{font:inherit;cursor:pointer;padding:7px 23px;border:1px solid #839993;background:transparent;color:inherit;border-radius:40px}
+button:hover{background:#e4eadd}
+button:disabled{opacity:.4;cursor:default}
+#play{color:white;background:#135c55;font-size:21px;border:none}
+.math,svg{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums}
+.math{font-size:34px}
+.columns{display:grid;grid-template-columns:540px auto;gap:40px;height:520px}
+.left{border-right:1px solid #a4b5ad;padding-right:36px}
+.left p{font-size:22px}
+h2 span,.hot{color:#bf4620}
+.sum{background:#e8eee5;padding:10px 20px;margin:9px 0 12px;text-align:center;font-size:27px;line-height:1.2}
+#diagram{width:100%;height:306px;display:block}
+.eq{font-size:37px;text-align:center;margin-top:8px}
+.eq em{font-style:normal;color:#126558}
+#math aside{margin-top:14px}
+#math h1{font-size:51px}
+#math .row>.math{font-size:36px}
+#math aside p{font-size:23px;margin-top:5px}
+#math .right p{font-size:22px}
+</style>
+</head>
+<body>
+<main id="stage">
+<header><div><b>自由学习</b>启动会　 /　第一部分</div><div id="count"></div></header>
+<section id="story">
+<h1>大家都在点头，只有我没听懂？</h1>
+<img src="class.webp" alt="同一个学生在教室里听课，回宿舍对着电脑提问，最后在灯下翻书。">
+<div class="story">
+<div><h2>明明预习过，还是跟丢了</h2><p>老师讲行列式，从排列讲到逆序。身边的同学都在记笔记。我想，可能我数学一直就不好吧。</p></div>
+<div><h2>回到宿舍，我又问了 AI</h2><p>“给我讲讲行列式。”屏幕上又是那几行公式，还多了几个没学过的概念。算了，我还是自己翻书吧。</p></div>
+<div><h2>翻了半天书，终于懂了</h2><p>可后来，听另一位老师讲同一个问题，我几乎一下就听明白了。那天在教室里，我到底卡在哪儿了？</p></div>
+</div>
+<aside><strong>听不懂，先别急着怀疑自己的理解能力。</strong>　同一个问题，换一种讲法，会有多大差别？</aside>
+</section>
+<section id="math" hidden>
+<div class="row"><h1>这个公式是怎么想出来的？</h1><div class="math">1² + 2² + ⋯ + n² = n(n + 1)(2n + 1) / 6</div></div>
+<div class="columns">
+<div class="left">
+<h2>给定公式，怎样验证？</h2>
+<p>记右边为 F(n)。用数学归纳法，先验 F(1) = 1，再检查相邻两项的差。</p>
+<div class="math" style="margin:6px 0 14px">F(n + 1) − F(n) = (n + 1)²</div>
+<h2>还没公式，能从哪里入手？</h2>
+<p>想想高斯求和。把一排数倒过来再加一次，每一列都凑成了同一个数。</p>
+<div class="sum math">1　　 2　　 3　　 4　　 5<br>5　　 4　　 3　　 2　　 1<hr style="margin:5px;border:0;border-top:1px solid #9bb3a4"><b>6　　 6　　 6　　 6　　 6</b></div>
+<p>平方数却不行，1² + 4² ≠ 2² + 3²。<b>换个排法呢？</b></p>
+</div>
+<div class="right">
+<div class="row"><h2>把一排数的两端，换成三角形的三个角</h2><button id="play">↻ 播放旋转叠加</button></div>
+<p>第 k 行放 k 个 k，这一行就代表 k²。把两份副本分别转过 120° 和 240°。</p>
+<svg id="diagram" viewBox="0 0 900 306" role="img" aria-label="四行数字组成三角形。三份旋转叠加后，每个位置的三个数字之和都是九。"></svg>
+<p>第 i 行第 j 个位置，三项为 i、n + 1 − j、n − i + j，合为 2n + 1。<br>共 n(n + 1) / 2 个位置，叠了三份，最后要除以 3。</p>
+<div class="math eq">1² + ⋯ + n² = <em>n(n + 1) / 2</em> × <span class="hot">(2n + 1)</span> ÷ 3</div>
+</div></div>
+<aside><strong>教材写下了证明，探索的过程却常常被省略了。</strong>
+<p>高斯求和给了我们一条线索。换个排法，试着让每处的和都相同。下次遇到难题，去哪里找这样的解释？</p></aside>
+</section>
+<footer><span>数学真的有那么难吗？</span><div><button id="prev">← 上一页</button> <button id="next">下一页 →</button></div></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function fit(){
+  el('stage').style.transform='scale('+Math.min(innerWidth/1600,innerHeight/900)+')';
+}
+addEventListener('resize',fit); fit();
+function show(second){
+  el('story').hidden=second;
+  el('math').hidden=!second;
+  el('prev').disabled=!second;
+  el('next').disabled=second;
+  el('count').textContent=second?'02  /  02':'01  /  02';
+  if(!second) finish();
+}
+el('next').onclick=()=>show(true);
+el('prev').onclick=()=>show(false);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')show(e.key==='ArrowRight');
+});
+const colors=['#155a57','#b9401b','#415693'];
+const points=[];
+for(let row=0;row<4;row++)
+  for(let j=0;j<=row;j++)
+    points.push({x:j-row/2,y:(row-2)*Math.sqrt(3)/2,value:row+1});
+const label=(x,y,v,color,size=28)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" fill="'+color+'" font-size="'+size+'">'+v+'</text>';
+// Rotation about the centroid keeps each numeral upright.
+function draw(t){
+  let html=points.map(p=>label(130+p.x*72,158+p.y*72,p.value,colors[0],34)).join('');
+  html+=label(130,281,'1² + 2² + 3² + 4²',colors[0],27)+label(282,154,'→','#52695f',46);
+  if(t===1)for(const p of points){
+    const x=600+p.x*146,y=156+p.y*72;
+    html+='<rect x="'+(x-67)+'" y="'+(y-24)+'" width="134" height="48" rx="24" fill="#ebe9dc"/>';
+    for(const dx of [-18,18])html+=label(x+dx,y,'+','#59645e',20);
+  }
+  for(let k=0;k<3;k++){
+    const rotation=Math.min(1,t/.55);
+    const merge=Math.max(0,(t-.55)/.45);
+    const angle=k*rotation*2*Math.PI/3;
+    for(const p of points){
+      const x=p.x*Math.cos(angle)-p.y*Math.sin(angle);
+      const y=p.x*Math.sin(angle)+p.y*Math.cos(angle);
+      html+=label(600+x*(50+96*merge)+(k-1)*(198-162*merge),
+        156+y*(50+22*merge),p.value,colors[k]);
+    }
+  }
+  if(t===1)html+=label(600,281,'2 × 4 + 1 = 9','#b9401b',27);
+  el('diagram').innerHTML=html;
+}
+let frame;
+function finish(){cancelAnimationFrame(frame);draw(1);el('play').disabled=false}
+el('play').onclick=()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const separated=el('play').textContent.includes('叠加前');
+    draw(separated?0:1);el('play').textContent=separated?'查看叠加结果':'查看叠加前';return;
+  }
+  el('play').disabled=true;
+  const start=performance.now();
+  function tick(now){
+    const u=Math.max(0,Math.min(1,(now-start-500)/2600));
+    if(u===1)return finish();
+    draw(u*u*(3-2*u));frame=requestAnimationFrame(tick);
+  }
+  tick(start);
+};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)el('play').textContent='查看叠加前';
+show(false);
+</script></body></html>
