@@ -1,4 +1,26 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><title>自由学习 · 启动会</title>
-<meta http-equiv="refresh" content="0;url=01.html">
-<a href="01.html">进入第一部分 · 数学真的有那么难吗？</a></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自由学习 · 从知识探索到知识重构</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#081b25;color:#fff7df;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+main{position:absolute;width:1600px;height:900px;top:50%;left:50%;background:linear-gradient(90deg,#051a2c80,transparent 65%),url("cover.webp") center / cover;-webkit-text-size-adjust:100%}
+section{position:absolute;top:238px;left:125px}
+small{display:flex;align-items:center;font-size:27px;letter-spacing:10px;color:#ffd186}
+small:before{content:"";width:66px;height:2px;background:currentColor;margin-right:21px}
+h1{font:700 148px/1.42 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:14px;margin:10px 0 0 -7px}
+p{font:400 39px "Songti SC","Noto Serif CJK SC",serif;letter-spacing:7px;margin:6px 0}
+button{position:absolute;bottom:68px;left:125px;color:inherit;background:#0b293b8c;border:1px solid #ffffff90;padding:13px 29px;font-size:22px;letter-spacing:3px;border-radius:40px;cursor:pointer}
+button:hover{background:#185368}
+</style></head>
+<body><main id="stage"><section><small>启动会</small><h1>自由学习</h1><p>从知识探索到知识重构</p></section>
+<button id="start">进入放映　→</button></main>
+<script>
+function fit(){document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')'}
+fit();addEventListener('resize',fit);
+function startShow(){location.href='01.html'}
+document.getElementById('start').onclick=startShow;
+addEventListener('keydown',e=>{if(!e.repeat&&['ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();startShow()}});
+</script></body></html>

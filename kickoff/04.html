@@ -36,8 +36,9 @@ aside{position:absolute;bottom:100px;left:58px;right:58px;text-align:center;back
 .step{justify-content:start;gap:16px}
 .step span{color:#f3c377}
 .step strong{font-size:34px}
-.qr{width:239px;height:239px;background:#fffdf6;color:#45625f;display:grid;place-items:center;position:relative;font-size:20px}
-.qr svg{position:absolute;inset:20px;width:199px}
+.art .explore{width:100%;height:100%;left:0;object-fit:cover}
+.invite section p{padding:6px 0 0 62px}
+.invite>p{border-top:1px solid #95c9bd80;padding-top:24px;color:#ffebc7}
 .invite p{font-size:23px;line-height:1.6}
 footer{position:absolute;left:58px;right:58px;bottom:19px;border-top:1px solid #b6beb4;padding-top:12px}
 nav{gap:12px}
@@ -51,7 +52,7 @@ button:hover{background:#ebe7d9}
 <h1>我们准备怎样<em>一起学习？</em></h1>
 <div class="cols">
 <article>
-<div class="art"><img src="class.webp" alt="回到宿舍，学生向 AI 提问"></div>
+<div class="art"><img class="explore" src="explore.webp" alt="学生一边观察电脑上的图解，一边在纸上探索"></div>
 <div class="heading"><span>01</span><h2>自主探索</h2></div>
 <p>沿着路线图挑一个问题。听不懂，就请 AI 换几种讲法，自己选一种继续追问。</p>
 <p>学长学姐设计课程，发放学习路线图，解答大家在学习中遇到的问题。</p>
@@ -94,11 +95,11 @@ button:hover{background:#ebe7d9}
 <article><h2>已经有自己的体系，或者有不同意见？</h2><p>欢迎带着你的思路来，和我们一起检验、改进这套学法。</p></article>
 </div>
 <div class="invite">
-<div class="step"><span>01</span><strong>加入交流群</strong>　→　<span>02</span><strong>填写需求问卷</strong></div>
-<div class="join" style="height:auto;justify-content:space-around;gap:0">
-<div class="qr" id="group">群二维码待补充</div><div class="qr" id="survey">问卷二维码待补充</div>
-</div>
-<p>告诉我们你想学什么、目前学到了哪里。我们会根据问卷反馈，和大家一起确定开设哪些课程、怎样安排时间和交流。</p>
+<section><div class="step"><span>01</span><strong>加入交流群</strong></div>
+<p>认识一起学习的同学和学长学姐，了解后续活动安排。</p></section>
+<section><div class="step"><span>02</span><strong>填写需求问卷</strong></div>
+<p>告诉我们你想学什么、已经学到哪里，以及希望得到哪些帮助。</p></section>
+<p>我们会根据大家的反馈决定开设哪些课程，再一起商量学习时间和交流方式。</p>
 </div>
 </div>
 <aside>我们也在摸索怎样学得更好。<em>欢迎你来一起试，一起改。</em></aside>
@@ -109,15 +110,14 @@ button:hover{background:#ebe7d9}
 const el=id=>document.getElementById(id);
 function fit(){el('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')'}
 fit();addEventListener('resize',fit);
-for(const node of document.querySelectorAll('.qr'))node.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M1 31V1H31M169 1H199V31M199 169V199H169M31 199H1V169" fill="none" stroke="#91aaa1" stroke-width="3"/></svg>');
 function show(last){
  el('plan').hidden=last;el('welcome').hidden=!last;el('count').textContent=last?'02 / 02':'01 / 02';
  el('topic').textContent=last?'自由讨论':'三个阶段的分工';
  el('prev').textContent=last?'← 上一页':'← 第三部分';
- el('next').textContent=last?'回到开场 ↗':'怎样加入 →';
+ el('next').textContent=last?'回到封面 ↗':'怎样加入 →';
 }
 el('prev').onclick=()=>{if(el('plan').hidden)show(false);else location.href='03.html#closing'};
-el('next').onclick=()=>{if(el('welcome').hidden)show(true);else location.href='01.html'};
+el('next').onclick=()=>{if(el('welcome').hidden)show(true);else location.href='index.html'};
 addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(e.key==='ArrowLeft')el('prev').click();
