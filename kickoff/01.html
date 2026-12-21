@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#1c292c;color:#192f33;font:24px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-main{position:absolute;inset:0;margin:auto;width:1600px;height:900px;background:#faf7ed;padding:30px 58px;transform-origin:center}
+main{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:#faf7ed;padding:30px 58px;transform-origin:center}
 body{overflow:hidden}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between}
 header,footer{font-size:20px;font-weight:600;color:#42615e;letter-spacing:2px}
@@ -82,7 +82,7 @@ h2 span,.hot{color:#bf4620}
 <script>
 const el=id=>document.getElementById(id);
 function fit(){
-  el('stage').style.transform='scale('+Math.min(innerWidth/1600,innerHeight/900)+')';
+  el('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')';
 }
 addEventListener('resize',fit); fit();
 function show(second){
