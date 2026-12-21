@@ -199,7 +199,7 @@ function setPhase(value){
   phase=value;
   el('play').textContent=captions[value];
   el('play').disabled=value==='playing';
-  el('next').disabled=value==='playing'||value==='general';
+  el('next').disabled=value==='playing';
   el('next').textContent=value==='general'?'下一页 →':'下一步 →';
   el('prev').textContent=value==='initial'?'← 上一页':'← 上一步';
 }
@@ -230,6 +230,7 @@ function advance(){
   if(el('math').hidden)show(true);
   else if(phase==='initial')run();
   else if(phase==='nine'){generalize();setPhase('general')}
+  else if(phase==='general')location.href='02.html';
 }
 el('play').onclick=()=>phase==='general'?run():advance();
 el('next').onclick=advance;
@@ -242,5 +243,6 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')advance();
   if(e.key==='ArrowLeft')el('prev').click();
 });
-show(false);
+show(location.hash==='#sum');
+if(location.hash==='#sum'){generalize();setPhase('general')}
 </script></body></html>
