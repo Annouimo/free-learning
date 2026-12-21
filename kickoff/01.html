@@ -34,31 +34,37 @@ button:disabled{opacity:.4;cursor:default}
 .frac>span:first-child{border-bottom:1.6px solid;padding:0 .14em .04em}
 .frac>span+span{padding-top:.04em}
 #math>.row .formula{font-size:35px}
-.columns{display:grid;grid-template-columns:38% 1fr;height:596px;border-top:2px solid #244440}
+.columns{display:grid;grid-template-columns:45% 1fr;height:564px;border-top:2px solid #244440}
 .proof{border-right:1px solid #a5ada8;color:#252829;padding:16px 24px 0 0}
 #math h2{font-size:31px;margin:0}
 .proof p{font-size:21px;margin:9px 0 6px}
-.proof .formula{padding-left:35px;font-size:27px}
+.proof .formula{padding-left:6px;font-size:27px}
 .proof .derive{display:grid;gap:4px}
-.step{display:flex;align-items:center;margin-top:9px;justify-content:space-between}
+.step{display:flex;align-items:center;margin-top:8px;justify-content:space-between}
 .step p{margin:0;font-size:20px;white-space:nowrap}
 .step .formula{padding:0 12px 0 0;font-size:26px}
-.derive>div+div{padding-left:75px}
+.derive>div+div{padding-left:95px}
 .explore{padding:16px 0 0 38px}
 #play{font-size:20px;padding:7px 18px}
-.gauss{display:flex;align-items:center;justify-content:space-around;border-bottom:1px solid #bdc7bd;padding:8px 0 12px}
-.pairs{display:grid;grid-template-columns:repeat(4,66px);font: bold 32px/1.2 "Times New Roman",serif;text-align:center}
+.gauss{display:flex;align-items:center;justify-content:space-around;border-bottom:1px solid #bdc7bd;padding:5px 0 8px}
+.pairs{display:grid;grid-template-columns:repeat(4,66px);font: bold 29px/1.15 "Times New Roman",serif;text-align:center}
 .pairs span{color:var(--green)}
 .pairs span:nth-child(n+5){color:var(--red)}
 .pairs b{border-top:2px solid #93aaa3}
 .caption{font-size:20px;font-weight:600;color:#455f5c}
-#diagram{display:block;width:100%;height:285px}
-.result{display:flex;justify-content:center;align-items:flex-start;gap:20px;font-size:36px}
-.term{display:grid;justify-items:center;gap:10px}
+#diagram{display:block;width:100%;height:310px}
+.result{display:flex;justify-content:center;align-items:flex-start;gap:20px;font-size:33px}
+.term{display:grid;justify-items:center;gap:4px}
 .term small{font:19px "PingFang SC","Microsoft YaHei",sans-serif}
 .green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
-#math aside{margin-top:15px}
-#math aside strong{font-size:29px}
+#math aside{margin-top:9px;border:0;padding:14px 0;background:#f3e7ce;text-align:center}
+#math aside strong{font-size:34px}
+#diagram .note{font:600 21px "PingFang SC","Microsoft YaHei",sans-serif}
+#diagram text{font-variant-numeric:lining-nums}
+#answer{height:68px;align-content:center}
+#answer[hidden]{display:none}
+#answer.result{align-content:start}
+#math .proof>p{margin-top:8px}
 </style>
 </head>
 <body>
@@ -82,12 +88,11 @@ button:disabled{opacity:.4;cursor:default}
 <h2>数学归纳法</h2>
 <div class="step"><p>①　当 n = 1 时</p>
 <div class="formula">1² = <span class="frac"><span>1 × 2 × 3</span><span>6</span></span> = 1</div></div>
-<div class="step"><p>②　假设（n = k）</p>
+<div class="step"><p>②　假设 n = k 时成立</p>
 <div class="formula">1² + ⋯ + k² = <span class="frac"><span>k(k + 1)(2k + 1)</span><span>6</span></span></div></div>
 <p>③　当 n = k + 1 时</p>
 <div class="formula derive">
-<div>1² + ⋯ + k² + (k + 1)²</div>
-<div>= <span class="frac"><span>k(k + 1)(2k + 1)</span><span>6</span></span> + (k + 1)²</div>
+<div>1² + ⋯ + k² + (k + 1)² = <span class="frac"><span>k(k + 1)(2k + 1)</span><span>6</span></span> + (k + 1)²</div>
 <div>= <span class="frac"><span>k + 1</span><span>6</span></span> [k(2k + 1) + 6(k + 1)]</div>
 <div>= <span class="frac"><span>k + 1</span><span>6</span></span> (2k² + 7k + 6)</div>
 <div>= <span class="frac"><span>(k + 1)(k + 2)(2k + 3)</span><span>6</span></span></div>
@@ -101,13 +106,10 @@ button:disabled{opacity:.4;cursor:default}
 <div class="pairs" aria-label="一到四倒序配对，每列和为五"><span>1</span><span>2</span><span>3</span><span>4</span><span>4</span><span>3</span><span>2</span><span>1</span><b>5</b><b>5</b><b>5</b><b>5</b></div>
 <div class="formula">1 + 2 + 3 + 4 = <b class="green">4</b> × <b class="red">5</b> ÷ 2</div>
 </div>
-<svg id="diagram" viewBox="0 0 900 306" role="img" aria-label="三份四行数字三角形旋转叠加，十个位置的和都是九"></svg>
-<div class="formula result"><span>1² + ⋯ + n² =</span>
-<span class="term green"><span>n(n + 1) / 2</span><small>位置数</small></span> ×
-<span class="term red"><span>(2n + 1)</span><small>每处之和</small></span> ÷
-<span class="term blue">3<small>份数</small></span></div>
+<svg id="diagram" viewBox="0 0 800 310" role="img"></svg>
+<div id="answer" class="formula result" aria-live="polite"></div>
 </div></div>
-<aside><strong>我们学会了如何证明一个公式，却很少有人告诉我们，这个公式是怎么想出来的。</strong></aside>
+<aside><strong>我们学会了<span class="green">如何证明一个公式</span>，却很少有人告诉我们，<span class="red">这个公式是怎么想出来的。</span></strong></aside>
 </section>
 <footer><span>数学真的有那么难吗？</span><div><button id="prev">← 上一页</button> <button id="next">下一页 →</button></div></footer>
 </main>
@@ -117,64 +119,128 @@ function fit(){
   el('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')';
 }
 addEventListener('resize',fit); fit();
-function show(second){
-  el('story').hidden=second;
-  el('math').hidden=!second;
-  el('prev').disabled=!second;
-  el('next').disabled=second;
-  el('count').textContent=second?'02  /  02':'01  /  02';
-  if(!second) finish();
-}
-el('next').onclick=()=>show(true);
-el('prev').onclick=()=>show(false);
-addEventListener('keydown',e=>{
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight')show(e.key==='ArrowRight');
-});
+const svg=el('diagram'), answer=el('answer');
 const colors=['#155a57','#b9401b','#415693'];
+const [green,red,blue]=colors;
 const points=[];
-for(let row=0;row<4;row++)
-  for(let j=0;j<=row;j++)
-    points.push({x:j-row/2,y:(row-2)*Math.sqrt(3)/2,value:row+1});
-const label=(x,y,v,color,size=28)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" fill="'+color+'" font-size="'+size+'">'+v+'</text>';
-// Rotation about the centroid keeps each numeral upright.
-function draw(t){
-  let html=points.map(p=>label(130+p.x*72,158+p.y*72,p.value,colors[0],34)).join('');
-  html+=label(130,281,'1² + 2² + 3² + 4²',colors[0],27)+label(282,154,'→','#52695f',46)+label(282,112,'↻ 120°',colors[1],23)+label(282,188,'↻ 240°',colors[2],23);
-  if(t===1)for(const p of points){
-    const x=600+p.x*146,y=156+p.y*72;
-    html+='<rect x="'+(x-67)+'" y="'+(y-24)+'" width="134" height="48" rx="24" fill="#ebe9dc"/>';
-    for(const dx of [-18,18])html+=label(x+dx,y,'+','#59645e',20);
+for(let i=1;i<=4;i++)for(let j=1;j<=i;j++){
+  points.push({i,j,x:j-(i+1)/2,y:(i-3)*Math.sqrt(3)/2});
+}
+const label=(x,y,v,c=green,size=29,cls='')=>
+  '<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" fill="'+c+'" font-size="'+size+'" class="'+cls+'">'+v+'</text>';
+const note=(x,y,v,c)=>label(x,y,v,c,21,'note');
+const cell=(x,y,fill)=>'<rect x="'+(x-68)+'" y="'+(y-25)+'" width="136" height="50" rx="25" fill="'+fill+'"/>';
+function paint(html,description){
+  svg.innerHTML=html;svg.setAttribute('aria-label',description);
+}
+function startTriangle(){
+  let html='';
+  for(const p of points){
+    const x=400+94*p.x,y=194+94*p.y;
+    html+='<circle cx="'+x+'" cy="'+y+'" r="29" fill="#deebe3"/>'+label(x,y,p.i,green,39);
   }
-  for(let k=0;k<3;k++){
-    const rotation=Math.min(1,t/.55);
-    const merge=Math.max(0,(t-.55)/.45);
-    const angle=k*rotation*2*Math.PI/3;
+  paint(html,'一个四行三角形，每行有与行号相同个数的数字。');
+  answer.innerHTML='1² + 2² + 3² + 4² = ?';
+}
+function sums(general=false){
+  let html='';
+  for(const {i,j,x} of points){
+    const cx=400+x*157,cy=43+(i-1)*75;
+    html+=cell(cx,cy,general&&i===1?'#f5dfc9':'#eeeade');
+    [i,5-j,4-i+j].forEach((v,k)=>html+=label(cx+(k-1)*38,cy,v,colors[k],32,'value'));
+    for(const dx of [-19,19])html+=label(cx+dx,cy,'+','#59645e',22);
+  }
+  if(general){
+    html+='<path d="M318 23 l-10 -10 L40 279 l10 10 M495 43 H474 l9 -6 M474 43 l9 6" stroke-width="2.5" fill="none" stroke="'+green+'"/>';
+    html+=note(106,49,'n 行的位置数',green)+label(106,87,'1 + 2 + ⋯ + n',green,25)+label(106,121,'= n(n + 1) / 2',green,26);
+    html+=note(646,18,'第 i 行，第 j 个位置',red);
+    html+=label(646,52,'<tspan fill="'+green+'">i</tspan> + <tspan fill="'+red+'">(n + 1 − j)</tspan> + <tspan fill="'+blue+'">(n − i + j)</tspan>','#243d40',24);
+    html+=label(663,90,'= 2n + 1',red,30);
+    html+=note(634,139,'÷ 3',blue);
+    colors.forEach((c,k)=>html+='<path d="M'+(692+k*34)+' 146 l-9 0 9 -15 9 15 Z" fill="'+c+'"/>');
+  }
+  paint(html,general?'每处三数之和为 2n+1，共 n(n+1)/2 个位置，三份相同的和需除以三。':'三个三角形叠加，十个位置各有三个加数。');
+}
+function nines(){
+  paint(points.map(p=>label(400+p.x*157,43+(p.i-1)*75,9,red,53,'nine')).join(''),'十个位置的和都是九。');
+  answer.innerHTML='1² + 2² + 3² + 4² = <b class="green">10</b> × <b class="red">9</b> ÷ <b class="blue">3</b> = 30';
+}
+function generalize(){
+  sums(true);
+  answer.innerHTML='<span>1² + ⋯ + n² =</span><span class="term green">n(n + 1) / 2<small>位置数</small></span> × <span class="term red">(2n + 1)<small>每处之和</small></span> ÷ <span class="term blue">3<small>三份</small></span>';
+}
+function smooth(t){
+  t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);
+}
+// Rotate the positions around the centroid. Keep the digits upright.
+function motion(ms){
+  const split=smooth(ms/900),turn=smooth((ms-1150)/1500),merge=smooth((ms-3000)/1200);
+  let html='';
+  for(const k of [1,2,0]){
+    const angle=k*turn*2*Math.PI/3;
+    const center=400+(k===1?-260:k===2?260:0)*split*(1-merge);
+    const step=94-30*split;
+    if(k)html+='<g opacity="'+split+'">';
+    if(k&&merge===0)html+=label(center,24,'↻ '+(120*k)+'°',colors[k],23);
     for(const p of points){
       const x=p.x*Math.cos(angle)-p.y*Math.sin(angle);
       const y=p.x*Math.sin(angle)+p.y*Math.cos(angle);
-      html+=label(600+x*(50+96*merge)+(k-1)*(198-162*merge),
-        156+y*(50+22*merge),p.value,colors[k]);
+      const px=center+x*(step+93*merge)+(k-1)*38*merge;
+      const py=194-split+y*(step+(75*2/Math.sqrt(3)-64)*merge);
+      html+=label(px,py,p.i,colors[k],39-7*split);
     }
+    if(k)html+='</g>';
   }
-  if(t===1)html+=label(600,281,'10 × 9 ÷ 3 = 30','#b9401b',27);
-  el('diagram').innerHTML=html;
+  paint(html,'三份三角形分别旋转后叠加。');
 }
-let frame;
-function finish(){cancelAnimationFrame(frame);draw(1);el('play').disabled=false}
-el('play').onclick=()=>{
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const separated=el('play').textContent.includes('叠加前');
-    draw(separated?0:1);el('play').textContent=separated?'查看叠加结果':'查看叠加前';return;
-  }
-  el('play').disabled=true;
+let frame,phase='initial';
+const captions={initial:'播放旋转叠加',playing:'演示中…',nine:'推导一般公式',general:'↻ 重新播放'};
+function setPhase(value){
+  phase=value;
+  el('play').textContent=captions[value];
+  el('play').disabled=value==='playing';
+  el('next').disabled=value==='playing'||value==='general';
+  el('next').textContent=value==='general'?'下一页 →':'下一步 →';
+  el('prev').textContent=value==='initial'?'← 上一页':'← 上一步';
+}
+function run(){
+  setPhase('playing');answer.innerHTML='';
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start=performance.now();
   function tick(now){
-    const u=Math.max(0,Math.min(1,(now-start-500)/2600));
-    if(u===1)return finish();
-    draw(u*u*(3-2*u));frame=requestAnimationFrame(tick);
+    const ms=now-start+(reduced?4200:0);
+    if(ms<4200)motion(ms);
+    else if(ms<6000){if(!svg.querySelector('.value'))sums()}
+    else {nines();setPhase('nine');return}
+    frame=requestAnimationFrame(tick);
   }
-  tick(start);
+  // Replaying from general form must not retain the annotated diagram.
+  startTriangle();answer.innerHTML='';
+  frame=requestAnimationFrame(tick);
+}
+function show(second){
+  cancelAnimationFrame(frame);
+  el('story').hidden=second;el('math').hidden=!second;
+  el('prev').disabled=!second;
+  el('count').textContent=second?'02  /  02':'01  /  02';
+  setPhase('initial');
+  if(second)startTriangle();else el('next').textContent='下一页 →';
+}
+function advance(){
+  if(el('math').hidden)show(true);
+  else if(phase==='initial')run();
+  else if(phase==='nine'){generalize();setPhase('general')}
+}
+el('play').onclick=()=>phase==='general'?run():advance();
+el('next').onclick=advance;
+el('prev').onclick=()=>{
+  if(phase==='general'){nines();setPhase('nine')}
+  else show(phase!=='initial');
 };
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)el('play').textContent='查看叠加前';
+addEventListener('keydown',e=>{
+  if(e.repeat)return;
+  if(e.key==='ArrowRight')advance();
+  if(e.key==='ArrowLeft')el('prev').click();
+});
 show(false);
 </script></body></html>
