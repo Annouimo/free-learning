@@ -1,0 +1,34 @@
+<template id="act-template">
+<div class="page"><div class="show"><header><div><small data-key="chapter"></small><h1 data-key="title"></h1></div><div data-key="formula"></div></header>
+<canvas width="2400" height="903" aria-label="二维线性变换示意图"></canvas>
+<footer><div><div data-key="progress"></div><div data-key="caption" aria-live="polite"></div></div>
+<nav><button data-action="prev" data-key="prev">← 上一步</button><button data-action="again" data-key="again">↻ 重播</button><button data-action="next" data-key="next">下一步 →</button></nav></footer>
+</div></div>
+</template>
+<template id="map-template">
+<div class="page"><div class="paper">
+<div class="meta"><span><b>自由学习</b>　启动会　 /　第三部分</span><span data-key="mapStage"></span></div>
+<h1>每个知识点都听懂了，<em>然后呢？</em></h1>
+<svg data-key="map" viewBox="0 0 1484 544" role="img" aria-label="六个知识点逐步连接到线性变换">
+<defs>
+<marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto-start-reverse"><path d="M0 0L5 2.5 0 5Z" fill="#be5026"/></marker>
+<g id="matrix"><path d="M-30 -25h-6v50h6M30 -25h6v50h-6" stroke="#194f51" stroke-width="2.5" fill="none"/><text y="8" text-anchor="middle" font-family="Georgia,serif" font-size="23">Ax</text></g>
+<g id="area"><path d="M-38 19L-13 -20H38L13 19Z" stroke="#267168" stroke-width="3" fill="#a1cec0"/><path d="M-13 -20V19" stroke="#a94726" stroke-width="2" stroke-dasharray="4 3"/></g>
+<g id="rank"><path d="M-40 -18H40M-40 0H40M-40 18H40M-25 -26V26M0 -26V26M25 -26V26" stroke="#729993" stroke-width="1.5"/><path d="M-32 24L32 -24" stroke="#b84d28" stroke-width="5"/></g>
+<g id="system"><path d="M-32 25L22 -25M-20 -25L36 25" stroke="#23645f" stroke-width="3"/><circle r="6" fill="#bf5325" cy="-4"/></g>
+<g id="kernel"><path d="M-35 -24L35 24" stroke="#287969" stroke-width="3"/><path d="M-35 0H35M0 -27V27" stroke="#89a8aa" stroke-width="2"/><circle r="6" fill="#b84d28"/></g>
+<g id="eigen"><path d="M-36 23L33 -21" stroke="#be5026" stroke-width="3" marker-end="url(#tip)"/><path d="M-36 23L0 0" stroke="#164f4f" stroke-width="5"/><circle r="5" fill="#164f4f"/></g>
+</defs>
+<g data-key="links"></g><g data-key="nodes"></g>
+<g data-key="hub" transform="translate(742 269) scale(.82)">
+<circle r="115" fill="#113c40"/>
+<clipPath id="round"><circle r="112"/></clipPath>
+<g clip-path="url(#round)" data-key="mesh"></g>
+<rect x="-97" y="-23" width="194" height="49" rx="8" fill="#113c40"/>
+<text y="12" text-anchor="middle" style="fill:#fff9e4;font-size:32px;font-weight:700">线性变换</text>
+</g>
+</svg>
+<aside>学过一门课里的所有知识点，<em>就意味着学懂了这门课吗？</em></aside>
+<footer><span>听懂了，然后呢？</span><nav><button data-action="back2" data-key="back2">← 第二部分</button><button data-action="skip" data-key="skip">看总结</button><button data-action="begin" data-key="begin" class="primary">进入演示 →</button></nav></footer>
+</div></div>
+</template>
