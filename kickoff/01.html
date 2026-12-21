@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#1c292c;color:#192f33;font:24px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-main{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:#faf7ed;padding:30px 58px;transform-origin:center}
+main{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:#faf7ed;padding:30px 58px;transform-origin:center;-webkit-text-size-adjust:100%}
 body{overflow:hidden}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between}
 header,footer{font-size:20px;font-weight:600;color:#42615e;letter-spacing:2px}
@@ -25,21 +25,40 @@ button{font:inherit;cursor:pointer;padding:7px 23px;border:1px solid #839993;bac
 button:hover{background:#e4eadd}
 button:disabled{opacity:.4;cursor:default}
 #play{color:white;background:#135c55;font-size:21px;border:none}
-.math,svg{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums}
-.math{font-size:34px}
-.columns{display:grid;grid-template-columns:540px auto;gap:40px;height:520px}
-.left{border-right:1px solid #a4b5ad;padding-right:36px}
-.left p{font-size:22px}
-h2 span,.hot{color:#bf4620}
-.sum{background:#e8eee5;padding:10px 20px;margin:9px 0 12px;text-align:center;font-size:27px;line-height:1.2}
-#diagram{width:100%;height:306px;display:block}
-.eq{font-size:37px;text-align:center;margin-top:8px}
-.eq em{font-style:normal;color:#126558}
-#math aside{margin-top:14px}
-#math h1{font-size:51px}
-#math .row>.math{font-size:36px}
-#math aside p{font-size:23px;margin-top:5px}
-#math .right p{font-size:22px}
+
+#math{--green:#155a57;--red:#b9401b;--blue:#415693}
+#math h1{font-size:48px;margin:10px 0 15px}
+.formula,svg{font-family:"Times New Roman","Liberation Serif",serif}
+.formula{white-space:nowrap;font-size:31px;line-height:1.12}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1}
+.frac>span:first-child{border-bottom:1.6px solid;padding:0 .14em .04em}
+.frac>span+span{padding-top:.04em}
+#math>.row .formula{font-size:35px}
+.columns{display:grid;grid-template-columns:38% 1fr;height:596px;border-top:2px solid #244440}
+.proof{border-right:1px solid #a5ada8;color:#252829;padding:16px 24px 0 0}
+#math h2{font-size:31px;margin:0}
+.proof p{font-size:21px;margin:9px 0 6px}
+.proof .formula{padding-left:35px;font-size:27px}
+.proof .derive{display:grid;gap:4px}
+.step{display:flex;align-items:center;margin-top:9px;justify-content:space-between}
+.step p{margin:0;font-size:20px;white-space:nowrap}
+.step .formula{padding:0 12px 0 0;font-size:26px}
+.derive>div+div{padding-left:75px}
+.explore{padding:16px 0 0 38px}
+#play{font-size:20px;padding:7px 18px}
+.gauss{display:flex;align-items:center;justify-content:space-around;border-bottom:1px solid #bdc7bd;padding:8px 0 12px}
+.pairs{display:grid;grid-template-columns:repeat(4,66px);font: bold 32px/1.2 "Times New Roman",serif;text-align:center}
+.pairs span{color:var(--green)}
+.pairs span:nth-child(n+5){color:var(--red)}
+.pairs b{border-top:2px solid #93aaa3}
+.caption{font-size:20px;font-weight:600;color:#455f5c}
+#diagram{display:block;width:100%;height:285px}
+.result{display:flex;justify-content:center;align-items:flex-start;gap:20px;font-size:36px}
+.term{display:grid;justify-items:center;gap:10px}
+.term small{font:19px "PingFang SC","Microsoft YaHei",sans-serif}
+.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
+#math aside{margin-top:15px}
+#math aside strong{font-size:29px}
 </style>
 </head>
 <body>
@@ -56,26 +75,39 @@ h2 span,.hot{color:#bf4620}
 <aside><strong>听不懂，先别急着怀疑自己的理解能力。</strong>　同一个问题，换一种讲法，会有多大差别？</aside>
 </section>
 <section id="math" hidden>
-<div class="row"><h1>这个公式是怎么想出来的？</h1><div class="math">1² + 2² + ⋯ + n² = n(n + 1)(2n + 1) / 6</div></div>
+<div class="row"><h1>这个公式是怎么想出来的？</h1>
+<div class="formula">1² + 2² + ⋯ + <i>n</i>² = <span class="frac"><span><i>n</i>(<i>n</i> + 1)(2<i>n</i> + 1)</span><span>6</span></span></div></div>
 <div class="columns">
-<div class="left">
-<h2>给定公式，怎样验证？</h2>
-<p>记右边为 F(n)。用数学归纳法，先验 F(1) = 1，再检查相邻两项的差。</p>
-<div class="math" style="margin:6px 0 14px">F(n + 1) − F(n) = (n + 1)²</div>
-<h2>还没公式，能从哪里入手？</h2>
-<p>想想高斯求和。把一排数倒过来再加一次，每一列都凑成了同一个数。</p>
-<div class="sum math">1　　 2　　 3　　 4　　 5<br>5　　 4　　 3　　 2　　 1<hr style="margin:5px;border:0;border-top:1px solid #9bb3a4"><b>6　　 6　　 6　　 6　　 6</b></div>
-<p>平方数却不行，1² + 4² ≠ 2² + 3²。<b>换个排法呢？</b></p>
+<div class="proof">
+<h2>数学归纳法</h2>
+<div class="step"><p>①　当 n = 1 时</p>
+<div class="formula">1² = <span class="frac"><span>1 × 2 × 3</span><span>6</span></span> = 1</div></div>
+<div class="step"><p>②　假设（n = k）</p>
+<div class="formula">1² + ⋯ + k² = <span class="frac"><span>k(k + 1)(2k + 1)</span><span>6</span></span></div></div>
+<p>③　当 n = k + 1 时</p>
+<div class="formula derive">
+<div>1² + ⋯ + k² + (k + 1)²</div>
+<div>= <span class="frac"><span>k(k + 1)(2k + 1)</span><span>6</span></span> + (k + 1)²</div>
+<div>= <span class="frac"><span>k + 1</span><span>6</span></span> [k(2k + 1) + 6(k + 1)]</div>
+<div>= <span class="frac"><span>k + 1</span><span>6</span></span> (2k² + 7k + 6)</div>
+<div>= <span class="frac"><span>(k + 1)(k + 2)(2k + 3)</span><span>6</span></span></div>
 </div>
-<div class="right">
-<div class="row"><h2>把一排数的两端，换成三角形的三个角</h2><button id="play">↻ 播放旋转叠加</button></div>
-<p>第 k 行放 k 个 k，这一行就代表 k²。把两份副本分别转过 120° 和 240°。</p>
-<svg id="diagram" viewBox="0 0 900 306" role="img" aria-label="四行数字组成三角形。三份旋转叠加后，每个位置的三个数字之和都是九。"></svg>
-<p>第 i 行第 j 个位置，三项为 i、n + 1 − j、n − i + j，合为 2n + 1。<br>共 n(n + 1) / 2 个位置，叠了三份，最后要除以 3。</p>
-<div class="math eq">1² + ⋯ + n² = <em>n(n + 1) / 2</em> × <span class="hot">(2n + 1)</span> ÷ 3</div>
+<p>故对一切正整数 n，原式成立。　□</p>
+</div>
+<div class="explore">
+<div class="row"><h2>从高斯配对到三角形叠加</h2><button id="play">↻ 播放旋转叠加</button></div>
+<div class="gauss">
+<span class="caption">倒序配对</span>
+<div class="pairs" aria-label="一到四倒序配对，每列和为五"><span>1</span><span>2</span><span>3</span><span>4</span><span>4</span><span>3</span><span>2</span><span>1</span><b>5</b><b>5</b><b>5</b><b>5</b></div>
+<div class="formula">1 + 2 + 3 + 4 = <b class="green">4</b> × <b class="red">5</b> ÷ 2</div>
+</div>
+<svg id="diagram" viewBox="0 0 900 306" role="img" aria-label="三份四行数字三角形旋转叠加，十个位置的和都是九"></svg>
+<div class="formula result"><span>1² + ⋯ + n² =</span>
+<span class="term green"><span>n(n + 1) / 2</span><small>位置数</small></span> ×
+<span class="term red"><span>(2n + 1)</span><small>每处之和</small></span> ÷
+<span class="term blue">3<small>份数</small></span></div>
 </div></div>
-<aside><strong>教材写下了证明，探索的过程却常常被省略了。</strong>
-<p>高斯求和给了我们一条线索。换个排法，试着让每处的和都相同。下次遇到难题，去哪里找这样的解释？</p></aside>
+<aside><strong>我们学会了如何证明一个公式，却很少有人告诉我们，这个公式是怎么想出来的。</strong></aside>
 </section>
 <footer><span>数学真的有那么难吗？</span><div><button id="prev">← 上一页</button> <button id="next">下一页 →</button></div></footer>
 </main>
@@ -107,7 +139,7 @@ const label=(x,y,v,color,size=28)=>'<text x="'+x+'" y="'+y+'" text-anchor="middl
 // Rotation about the centroid keeps each numeral upright.
 function draw(t){
   let html=points.map(p=>label(130+p.x*72,158+p.y*72,p.value,colors[0],34)).join('');
-  html+=label(130,281,'1² + 2² + 3² + 4²',colors[0],27)+label(282,154,'→','#52695f',46);
+  html+=label(130,281,'1² + 2² + 3² + 4²',colors[0],27)+label(282,154,'→','#52695f',46)+label(282,112,'↻ 120°',colors[1],23)+label(282,188,'↻ 240°',colors[2],23);
   if(t===1)for(const p of points){
     const x=600+p.x*146,y=156+p.y*72;
     html+='<rect x="'+(x-67)+'" y="'+(y-24)+'" width="134" height="48" rx="24" fill="#ebe9dc"/>';
@@ -124,7 +156,7 @@ function draw(t){
         156+y*(50+22*merge),p.value,colors[k]);
     }
   }
-  if(t===1)html+=label(600,281,'2 × 4 + 1 = 9','#b9401b',27);
+  if(t===1)html+=label(600,281,'10 × 9 ÷ 3 = 30','#b9401b',27);
   el('diagram').innerHTML=html;
 }
 let frame;
