@@ -8,4 +8,4 @@
 - [多人实践方案](实践方案.md)说明初学和复习的不同入口、三个阶段的分工，以及启动会的目标与内容取舍。
 - [协作记录](records/)保留方案的来路、讨论中的分歧和实践反馈。
 
-- [启动会预览](https://annouimo.github.io/free-learning/kickoff/) · [演示源码与构建说明](kickoff/README.md)。
+- [启动会正式版](https://www.annouimo.com/research/free-learning/) · [离线下载入口](https://www.annouimo.com/research/) · [开发预览与构建说明](kickoff/README.md)。
