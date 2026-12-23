@@ -24,13 +24,14 @@ jobs:
         working-directory: kickoff
       - run: node internal-meeting/build.mjs
       - run: |
-          mkdir -p preview/kickoff preview/internal-meeting
+          mkdir -p preview/kickoff preview/internal-meeting preview/poster
           cp -R kickoff/dist/site/. preview/kickoff/
           cp kickoff/dist/kickoff.html preview/kickoff/kickoff.html
           cp -R internal-meeting/dist/site/. preview/internal-meeting/
           cp internal-meeting/dist/internal-meeting.html preview/internal-meeting/internal-meeting.html
+          cp poster/index.html poster/style.css preview/poster/
           printf '%s\n' "$GITHUB_SHA" > preview/revision.txt
-          printf '<!doctype html><meta charset="utf-8"><title>自由学习预览</title><a href="kickoff/">启动会</a> · <a href="kickoff/kickoff.html" download>离线版</a><p><a href="internal-meeting/">内部会议</a> · <a href="internal-meeting/internal-meeting.html" download>离线版</a></p>' > preview/index.html
+          printf '<!doctype html><meta charset="utf-8"><title>自由学习预览</title><a href="kickoff/">启动会</a> · <a href="kickoff/kickoff.html" download>离线版</a><p><a href="internal-meeting/">内部会议</a> · <a href="internal-meeting/internal-meeting.html" download>离线版</a></p><p><a href="poster/">招募海报（初稿）</a></p>' > preview/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: preview
