@@ -16,3 +16,12 @@
 .reveal .slides #ideal { padding-top: 30px; padding-bottom: 30px; }
 .reveal #ideal h1 { margin-bottom: 12px; }
 .reveal #ideal .knowledge-network { display: block; width: 100%; height: auto; }
+.reveal .slides #system { padding-top: 32px; padding-bottom: 32px; }
+.reveal #system h1 { margin-bottom: 18px; font-size: 55px; }
+.reveal #system .topic-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 22px; line-height: 1.25; color: #26352f; }
+.reveal #system .topic-table th, .reveal #system .topic-table td { padding: 3px 12px; vertical-align: middle; border-bottom: 1px solid #d9e2dc; text-align: left; }
+.reveal #system .topic-table thead th { background: #e4eeea; color: #183e35; font-weight: 650; }
+.reveal #system .topic-table tbody th { font-weight: 650; color: #183e35; border-right: 1px solid #d9e2dc; }
+.reveal #system .topic-table tbody td:nth-last-child(1) { color: #556a61; }
+.reveal #system .table-note { font-size: 20px; margin-top: 14px; line-height: 1.5; }
+.reveal #system .table-note a { color: #226b57; text-decoration: underline; white-space: nowrap; }

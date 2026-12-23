@@ -19,10 +19,20 @@
       <p>切换启动会开篇：「大家都在点头，只有我没听懂？」<br>每个知识点都听懂了，然后呢？</p>
     </section>
     <section id="ideal">
-      <h1>理想的学习方式</h1>
-      <svg class="knowledge-network" viewBox="0 0 1120 465" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="network-title network-desc">
-        <title id="network-title">知识体系是一个网络，专题是核心概念附近的模糊区域</title>
-        <desc id="network-desc">三个有重叠的半透明专题区域，围绕线性变换、特征值与特征向量、内积与正交三个核心概念。大小节点之间有多条连线，部分关系跨越专题边界。此图不是完整的数学知识图谱。</desc>
+      <h1>理想的学习模式</h1>
+      <svg class="knowledge-network" viewBox="0 0 1120 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mode-title mode-desc">
+        <title id="mode-title">以专题为切入口，在自主探索与独立复述中，逐步建立和完善自己的知识体系</title>
+        <desc id="mode-desc">先参考已有知识体系初步划定专题。知识网络中有三个相互重叠、边界模糊的专题，自主探索、独立复述与知识体系双向联系，三者相互促进，不设固定顺序。</desc>
+        <defs>
+          <marker id="mode-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="strokeWidth">
+            <path d="M0 0L8 4L0 8Z" fill="#81918b"/>
+          </marker>
+        </defs>
+        <g font-size="24" fill="#26352f" text-anchor="middle">
+          <text x="589" y="28" font-weight="600">参考已有体系，初步划定专题</text>
+        </g>
+        <path d="M589 35 V57" fill="none" stroke="#81918b" stroke-width="2" marker-end="url(#mode-arrow)"/>
+        <g transform="translate(247 44) scale(.83)">
         <g stroke-width="2" stroke-dasharray="8 6">
           <path d="M40 114 C35 41 160 22 260 35 C359 27 439 73 457 143 C481 213 408 275 302 275 C210 307 78 267 49 191 C35 163 34 139 40 114Z" fill="#3679aa" fill-opacity=".10" stroke="#3679aa"/>
           <path d="M361 123 C383 46 481 23 585 31 C704 25 795 83 799 156 C814 231 736 269 635 277 C551 287 429 267 390 212 C363 190 351 153 361 123Z" fill="#c47d2c" fill-opacity=".10" stroke="#c47d2c"/>
@@ -90,30 +100,58 @@
           <text x="590" y="117">特征值与特征向量</text>
           <text x="410" y="286">内积与正交</text>
         </g>
-        <g transform="translate(850 102)" font-size="23" fill="#26352f">
-          <circle cx="16" cy="12" r="13" fill="#3679aa"/><text x="44" y="20">核心概念</text>
-          <circle cx="16" cy="73" r="7" fill="#83918d"/><text x="44" y="81">相关概念</text>
-          <path d="M0 134H32" stroke="#81918b" stroke-width="2.5"/><text x="44" y="142">知识联系</text>
-          <rect x="0" y="183" width="32" height="24" rx="9" fill="#238676" fill-opacity=".10" stroke="#238676" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="203">专题范围</text>
+
         </g>
-        <text x="1088" y="435" text-anchor="end" fill="#64746e" font-size="17">抽象示意，非完整知识图谱</text>
+        <g transform="translate(25 111)" font-size="22" fill="#26352f">
+          <circle cx="16" cy="12" r="12" fill="#3679aa"/><text x="44" y="20">核心概念</text>
+          <circle cx="16" cy="62" r="7" fill="#83918d"/><text x="44" y="70">相关概念</text>
+          <path d="M0 112H32" stroke="#81918b" stroke-width="2.5"/><text x="44" y="120">知识联系</text>
+          <rect x="0" y="150" width="32" height="24" rx="9" fill="#238676" fill-opacity=".10" stroke="#238676" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="170">专题区域</text>
+          <text x="0" y="207" font-size="16" fill="#64746e">抽象示意，非完整知识图谱</text>
+        </g>
+        <g stroke="#81918b" stroke-width="2.2" fill="none" marker-start="url(#mode-arrow)" marker-end="url(#mode-arrow)">
+          <path d="M259 433 L329 350"/>
+          <path d="M861 433 L804 362"/>
+          <path d="M401 476 H719"/>
+        </g>
+        <text x="589" y="412" text-anchor="middle" font-size="25" font-weight="700" fill="#26352f">持续演化的知识体系</text>
+        <g>
+          <rect x="93" y="440" width="298" height="74" rx="9" fill="#3679aa" fill-opacity=".08" stroke="#3679aa" stroke-width="1.6"/>
+          <rect x="729" y="440" width="298" height="74" rx="9" fill="#238676" fill-opacity=".08" stroke="#238676" stroke-width="1.6"/>
+          <g fill="#26352f" font-size="25" text-anchor="middle" font-weight="600">
+            <text x="242" y="468">自主探索</text>
+            <text x="878" y="468">独立复述</text>
+          </g>
+          <g fill="#556a61" font-size="18" text-anchor="middle">
+            <text x="242" y="495">切换原 PPT：AI 辅助学习</text>
+            <text x="878" y="495">切换原 PPT：线性变换复述</text>
+            <text x="560" y="462">相互促进</text>
+          </g>
+        </g>
       </svg>
     </section>
     <section id="system">
-      <h1>什么是知识体系？</h1>
-      <p>待讨论：线性代数知识体系表、专题内独立复述</p>
-    </section>
-    <section id="topics">
-      <h1>如何划定专题？</h1>
-      <p>待讨论：专题的划定依据与粒度</p>
-    </section>
-    <section id="ai-learning">
-      <h1>如何学习知识？</h1>
-      <p>切换原 WebPPT：AI 辅助学习方法</p>
-    </section>
-    <section id="retelling">
-      <h1>如何独立复述？</h1>
-      <p>切换原 WebPPT：线性变换的四幕演示</p>
+      <h1>知识体系与专题：线性代数实例</h1>
+      <table class="topic-table" aria-label="线性代数知识体系初版">
+        <colgroup><col style="width:20%"><col style="width:29%"><col style="width:51%"></colgroup>
+        <thead><tr><th>板块</th><th>专题</th><th>知识点（节选）</th></tr></thead>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="4">线性空间</th><td>向量与线性运算</td><td>向量、加法、数乘</td></tr>
+          <tr><td>线性组合与线性相关</td><td>线性组合、线性表示与分解、线性相关与无关</td></tr>
+          <tr><td>线性空间与子空间</td><td>线性空间、张成、子空间</td></tr>
+          <tr><td>基、坐标与换基</td><td>基、坐标表示、过渡矩阵</td></tr>
+          <tr><th scope="rowgroup" rowspan="5">线性映射</th><td>线性映射与矩阵</td><td>线性性、矩阵表示、矩阵乘法与映射复合</td></tr>
+          <tr><td>秩与四大基本子空间</td><td>秩、行空间、列空间、零空间、左零空间</td></tr>
+          <tr><td>线性方程组</td><td>消元、解的存在性、解的结构</td></tr>
+          <tr><td>行列式</td><td>定义、几何意义、性质</td></tr>
+          <tr><td>特征值与特征向量</td><td>特征方程、相似变换、对角化</td></tr>
+          <tr><th scope="rowgroup" rowspan="4">内积空间与几何结构</th><td>内积与正交</td><td>内积、长度与角度、标准正交基</td></tr>
+          <tr><td>二次型</td><td>矩阵表示、合同变换、标准型</td></tr>
+          <tr><td>奇异值分解</td><td>奇异值、左右奇异向量、外积与秩一分解</td></tr>
+          <tr><td>范数与条件数</td><td>向量范数、矩阵范数、变换尺度</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">围绕核心概念划定相对高内聚的知识区域，专题范围可以随认识调整。<a href="https://github.com/Annouimo-Atlas/research/blob/research/linear-algebra/线性代数/知识体系.md" target="_blank" rel="noopener">线性代数知识体系初版</a></p>
     </section>
     <section id="barriers">
       <h1>现实困难</h1>
