@@ -13,3 +13,6 @@
 .reveal .cover h1 { font-size: 92px; }
 .reveal .progress { color: #226b57; }
 .reveal .slide-number { color: #26352f; background: transparent; font-size: 15px; }
+.reveal .slides #ideal { padding-top: 30px; padding-bottom: 30px; }
+.reveal #ideal h1 { margin-bottom: 12px; }
+.reveal #ideal .knowledge-network { display: block; width: 100%; height: auto; }

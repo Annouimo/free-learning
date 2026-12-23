@@ -20,7 +20,84 @@
     </section>
     <section id="ideal">
       <h1>理想的学习方式</h1>
-      <p>待讨论：以专题为单位学习与复述，持续完善体系</p>
+      <svg class="knowledge-network" viewBox="0 0 1120 465" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="network-title network-desc">
+        <title id="network-title">知识体系是一个网络，专题是核心概念附近的模糊区域</title>
+        <desc id="network-desc">三个有重叠的半透明专题区域，围绕线性变换、特征值与特征向量、内积与正交三个核心概念。大小节点之间有多条连线，部分关系跨越专题边界。此图不是完整的数学知识图谱。</desc>
+        <g stroke-width="2" stroke-dasharray="8 6">
+          <path d="M40 114 C35 41 160 22 260 35 C359 27 439 73 457 143 C481 213 408 275 302 275 C210 307 78 267 49 191 C35 163 34 139 40 114Z" fill="#3679aa" fill-opacity=".10" stroke="#3679aa"/>
+          <path d="M361 123 C383 46 481 23 585 31 C704 25 795 83 799 156 C814 231 736 269 635 277 C551 287 429 267 390 212 C363 190 351 153 361 123Z" fill="#c47d2c" fill-opacity=".10" stroke="#c47d2c"/>
+          <path d="M201 283 C195 219 282 169 391 174 C491 170 627 216 675 275 C730 348 659 408 568 423 C463 449 312 426 242 386 C206 365 193 325 201 283Z" fill="#238676" fill-opacity=".10" stroke="#238676"/>
+        </g>
+        <g stroke="#81918b" stroke-width="2.2" opacity=".75">
+          <line x1="225" y1="150" x2="106" y2="102"/>
+          <line x1="225" y1="150" x2="122" y2="219"/>
+          <line x1="225" y1="150" x2="296" y2="72"/>
+          <line x1="225" y1="150" x2="400" y2="158"/>
+          <line x1="225" y1="150" x2="277" y2="251"/>
+          <line x1="106" y1="102" x2="122" y2="219"/>
+          <line x1="106" y1="102" x2="296" y2="72"/>
+          <line x1="122" y1="219" x2="277" y2="251"/>
+          <line x1="122" y1="219" x2="400" y2="158"/>
+          <line x1="296" y1="72" x2="400" y2="158"/>
+          <line x1="296" y1="72" x2="472" y2="75"/>
+          <line x1="590" y1="145" x2="400" y2="158"/>
+          <line x1="590" y1="145" x2="472" y2="75"/>
+          <line x1="590" y1="145" x2="681" y2="80"/>
+          <line x1="590" y1="145" x2="735" y2="188"/>
+          <line x1="590" y1="145" x2="532" y2="236"/>
+          <line x1="472" y1="75" x2="681" y2="80"/>
+          <line x1="681" y1="80" x2="735" y2="188"/>
+          <line x1="735" y1="188" x2="532" y2="236"/>
+          <line x1="400" y1="158" x2="532" y2="236"/>
+          <line x1="400" y1="158" x2="410" y2="315"/>
+          <line x1="400" y1="158" x2="277" y2="251"/>
+          <line x1="277" y1="251" x2="410" y2="315"/>
+          <line x1="410" y1="315" x2="532" y2="236"/>
+          <line x1="410" y1="315" x2="297" y2="361"/>
+          <line x1="410" y1="315" x2="490" y2="380"/>
+          <line x1="410" y1="315" x2="620" y2="317"/>
+          <line x1="277" y1="251" x2="297" y2="361"/>
+          <line x1="297" y1="361" x2="490" y2="380"/>
+          <line x1="490" y1="380" x2="620" y2="317"/>
+          <line x1="532" y1="236" x2="620" y2="317"/>
+          <line x1="122" y1="219" x2="72" y2="303"/>
+          <line x1="735" y1="188" x2="760" y2="290"/>
+          <line x1="620" y1="317" x2="760" y2="290"/>
+        </g>
+        <g fill="#83918d" stroke="#fff" stroke-width="1.5">
+          <circle cx="106" cy="102" r="7"/>
+          <circle cx="122" cy="219" r="7"/>
+          <circle cx="296" cy="72" r="7"/>
+          <circle cx="400" cy="158" r="7"/>
+          <circle cx="277" cy="251" r="7"/>
+          <circle cx="472" cy="75" r="7"/>
+          <circle cx="681" cy="80" r="7"/>
+          <circle cx="735" cy="188" r="7"/>
+          <circle cx="532" cy="236" r="7"/>
+          <circle cx="297" cy="361" r="7"/>
+          <circle cx="490" cy="380" r="7"/>
+          <circle cx="620" cy="317" r="7"/>
+          <circle cx="72" cy="303" r="7"/>
+          <circle cx="760" cy="290" r="7"/>
+        </g>
+        <g stroke="#fff" stroke-width="2.5">
+          <circle cx="225" cy="150" r="15" fill="#3679aa"/>
+          <circle cx="590" cy="145" r="15" fill="#c47d2c"/>
+          <circle cx="410" cy="315" r="15" fill="#238676"/>
+        </g>
+        <g font-size="25" font-weight="700" fill="#26352f" text-anchor="middle" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill">
+          <text x="225" y="122">线性变换</text>
+          <text x="590" y="117">特征值与特征向量</text>
+          <text x="410" y="286">内积与正交</text>
+        </g>
+        <g transform="translate(850 102)" font-size="23" fill="#26352f">
+          <circle cx="16" cy="12" r="13" fill="#3679aa"/><text x="44" y="20">核心概念</text>
+          <circle cx="16" cy="73" r="7" fill="#83918d"/><text x="44" y="81">相关概念</text>
+          <path d="M0 134H32" stroke="#81918b" stroke-width="2.5"/><text x="44" y="142">知识联系</text>
+          <rect x="0" y="183" width="32" height="24" rx="9" fill="#238676" fill-opacity=".10" stroke="#238676" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="203">专题范围</text>
+        </g>
+        <text x="1088" y="435" text-anchor="end" fill="#64746e" font-size="17">抽象示意，非完整知识图谱</text>
+      </svg>
     </section>
     <section id="system">
       <h1>什么是知识体系？</h1>
