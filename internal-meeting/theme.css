@@ -1,0 +1,15 @@
+:root {
+  --r-background-color: #f8f8f5;
+  --r-main-color: #26352f;
+  --r-heading-color: #183e35;
+  --r-link-color: #226b57;
+  --r-main-font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+.reveal { font-family: var(--r-main-font); color: var(--r-main-color); font-size: 34px; }
+.reveal .slides { text-align: left; }
+.reveal .slides section { box-sizing: border-box; padding: 64px 74px; }
+.reveal h1 { color: var(--r-heading-color); font-size: 64px; line-height: 1.2; margin: 0 0 34px; font-weight: 700; }
+.reveal p { line-height: 1.65; margin: 0; color: #556a61; }
+.reveal .cover h1 { font-size: 92px; }
+.reveal .progress { color: #226b57; }
+.reveal .slide-number { color: #26352f; background: transparent; font-size: 15px; }

@@ -9,3 +9,4 @@
 - [协作记录](records/)保留方案的来路、讨论中的分歧和实践反馈。
 
 - [启动会正式版](https://www.annouimo.com/research/free-learning/) · [离线下载入口](https://www.annouimo.com/research/) · [开发预览与构建说明](kickoff/README.md)。
+- [内部会议演示（讨论中）](https://annouimo.github.io/free-learning/internal-meeting/) · [构建说明](internal-meeting/README.md)。
