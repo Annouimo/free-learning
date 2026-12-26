@@ -42,13 +42,32 @@ footer{margin-top:25px;border-top:1px solid;padding-top:15px}
 #join{background:var(--gold)}
 #join h2{margin-top:0}
 @media(max-width:360px){body{font-size:16px}nav{font-size:11px}dl{column-gap:10px}}
+#thought,#life{background:#f6edda}
+#thought,#science{padding-bottom:0}
+#life,#discover{padding-top:12px}
+#life .kicker{display:none}
+#thought img{margin-block:20px}
+h3{font:700 clamp(19px,5vw,28px)/1.5 var(--song);margin:24px 0 10px}
+h3+p{margin-top:0}
+svg{display:block;width:100%}
+.scene{display:flex;align-items:center;gap:6%;border-bottom:1px solid #103e3840;padding:12px 0}
+.scene svg{width:21%;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.scene p{margin:0}
 @page{size:480px 850px;margin:0}
 @media print{
 body{font-size:16px;line-height:1.68} section p{margin:10px 0} dl{margin:14px 0} dt,dd{padding:11px 0} #join{font-size:15px} #case h2,#join h2{font-size:28px;margin:8px 0} .board{margin-block:14px} aside{margin-block:8px}
 body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:var(--paper)}
 main{box-shadow:none}
-header,#thought,#science,#group{break-after:page;min-height:850px;display:flex;flex-direction:column;justify-content:center}
+header,#thought,#science,#group,#discover,#life{break-after:page;min-height:850px;display:flex;flex-direction:column;justify-content:center}
 header{justify-content:space-between}
+#thought,#life,#science,#discover{padding-block:24px}
+#life .kicker{display:flex}
+#thought img{width:100%;margin:14px 0 0}
+h3{margin:14px 0 4px}
+
+#thought h2{margin-bottom:0}
+.scene{padding:8px 0}
+
 #case,#join{padding-block:19px}
 #case{font-size:16px}
 #join{min-height:275px}
@@ -64,22 +83,51 @@ header{justify-content:space-between}
 </header>
 <section id="thought">
 <div class="kicker">01　学习的意义</div>
-<h2>当答案越来越容易得到，<br>我们为什么学习？</h2>
-<p>学期末，把几个月的笔记摊在桌上，第一次有机会从头到尾看一遍。这时，我们或许会问自己，等考完了这门课，我希望留下些什么？</p>
-<p>过去，掌握一门别人还不会的技能，可以让我们在升学和求职时多一分优势。今天，AI 几秒钟就能完成一些我们花了很久才学会的工作。如果只从这点优势来衡量学习的价值，难免会有些失落。</p>
-<blockquote>可我们想从学习中获得的，<br>还有怎样的能力，怎样的生活？</blockquote>
-<p>我们学习力学，是为了有一天能设计一座安全的桥，方便两岸的人往来。也可能在某次散步时，忽然看懂了一座古老的石桥，明白那些石块如何彼此支撑，竟能让一弯轻巧的圆弧承受车马的重量。</p>
-<p>我们希望有能力解决真实的问题，创造对他人有益的事物。也希望随着认识的深入，<mark>能从习以为常的世界里，看出更多的美。</mark></p>
+<h2>AI 时代，<br>我们为什么学习？</h2>
+<blockquote>“我用一个学期学的东西，<br>AI 只用了三秒钟。”</blockquote>
+<p>复习时，把一道颇费周折的题发给 AI，转眼就收到好几种解法。惊喜之余，你有没有过一丝疑惑：我花了这么多时间学会的本领，将来还有多大用处？</p>
+<p>如果我们只用竞争优势来衡量一门技能的价值，那么，当 AI 也掌握了这门技能，我们也就容易怀疑学习本身的意义。</p>
+<p class="lead">可是，假如有一天，我们能把许多工作交给机器，自己还想学些什么？</p>
+<img src="bridge.png" alt="白天，同学们一起搭拱桥模型。夜晚，一位同学在桥上仰望星空。">
+</section>
+<section id="life">
+<div class="kicker">01　学习的意义</div>
+
+<h3>我们学习，为了创造美好的生活</h3>
+<p>学过力学，我们可以试着为一条河设计一座桥。要让两岸的人安全、方便地往来，就得走到河边，了解水情，倾听居民的需要，反复检验自己的设计。</p>
+<h3>我们学习，也为了享受美好的生活</h3>
+<p>夜晚走过一座石桥，你能看出一块块石头怎样彼此支撑，把车马的重量传向两岸。再抬头望月，或许会想起，让月亮绕地球运行的引力，也在牵引着脚下的河水。</p>
+<p>世界还是那个世界。随着认识的深入，我们能从中感受到更多的美。</p>
+
+<h3>省下来的时间，你想怎样度过？</h3>
+<p>查找资料、整理笔记、反复试算，AI 已经能分担其中许多工作。我们可以在同样的时间里多做几道题，也可以停下来，追一追那个刚刚冒出来的念头。</p>
+<p>我们期待的大学生活里，有更多这样的自由。能够选择自己关心的问题，有时间把它想透，也有伙伴愿意一起试验，看看一个想法能否真的帮到别人。</p>
 </section>
 <section id="science">
 <div class="kicker">02　重拾学习之美</div>
-<h2>一本书写下了结论，<br>我们能走一遍发现的路吗？</h2>
-<p>假如还没有微积分，我们想知道一辆车在某一瞬间的速度，会从哪里开始？</p>
-<p>我们知道一段路程用了多长时间，就能算出平均速度。把观察的时间从一分钟缩短到一秒，再缩短到百分之一秒，结果会怎样变化？</p>
-<blockquote>要是把时间直接缩到零，连除法都做不了。那一瞬间的速度，究竟意味着什么？</blockquote>
-<p>走到这里，或许我们自己也会想发明一种办法，说清楚一个量如何逐渐接近另一个量。再翻到课本里“极限”那一章，眼前的定义就有了来由。</p>
-<p>从观察中提出问题，作出猜想，寻找证据，再修正自己的认识。这是我们想和大家一起体会的科学探索过程。</p>
-<p>有了 AI，我们可以很快画出运动曲线，比较不同的猜想。省下来的时间，也就给了我们更多选择。<mark>这一次，由自己决定，哪个问题值得再追一步。</mark></p>
+<h2>怎样学会像发现者<br>那样思考？</h2>
+<p>翻开课本，几行字就能读完一条定律。可当初面对纷繁的现象，人们怎么知道该留意什么？又凭什么相信自己的解释？</p>
+<blockquote>我们可以很快知道前人发现了什么。发现规律的本领，却要在亲自探索中练习。</blockquote>
+<svg viewBox="0 0 360 135" role="img" aria-label="从观察、提问到猜想和检验。遇到反例，就回头修改猜想，或重新提问。">
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)"><path d="M52 32H106"/><path d="M152 32H202"/><path d="M250 32H301"/><path d="M326 52Q326 86 294 86H256Q226 86 226 55"/><path d="M321 70Q321 119 266 119H174Q129 119 129 55" stroke-dasharray="5 4"/></g>
+<circle cx="226" cy="32" r="29" fill="#ffcf51"/>
+<g text-anchor="middle" fill="currentColor" font-weight="bold"><text x="29" y="38">观察</text><text x="129" y="38">提问</text><text x="226" y="38">猜想</text><text x="326" y="38">检验</text></g>
+<g font-size="14" fill="#b93419"><text x="253" y="78">修正猜想</text><text x="154" y="110">重新提问</text></g>
+</svg>
+<p>一次意外的结果，可能提醒我们漏掉了某个条件，也可能让我们回头去问，当初的问题提得合适吗？</p>
+<h3>从科学哲学里学会追问</h3>
+<p>一个解释能说明哪些现象？还有别的解释吗？怎样的证据会让我们改变看法？带着这些问题重新读一门课，我们就能试着理解，知识是怎样建立起来的，又会怎样发展。</p>
+</section>
+<section id="discover">
+<h3>如果还不知道答案……</h3>
+<div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><path d="M2 63H87M15 70H84M1 14H28M8 23H21"/><path fill="#ffcf51" d="M4 31H53Q63 31 83 48Q90 58 73 58H4"/><path d="M52 32L63 44H78M12 41H40M4 51H59"/></svg><p>假如还没有微积分，怎样知道列车在某一瞬间的速度？</p></div>
+<div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><ellipse cx="44" cy="40" rx="42" ry="23" transform="rotate(-25 44 40)" stroke-dasharray="4 3"/><circle cx="44" cy="40" r="15" fill="#ffcf51"/><circle cx="74" cy="13" r="8" fill="#fff8e7"/></svg><p>如果月亮一直受到地球的吸引，为什么它没有落到地面？</p></div>
+<div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><circle cx="44" cy="40" r="31"/><path d="M44 10V70" stroke-dasharray="3 3"/><path fill="#c84220" d="M63 21L38 35L25 59L50 45Z"/><path d="M3 7L85 73" stroke-width="4" stroke="#b37712"/></svg><p>第一次看到通电导线旁的磁针偏转，你会怎样验证自己的猜想？</p></div>
+<p>顺着月亮的轨迹想下去，我们也许能亲自体会那种惊喜：让苹果落地和让月亮绕地球运行的，竟是同一种力。</p>
+<h3>让 AI 帮我们试一试</h3>
+<p>比如，请 AI 模拟一颗小球从高处水平飞出。让它在没有空气阻力的球形地球上空飞行，逐次增加初速度，先猜一猜轨迹会怎样变化，再看模拟结果。还可以追问，程序用了什么假设？换掉一个条件，结论还成立吗？</p>
+<p class="lead">如果身边恰好有个与你想法不同的人，你们会怎样一起找到答案？</p>
 </section>
 <section id="group">
 <div class="kicker">03　学科小组</div>
