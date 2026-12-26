@@ -17,9 +17,9 @@ with sync_playwright() as pw:
     page.evaluate('document.fonts.ready')
     pages = page.locator('section').all()
     assert len(pages) == 6 and all(s.evaluate('e=>e.scrollHeight===800 && e.scrollWidth===600') for s in pages)
-    page.pdf(path=out/'invite-v4.pdf', prefer_css_page_size=True, print_background=True)
-    page.screenshot(path=out/'invite-v4.jpg', full_page=True, quality=94)
-    with ZipFile(out/'pages-v4.zip','w') as archive:
+    page.pdf(path=out/'invite-v5.pdf', prefer_css_page_size=True, print_background=True)
+    page.screenshot(path=out/'invite-v5.jpg', full_page=True, quality=94)
+    with ZipFile(out/'pages-v5.zip','w') as archive:
         for i,s in enumerate(pages,1):
             archive.writestr(f'{i:02}.jpg',s.screenshot(type='jpeg',quality=95))
     browser.close()

@@ -37,10 +37,19 @@ blockquote{color:var(--red);font-size:25px;border-left:5px solid;padding-left:16
 #steps{background:var(--ink);color:var(--paper)}
 #steps nav span,#steps h3{color:var(--gold)}
 .art{background-image:url('group.png');background-size:206% 312%;background-position:1% 1%;height:130px}
-.steps{gap:15px 20px}
-.steps h3{margin:6px 0 3px;font-size:22px}
-.steps p{line-height:1.45;font-size:18px}
-.steps>div:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+#why .pair p,.note{font-size:17px;color:#415e55;line-height:1.62}
+#why .pair h3{font-size:25px;margin-bottom:10px}
+.steps{display:grid;gap:17px}
+.steps article{display:grid;grid-template-columns:163px 1fr;gap:42px;align-items:center;position:relative}
+.steps .art{height:111px}
+.steps h3{font-size:23px;margin:0 0 5px}
+.steps p{font-size:18px;line-height:1.53;color:#f1eddd}
+.steps article:before{content:"";position:absolute;left:179px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.steps article:not(:last-child):after{content:"";position:absolute;background:#ffcf51;left:178px;top:34px;width:12px;height:103px;clip-path:polygon(43% 0,57% 0,57% 91%,100% 91%,50% 100%,0 91%,43% 91%)}
+#path .note,#questions .note{font-size:18px}
+#questions strong{color:var(--red)}
+#questions .scene p{font-weight:500}
+#path blockquote{line-height:1.55}
 .board{background:linear-gradient(#0a564012 1px,transparent 1px),linear-gradient(90deg,#0a564012 1px,transparent 1px),#fffdf5;background-size:18px 18px;padding:15px 0;border-block:1px solid #103e3850;display:flex;text-align:center;font-size:17px}
 .board div{flex:1}
 i{font:italic 29px Georgia,serif;display:block;margin-top:6px}
@@ -58,27 +67,27 @@ aside+aside{align-self:flex-end;border-radius:20px 20px 0;background:var(--gold)
 <nav><b><b class="sun"></b>考期幸福班</b>重拾学习之美 · 学科小组邀请函</nav>
 <h1>AI 时代，<br>我们可以<em>怎样学习？</em></h1>
 <img src="campus.png" alt="银杏树下的讨论">
-<p class="lead">这个考期，邀请你和关心同一门课的伙伴，<br>组成一个学科小组。</p>
-<p>带上复习时的疑问和偶然间的发现，一起试试怎样把一门课学得更透，也学得更有乐趣。</p>
+<p class="lead">这个考期，和想学好同一门课的伙伴<br>一起组建学科小组。</p>
+<p class="note">带上复习时的疑问和偶然间的发现。我们一起试试，怎样把一门课学得更透，也学得更有乐趣。</p>
 </section>
 <section id="why">
 <nav><span>01　学习的意义</span>重拾学习之美　／　02</nav>
 <h2>AI 时代，我们为什么学习？</h2>
-<blockquote>“我用一个学期学的东西，AI 只用了三秒钟。”</blockquote>
-<p>一道颇费周折的复习题，AI 转眼就给出了几种解法。如果只用竞争优势衡量学习的价值，随着机器掌握越来越多的技能，我们难免要问，自己学这些还有什么意义？</p>
+<p>学了一学期才会解的题，AI 几秒钟就给出了好几种解法。如果学习只为让自己比别人多一项本领，面对这样的变化，我们难免会感到失落。</p>
+<blockquote>还有什么，值得我们亲自去学？</blockquote>
 <img src="bridge.png" alt="白天搭建桥梁模型，夜晚在桥头赏月">
 <div class="pair">
-<div><h3>为了创造美好的生活</h3><p>学过力学，我们可以试着为一条河设计一座桥。要让两岸的人安全、方便地往来，就得走到河边，了解水情，倾听居民的需要，反复检验设计。</p></div>
-<div><h3>为了享受美好的生活</h3><p>夜晚走过石桥，你看得出石块怎样彼此支撑，把车马的重量传向两岸。抬头望月，又想起让月亮绕地球运行的引力，也在牵引着脚下的河水。</p></div>
+<div><h3>为了创造美好的生活</h3><p>为了让两岸的人往来更方便，我们走访居民、测量水深，用学过的力学知识设计一座桥。</p></div>
+<div><h3>为了享受美好的生活</h3><p>夜晚走过石桥，你看懂了石块怎样相互支撑，也更能欣赏那道桥拱的精巧。</p></div>
 </div>
 <footer>如果 AI 能为我们省下时间，你想怎样度过？</footer>
 </section>
 <section id="path">
 <nav><span>02　重拾学习之美</span>探索的过程　／　03</nav>
-<h2>怎样学会像发现者那样思考？</h2>
-<p>查资料、整理笔记、反复试算，AI 已经能分担许多工作。省下来的时间，我们可以多练几道题，也可以停下来，追一追那个刚刚冒出来的念头。</p>
-<p>翻开课本，几行字就能读完一条定律。可当初面对纷繁的现象，人们怎么知道该留意什么？又凭什么相信自己的解释？</p>
-<blockquote>我们可以很快知道前人发现了什么。<br>发现规律的本领，却要在亲自探索中练习。</blockquote>
+<h2>试着自己发现一条规律</h2>
+<p>AI 可以帮我们整理笔记、反复试算。省下来的时间，除了多练几道题，还可以用来追一个自己真正好奇的问题。</p>
+<blockquote>课本告诉我们，地球在吸引月亮。<br>可当初，人们是怎么发现这一点的？</blockquote>
+<p>读懂前人的结论是一种收获。亲自提出猜想，想办法验证它，我们还能学会怎样从现象中发现规律。</p>
 <svg viewBox="0 0 360 135" role="img" aria-label="从观察、提问到猜想和检验。遇到反例，就回头修改猜想，或重新提问。">
 <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs>
 <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)"><path d="M52 32H106"/><path d="M152 32H202"/><path d="M250 32H301"/><path d="M326 52Q326 86 294 86H256Q226 86 226 55"/><path d="M321 70Q321 119 266 119H174Q129 119 129 55" stroke-dasharray="5 4"/></g>
@@ -86,47 +95,48 @@ aside+aside{align-self:flex-end;border-radius:20px 20px 0;background:var(--gold)
 <g text-anchor="middle" fill="currentColor" font-weight="bold"><text x="29" y="38">观察</text><text x="129" y="38">提问</text><text x="226" y="38">猜想</text><text x="326" y="38">检验</text></g>
 <g font-size="14" fill="#b93419"><text x="253" y="78">修正猜想</text><text x="154" y="110">重新提问</text></g>
 </svg>
-<h3>从科学哲学里学会追问</h3>
-<p>一个解释能说明哪些现象？还有别的解释吗？怎样的证据会让我们改变看法？一次意外的结果，可能提醒我们漏掉了某个条件，也可能让我们回头去想，最初的问题提得合适吗？</p>
+<h3>科学哲学教我们多问一步</h3>
+<p>同一个现象，还有别的解释吗？什么证据能帮我们判断哪一种解释更可靠？</p>
+<p class="note">遇到反例，也许要修改猜想，也许要回头看看，起初的问题是不是漏掉了一个重要条件。</p>
 </section>
 <section id="questions">
 <nav><span>02　重拾学习之美</span>从现象出发　／　04</nav>
 <h2>如果还不知道答案……</h2>
-<p>回到一个概念诞生之前，你想从哪个问题开始？</p>
+<p>下面三个问题，你最想亲自试一试哪一个？</p>
 <div><div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><path d="M2 63H87M15 70H84M1 14H28M8 23H21"/><path fill="#ffcf51" d="M4 31H53Q63 31 83 48Q90 58 73 58H4"/><path d="M52 32L63 44H78M12 41H40M4 51H59"/></svg><p>假如还没有微积分，怎样知道列车在某一瞬间的速度？</p></div>
 <div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><ellipse cx="44" cy="40" rx="42" ry="23" transform="rotate(-25 44 40)" stroke-dasharray="4 3"/><circle cx="44" cy="40" r="15" fill="#ffcf51"/><circle cx="74" cy="13" r="8" fill="#fff8e7"/></svg><p>如果月亮一直受到地球的吸引，为什么它没有落到地面？</p></div>
 <div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><circle cx="44" cy="40" r="31"/><path d="M44 10V70" stroke-dasharray="3 3"/><path fill="#c84220" d="M63 21L38 35L25 59L50 45Z"/><path d="M3 7L85 73" stroke-width="4" stroke="#b37712"/></svg><p>第一次看到通电导线旁的磁针偏转，你会怎样验证自己的猜想？</p></div>
 </div>
-<h3>让 AI 帮我们试一试</h3>
-<p>想象地球是个没有大气的球体。请 AI 模拟小球从高处水平飞出。逐次增加初速度，先猜轨迹，再看结果。</p>
-<p>当小球下落的同时，弯曲的地面也在向下远去。速度合适时，它能不能一直落下去，却始终碰不到地面？</p>
-<p class="lead">如果身边恰好有个与你想法不同的人，<br>你们会怎样一起找到答案？</p>
+<h3>想弄懂月亮的运动？先抛一颗球</h3>
+<p>从高处水平抛出一颗小球。它一边向前飞，一边往下落。可是地球是圆的，小球飞得越远，地面也越往下弯。</p>
+<p class="lead">如果速度恰到好处，小球能不能像月亮一样，一直在下落，却始终碰不到地面？</p>
+<p class="note">假设地球是个没有大气的球体。和伙伴各自画出预想的轨迹，再请 AI 模拟几种初速度下的情形，看看和预想有什么不同。</p>
 </section>
 <section id="steps">
 <nav><span>03　学科小组</span>共同研讨　／　05</nav>
 <h2>从一道复习题出发，读懂一门课</h2>
-<div class="pair steps">
-<div><div class="art"></div><h3>01　分享认识</h3><p>带头人从一道综合题讲起，聊聊这门课在解决什么问题。</p></div>
-<div><div class="art" style="background-position:99% 1%"></div><h3>02　提出问题</h3><p>翻开笔记。哪一步你早已算得很熟，却一直好奇它的来由？</p></div>
-<div><div class="art" style="background-position:1% 50%"></div><h3>03　打磨问题</h3><p>和带头人一起，把模糊的疑惑变成可以动手检验的猜想。</p></div>
-<div><div class="art" style="background-position:99% 50%"></div><h3>04　自主探索</h3><p>有人翻教材，有人借助 AI 画图，有人试着改变题目的条件。</p></div>
-<div><div class="art" style="background-position:1% 99%"></div><div><h3>05　交流分享</h3><p>回来讲讲各自的发现，再换道题试试。哪些方法仍然适用？能把几章的知识串起来吗？</p></div></div>
+<div class="steps">
+<article><div class="art"></div><div><h3>听伙伴讲一道题</h3><p>带头人从一道综合题讲起，聊聊它把哪几章的知识连在了一起。</p></div></article>
+<article><div class="art" style="background-position:99% 1%"></div><div><h3>说出自己的疑问</h3><p>翻开笔记。哪一步你已经算得很熟，却一直没弄懂为什么？</p></div></article>
+<article><div class="art" style="background-position:1% 50%"></div><div><h3>一起把问题问具体</h3><p>带头人和大家一起追问：如果去掉题里的某个条件，这一步还成立吗？</p></div></article>
+<article><div class="art" style="background-position:99% 50%"></div><div><h3>各自找答案</h3><p>有人查定理的适用条件，有人试着举反例，有人借助 AI 画图验证。</p></div></article>
+<article><div class="art" style="background-position:1% 99%"></div><div><h3>带着发现回来交流</h3><p>把几种思路放在一起，再换一道题试试。这一次，你会怎么选方法？</p></div></article>
 </div>
 </section>
 <section>
 <nav><span>04　讨论桌边</span>线性代数　／　06</nav>
 <h2>这三个式子，怎么这么像？</h2>
-<p>筹备时，有位同学留意到，散落在不同章节里的三种矩阵关系，写在一起特别有意思。</p>
+<p>筹备时，有位同学发现，线性代数里分开学的三个概念，写在一起特别有意思。</p>
 <div class="board">
 <div>相抵<i>B = <b>P</b>AQ</i></div>
 <div>相似<i>B = <b>P<sup>−1</sup></b>AP</i></div>
 <div>合同<i>B = <b>P<sup>T</sup></b>AP</i></div>
 </div>
 
-<aside>为什么这里用逆，那里却用转置？</aside>
-<aside>等一下，它们各自在描述什么？</aside>
-<p>换一套坐标，纸上的数字变了。我们所描述的事物，又有哪些性质始终不变？也许，三章的笔记可以从同一个问题重新读起。</p>
-<div class="end"><div class="art"></div><div><h3>你想带来哪个问题？</h3><p>欢迎带着疑问来，也欢迎分享自己的发现。愿意召集伙伴、组织讨论的同学，期待你来带头。</p></div>
-<strong>请在随邀请函发出的报名问卷中选择参与学科小组，告诉我们你想一起学哪门课。</strong></div>
+<aside>为什么相似用逆矩阵，合同却用转置？</aside>
+<aside>它们描述的是同一种东西吗？</aside>
+<p><strong>换了坐标，数字变了，什么还保持不变？</strong><br><span class="note">带着这一个问题，或许就能把三章的笔记串起来。</span></p>
+<div class="end"><div class="art"></div><div><h3>你想带来哪个问题？</h3><p>欢迎带着疑问来，也欢迎分享自己的发现。如果你愿意召集伙伴、组织讨论，也欢迎你来带头。</p></div>
+<strong>在报名问卷中选择「参与学科小组」，写下你想学的课程。</strong></div>
 </section>
 </main></html>
