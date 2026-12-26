@@ -1,23 +1,25 @@
-"""Run with Python, Playwright and Chromium from this folder."""
+"""Fixed 3:4 print master. Requires Playwright and Chromium."""
 from pathlib import Path
+from zipfile import ZipFile
 import base64, shutil
 from playwright.sync_api import sync_playwright
+
 out = Path('dist')
 out.mkdir(exist_ok=True)
 html = Path('index.html').read_text()
-for name in ['campus.png', 'bridge.png']:
+for name in ['campus.png','bridge.png','group.png']:
     data = base64.b64encode(Path(name).read_bytes()).decode()
     html = html.replace(name, 'data:image/png;base64,' + data)
-file = out / 'invite-v3.html'
-file.write_text(html)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
-    page = browser.new_page(device_scale_factor=2)
-    page.set_content(file.read_text())
-    for width in [320, 360, 430, 1280, 390]:
-        page.set_viewport_size(dict(width=width, height=844))
-        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth && Array.from(document.images).every(img => img.naturalWidth > 0)')
-    page.screenshot(path=out/'invite-v3.jpg', full_page=True, quality=93)
-    page.set_viewport_size(dict(width=480,height=850))
-    page.pdf(path=out/'invite-v3.pdf', prefer_css_page_size=True, print_background=True)
+    page = browser.new_page(device_scale_factor=2,viewport=dict(width=600,height=800))
+    page.set_content(html)
+    page.evaluate('document.fonts.ready')
+    pages = page.locator('section').all()
+    assert len(pages) == 6 and all(s.evaluate('e=>e.scrollHeight===800 && e.scrollWidth===600') for s in pages)
+    page.pdf(path=out/'invite-v4.pdf', prefer_css_page_size=True, print_background=True)
+    page.screenshot(path=out/'invite-v4.jpg', full_page=True, quality=94)
+    with ZipFile(out/'pages-v4.zip','w') as archive:
+        for i,s in enumerate(pages,1):
+            archive.writestr(f'{i:02}.jpg',s.screenshot(type='jpeg',quality=95))
     browser.close()

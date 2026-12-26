@@ -1,113 +1,84 @@
 <!doctype html>
-<html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 时代，我们可以怎样学习？｜考期幸福班 · 学科小组邀请函</title>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>重拾学习之美 · 考期幸福班学科小组邀请函</title>
 <style>
+@page{size:600px 800px;margin:0}
 *{box-sizing:border-box}
-:root{--paper:#fff8e7;--ink:#103e38;--red:#b93419;--gold:#ffcf51;--song:"Songti SC","Noto Serif CJK SC",serif}
-body{margin:0;background:#dedfd3;color:var(--ink);font:17px/1.87 "PingFang SC","Noto Sans CJK SC",sans-serif}
-main{max-width:760px;margin:auto;background:var(--paper);box-shadow:0 0 60px #13383218}
-section,header{padding:clamp(30px,7vw,60px) 7%}
-header{padding-top:22px}
-nav,.kicker,footer{display:flex;align-items:center;justify-content:space-between;letter-spacing:.09em;font-size:13px;font-weight:700}
-nav{border-bottom:1.5px solid;padding-bottom:13px}
-.sun{display:inline-block;background:repeating-conic-gradient(var(--red) 0 9deg,transparent 9deg 20deg);border-radius:50%;width:28px;height:28px;vertical-align:middle;margin-right:8px;position:relative}
+:root{--paper:#fff8e7;--ink:#103e38;--red:#b93419;--gold:#ffcf51;--song:"Noto Serif CJK SC",serif}
+body{margin:0;color:var(--ink);font:20px/1.62 "Noto Sans CJK SC",sans-serif;print-color-adjust:exact}
+section{width:600px;height:800px;background:var(--paper);padding:31px 38px;display:flex;flex-direction:column;justify-content:space-between;break-after:page}
+section>*{flex:none;margin:0}
+nav,footer{display:flex;justify-content:space-between;align-items:center;font-size:16px;letter-spacing:.09em;font-weight:bold}
+nav{border-bottom:1.5px solid;padding-bottom:11px}
+nav span{color:var(--red)}
+h1,h2,h3,blockquote,.lead{font:700 36px/1.38 var(--song);letter-spacing:-.03em}
+h1{font-size:59px;line-height:1.25}
+em{font-style:normal;color:var(--red)}
+h3,.lead{font-size:25px}
+p{text-align:justify;margin:0}
+blockquote{color:var(--red);font-size:25px;border-left:5px solid;padding-left:16px}
+.cover img{width:600px;height:345px;object-fit:cover;margin-inline:-38px}
+.cover nav{font-size:17px}
+.sun{display:inline-block;background:repeating-conic-gradient(var(--red) 0 9deg,transparent 9deg 20deg);border-radius:50%;width:28px;height:28px;vertical-align:middle;margin-right:10px;position:relative}
 .sun:before{content:"";position:absolute;inset:20%;background:var(--red);border-radius:50%}
-h1,h2,blockquote{font-family:var(--song);font-weight:bold;line-height:1.37;margin:18px 0}
-h1{font-size:clamp(30px,9.6vw,74px);letter-spacing:-.045em;margin:26px 0 22px}
-h1 span{color:var(--red)}
-img{display:block;width:116.28%;margin-left:-8.14%}
-p{margin:1em 0;text-align:justify}
-p:last-child{margin-bottom:0}
-.lead{font:700 clamp(18px,4.7vw,25px)/1.7 var(--song);margin-top:24px}
-h2{font-size:clamp(24px,6.8vw,42px);letter-spacing:-.03em}
-.kicker{color:var(--red);justify-content:start;gap:14px}
-.kicker:after{content:"";height:1px;background:currentColor;flex:1}
-mark{background:linear-gradient(transparent 65%,#ffda73 65%);color:inherit}
-blockquote{border-left:4px solid var(--red);padding-left:16px;color:var(--red);font-size:1.18em;line-height:1.7}
-#thought{background:#f6edda}
-#group{background:var(--ink);color:var(--paper)}
-#group .kicker,dt{color:var(--gold)}
-dl{margin:24px 0;display:grid;grid-template-columns:auto 1fr;gap:0 18px}
-dt,dd{border-top:1px solid #ffffff40;padding:14px 0;margin:0}
-dt{font-weight:bold}dd{font-size:.94em}
-.board{margin:24px -4%;background:linear-gradient(#0a56400c 1px,transparent 1px),linear-gradient(90deg,#0a56400c 1px,transparent 1px),#fffdf5;background-size:16px 16px;padding:23px 0;border-block:1px solid #103e3850;display:flex;text-align:center;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pair h3{font-size:24px;margin:0 0 7px}
+.pair p{font-size:19px}
+#why img{width:100%;height:230px;object-fit:cover}
+#why{background:#f8eed6}
+#why footer{border-top:1px solid;padding-top:12px;font:700 21px var(--song)}
+#why footer:after{content:'↘';color:var(--red)}
+#path svg{margin:0 auto;width:455px}
+#path h3,#questions h3{color:var(--red)}
+.scene{display:flex;align-items:center;gap:24px;border-top:1px solid #103e3860;padding:10px 0}
+.scene svg{width:102px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+#questions{background:#f8eed6}
+#questions .lead{font-size:23px}
+#steps{background:var(--ink);color:var(--paper)}
+#steps nav span,#steps h3{color:var(--gold)}
+.art{background-image:url('group.png');background-size:206% 312%;background-position:1% 1%;height:130px}
+.steps{gap:15px 20px}
+.steps h3{margin:6px 0 3px;font-size:22px}
+.steps p{line-height:1.45;font-size:18px}
+.steps>div:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.board{background:linear-gradient(#0a564012 1px,transparent 1px),linear-gradient(90deg,#0a564012 1px,transparent 1px),#fffdf5;background-size:18px 18px;padding:15px 0;border-block:1px solid #103e3850;display:flex;text-align:center;font-size:17px}
 .board div{flex:1}
-i{font:italic clamp(17px,5vw,32px) Georgia,serif;display:block;white-space:nowrap;margin-top:6px}
+i{font:italic 29px Georgia,serif;display:block;margin-top:6px}
 sup{font-size:65%}i b{color:var(--red)}
-aside{display:table;border:1.5px solid;border-radius:20px 20px 20px 0;padding:9px 16px;margin:14px 0;max-width:92%;background:white;font-weight:bold}
-aside+aside{margin-left:auto;border-radius:20px 20px 0;background:var(--gold)}
-footer{margin-top:25px;border-top:1px solid;padding-top:15px}
-#join{background:var(--gold)}
-#join h2{margin-top:0}
-@media(max-width:360px){body{font-size:16px}nav{font-size:11px}dl{column-gap:10px}}
-#thought,#life{background:#f6edda}
-#thought,#science{padding-bottom:0}
-#life,#discover{padding-top:12px}
-#life .kicker{display:none}
-#thought img{margin-block:20px}
-h3{font:700 clamp(19px,5vw,28px)/1.5 var(--song);margin:24px 0 10px}
-h3+p{margin-top:0}
-svg{display:block;width:100%}
-.scene{display:flex;align-items:center;gap:6%;border-bottom:1px solid #103e3840;padding:12px 0}
-.scene svg{width:21%;flex:none;fill:none;stroke:currentColor;stroke-width:2}
-.scene p{margin:0}
-@page{size:480px 850px;margin:0}
-@media print{
-body{font-size:16px;line-height:1.68} section p{margin:10px 0} dl{margin:14px 0} dt,dd{padding:11px 0} #join{font-size:15px} #case h2,#join h2{font-size:28px;margin:8px 0} .board{margin-block:14px} aside{margin-block:8px}
-body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:var(--paper)}
-main{box-shadow:none}
-header,#thought,#science,#group,#discover,#life{break-after:page;min-height:850px;display:flex;flex-direction:column;justify-content:center}
-header{justify-content:space-between}
-#thought,#life,#science,#discover{padding-block:24px}
-#life .kicker{display:flex}
-#thought img{width:100%;margin:14px 0 0}
-h3{margin:14px 0 4px}
-
-#thought h2{margin-bottom:0}
-.scene{padding:8px 0}
-
-#case,#join{padding-block:19px}
-#case{font-size:16px}
-#join{min-height:275px}
-}
+aside{align-self:flex-start;border:1.5px solid;border-radius:20px 20px 20px 0;padding:6px 16px;background:white;font-weight:bold}
+aside+aside{align-self:flex-end;border-radius:20px 20px 0;background:var(--gold)}
+.end{background:var(--gold);margin:0 -38px -31px;padding:24px 38px;display:grid;grid-template-columns:175px 1fr;gap:16px 22px;align-items:center}
+.end .art{background-position:99% 99%;height:148px;background-size:255% 316%}
+.end h3{margin:0 0 8px}
+.end p{font-size:18px}
+.end strong{grid-column:span 2;border-top:1px solid;padding-top:13px;font-size:19px}
 </style>
 <main>
-<header>
-<nav><span><b class="sun"></b>考期幸福班</span>重拾学习之美 · 学科小组邀请函</nav>
-<h1>AI 时代，<br>我们可以<span>怎样学习？</span></h1>
-<img src="campus.png" alt="金黄的银杏树下，三位同学围着一本摊开的书讨论">
-<p class="lead">这个考期，邀请你和关心同一门课的伙伴，组成一个学科小组。</p>
-<p>带上复习时遇到的难题、偶然发现的规律，或是一个想了很久的疑问。让我们一起试试，怎样把一门课学得更透，也学得更有乐趣。</p>
-</header>
-<section id="thought">
-<div class="kicker">01　学习的意义</div>
-<h2>AI 时代，<br>我们为什么学习？</h2>
-<blockquote>“我用一个学期学的东西，<br>AI 只用了三秒钟。”</blockquote>
-<p>复习时，把一道颇费周折的题发给 AI，转眼就收到好几种解法。惊喜之余，你有没有过一丝疑惑：我花了这么多时间学会的本领，将来还有多大用处？</p>
-<p>如果我们只用竞争优势来衡量一门技能的价值，那么，当 AI 也掌握了这门技能，我们也就容易怀疑学习本身的意义。</p>
-<p class="lead">可是，假如有一天，我们能把许多工作交给机器，自己还想学些什么？</p>
-<img src="bridge.png" alt="白天，同学们一起搭拱桥模型。夜晚，一位同学在桥上仰望星空。">
+<section class="cover">
+<nav><b><b class="sun"></b>考期幸福班</b>重拾学习之美 · 学科小组邀请函</nav>
+<h1>AI 时代，<br>我们可以<em>怎样学习？</em></h1>
+<img src="campus.png" alt="银杏树下的讨论">
+<p class="lead">这个考期，邀请你和关心同一门课的伙伴，<br>组成一个学科小组。</p>
+<p>带上复习时的疑问和偶然间的发现，一起试试怎样把一门课学得更透，也学得更有乐趣。</p>
 </section>
-<section id="life">
-<div class="kicker">01　学习的意义</div>
-
-<h3>我们学习，为了创造美好的生活</h3>
-<p>学过力学，我们可以试着为一条河设计一座桥。要让两岸的人安全、方便地往来，就得走到河边，了解水情，倾听居民的需要，反复检验自己的设计。</p>
-<h3>我们学习，也为了享受美好的生活</h3>
-<p>夜晚走过一座石桥，你能看出一块块石头怎样彼此支撑，把车马的重量传向两岸。再抬头望月，或许会想起，让月亮绕地球运行的引力，也在牵引着脚下的河水。</p>
-<p>世界还是那个世界。随着认识的深入，我们能从中感受到更多的美。</p>
-
-<h3>省下来的时间，你想怎样度过？</h3>
-<p>查找资料、整理笔记、反复试算，AI 已经能分担其中许多工作。我们可以在同样的时间里多做几道题，也可以停下来，追一追那个刚刚冒出来的念头。</p>
-<p>我们期待的大学生活里，有更多这样的自由。能够选择自己关心的问题，有时间把它想透，也有伙伴愿意一起试验，看看一个想法能否真的帮到别人。</p>
+<section id="why">
+<nav><span>01　学习的意义</span>重拾学习之美　／　02</nav>
+<h2>AI 时代，我们为什么学习？</h2>
+<blockquote>“我用一个学期学的东西，AI 只用了三秒钟。”</blockquote>
+<p>一道颇费周折的复习题，AI 转眼就给出了几种解法。如果只用竞争优势衡量学习的价值，随着机器掌握越来越多的技能，我们难免要问，自己学这些还有什么意义？</p>
+<img src="bridge.png" alt="白天搭建桥梁模型，夜晚在桥头赏月">
+<div class="pair">
+<div><h3>为了创造美好的生活</h3><p>学过力学，我们可以试着为一条河设计一座桥。要让两岸的人安全、方便地往来，就得走到河边，了解水情，倾听居民的需要，反复检验设计。</p></div>
+<div><h3>为了享受美好的生活</h3><p>夜晚走过石桥，你看得出石块怎样彼此支撑，把车马的重量传向两岸。抬头望月，又想起让月亮绕地球运行的引力，也在牵引着脚下的河水。</p></div>
+</div>
+<footer>如果 AI 能为我们省下时间，你想怎样度过？</footer>
 </section>
-<section id="science">
-<div class="kicker">02　重拾学习之美</div>
-<h2>怎样学会像发现者<br>那样思考？</h2>
+<section id="path">
+<nav><span>02　重拾学习之美</span>探索的过程　／　03</nav>
+<h2>怎样学会像发现者那样思考？</h2>
+<p>查资料、整理笔记、反复试算，AI 已经能分担许多工作。省下来的时间，我们可以多练几道题，也可以停下来，追一追那个刚刚冒出来的念头。</p>
 <p>翻开课本，几行字就能读完一条定律。可当初面对纷繁的现象，人们怎么知道该留意什么？又凭什么相信自己的解释？</p>
-<blockquote>我们可以很快知道前人发现了什么。发现规律的本领，却要在亲自探索中练习。</blockquote>
+<blockquote>我们可以很快知道前人发现了什么。<br>发现规律的本领，却要在亲自探索中练习。</blockquote>
 <svg viewBox="0 0 360 135" role="img" aria-label="从观察、提问到猜想和检验。遇到反例，就回头修改猜想，或重新提问。">
 <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs>
 <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)"><path d="M52 32H106"/><path d="M152 32H202"/><path d="M250 32H301"/><path d="M326 52Q326 86 294 86H256Q226 86 226 55"/><path d="M321 70Q321 119 266 119H174Q129 119 129 55" stroke-dasharray="5 4"/></g>
@@ -115,35 +86,35 @@ h3{margin:14px 0 4px}
 <g text-anchor="middle" fill="currentColor" font-weight="bold"><text x="29" y="38">观察</text><text x="129" y="38">提问</text><text x="226" y="38">猜想</text><text x="326" y="38">检验</text></g>
 <g font-size="14" fill="#b93419"><text x="253" y="78">修正猜想</text><text x="154" y="110">重新提问</text></g>
 </svg>
-<p>一次意外的结果，可能提醒我们漏掉了某个条件，也可能让我们回头去问，当初的问题提得合适吗？</p>
 <h3>从科学哲学里学会追问</h3>
-<p>一个解释能说明哪些现象？还有别的解释吗？怎样的证据会让我们改变看法？带着这些问题重新读一门课，我们就能试着理解，知识是怎样建立起来的，又会怎样发展。</p>
+<p>一个解释能说明哪些现象？还有别的解释吗？怎样的证据会让我们改变看法？一次意外的结果，可能提醒我们漏掉了某个条件，也可能让我们回头去想，最初的问题提得合适吗？</p>
 </section>
-<section id="discover">
-<h3>如果还不知道答案……</h3>
-<div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><path d="M2 63H87M15 70H84M1 14H28M8 23H21"/><path fill="#ffcf51" d="M4 31H53Q63 31 83 48Q90 58 73 58H4"/><path d="M52 32L63 44H78M12 41H40M4 51H59"/></svg><p>假如还没有微积分，怎样知道列车在某一瞬间的速度？</p></div>
+<section id="questions">
+<nav><span>02　重拾学习之美</span>从现象出发　／　04</nav>
+<h2>如果还不知道答案……</h2>
+<p>回到一个概念诞生之前，你想从哪个问题开始？</p>
+<div><div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><path d="M2 63H87M15 70H84M1 14H28M8 23H21"/><path fill="#ffcf51" d="M4 31H53Q63 31 83 48Q90 58 73 58H4"/><path d="M52 32L63 44H78M12 41H40M4 51H59"/></svg><p>假如还没有微积分，怎样知道列车在某一瞬间的速度？</p></div>
 <div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><ellipse cx="44" cy="40" rx="42" ry="23" transform="rotate(-25 44 40)" stroke-dasharray="4 3"/><circle cx="44" cy="40" r="15" fill="#ffcf51"/><circle cx="74" cy="13" r="8" fill="#fff8e7"/></svg><p>如果月亮一直受到地球的吸引，为什么它没有落到地面？</p></div>
 <div class="scene"><svg viewBox="0 0 90 80" aria-hidden="true"><circle cx="44" cy="40" r="31"/><path d="M44 10V70" stroke-dasharray="3 3"/><path fill="#c84220" d="M63 21L38 35L25 59L50 45Z"/><path d="M3 7L85 73" stroke-width="4" stroke="#b37712"/></svg><p>第一次看到通电导线旁的磁针偏转，你会怎样验证自己的猜想？</p></div>
-<p>顺着月亮的轨迹想下去，我们也许能亲自体会那种惊喜：让苹果落地和让月亮绕地球运行的，竟是同一种力。</p>
+</div>
 <h3>让 AI 帮我们试一试</h3>
-<p>比如，请 AI 模拟一颗小球从高处水平飞出。让它在没有空气阻力的球形地球上空飞行，逐次增加初速度，先猜一猜轨迹会怎样变化，再看模拟结果。还可以追问，程序用了什么假设？换掉一个条件，结论还成立吗？</p>
-<p class="lead">如果身边恰好有个与你想法不同的人，你们会怎样一起找到答案？</p>
+<p>想象地球是个没有大气的球体。请 AI 模拟小球从高处水平飞出。逐次增加初速度，先猜轨迹，再看结果。</p>
+<p>当小球下落的同时，弯曲的地面也在向下远去。速度合适时，它能不能一直落下去，却始终碰不到地面？</p>
+<p class="lead">如果身边恰好有个与你想法不同的人，<br>你们会怎样一起找到答案？</p>
 </section>
-<section id="group">
-<div class="kicker">03　学科小组</div>
-<h2>从一道复习题出发，<br>一起读懂一门课</h2>
-<p>复习时，一道综合题常常把好几章的知识放在一起。我们想约上正在学同一门课的伙伴，从这样的题目出发，重新梳理整门课的脉络。</p>
-<dl>
-<dt>分享认识</dt><dd>带头人选一个例子，聊聊这门课研究什么，人们遇到了怎样的困难，才想出这样的办法。</dd>
-<dt>提出问题</dt><dd>翻开各自的笔记。哪一步你已经算得很熟，却一直好奇为什么可以这样做？</dd>
-<dt>打磨问题</dt><dd>带头人和大家一起琢磨，能否从一个简单的例子入手，把模糊的疑惑变成可以检验的猜想。</dd>
-<dt>自主探索</dt><dd>各自选个方向。有人查阅教材，有人借助 AI 画图，有人试着改变题目里的条件。</dd>
-<dt>交流分享</dt><dd>回来讲讲各自的发现，再换一道题试试。哪些方法仍然适用？这次你会怎么选？</dd>
-</dl>
-<p>你花了一下午想通的道理，或许一张图就能让同伴恍然大悟。我们想把这些图和讲法留下来，逐渐汇成一份由同学们共同绘制的课程地图，让后来者也能少走些弯路。</p>
+<section id="steps">
+<nav><span>03　学科小组</span>共同研讨　／　05</nav>
+<h2>从一道复习题出发，读懂一门课</h2>
+<div class="pair steps">
+<div><div class="art"></div><h3>01　分享认识</h3><p>带头人从一道综合题讲起，聊聊这门课在解决什么问题。</p></div>
+<div><div class="art" style="background-position:99% 1%"></div><h3>02　提出问题</h3><p>翻开笔记。哪一步你早已算得很熟，却一直好奇它的来由？</p></div>
+<div><div class="art" style="background-position:1% 50%"></div><h3>03　打磨问题</h3><p>和带头人一起，把模糊的疑惑变成可以动手检验的猜想。</p></div>
+<div><div class="art" style="background-position:99% 50%"></div><h3>04　自主探索</h3><p>有人翻教材，有人借助 AI 画图，有人试着改变题目的条件。</p></div>
+<div><div class="art" style="background-position:1% 99%"></div><div><h3>05　交流分享</h3><p>回来讲讲各自的发现，再换道题试试。哪些方法仍然适用？能把几章的知识串起来吗？</p></div></div>
+</div>
 </section>
-<section id="case">
-<div class="kicker">04　讨论桌边 · 线性代数</div>
+<section>
+<nav><span>04　讨论桌边</span>线性代数　／　06</nav>
 <h2>这三个式子，怎么这么像？</h2>
 <p>筹备时，有位同学留意到，散落在不同章节里的三种矩阵关系，写在一起特别有意思。</p>
 <div class="board">
@@ -151,16 +122,11 @@ h3{margin:14px 0 4px}
 <div>相似<i>B = <b>P<sup>−1</sup></b>AP</i></div>
 <div>合同<i>B = <b>P<sup>T</sup></b>AP</i></div>
 </div>
-<aside>咦，为什么一个用逆，一个用转置？</aside>
+
+<aside>为什么这里用逆，那里却用转置？</aside>
 <aside>等一下，它们各自在描述什么？</aside>
-<p>想象一下，换一套坐标，纸上写的数字变了。我们所描述的事物，又有哪些性质始终不变？</p>
-<p>也许，三章的笔记可以从同一个问题重新读起。</p>
+<p>换一套坐标，纸上的数字变了。我们所描述的事物，又有哪些性质始终不变？也许，三章的笔记可以从同一个问题重新读起。</p>
+<div class="end"><div class="art"></div><div><h3>你想带来哪个问题？</h3><p>欢迎带着疑问来，也欢迎分享自己的发现。愿意召集伙伴、组织讨论的同学，期待你来带头。</p></div>
+<strong>请在随邀请函发出的报名问卷中选择参与学科小组，告诉我们你想一起学哪门课。</strong></div>
 </section>
-<section id="join">
-<h2>你想带来哪个问题？</h2>
-<p>欢迎带着一个还没想清楚的疑问来，也欢迎分享你独到的理解。如果你愿意召集伙伴、组织讨论，期待你来带头。</p>
-<p><strong>请在随邀请函一同发出的报名问卷中选择参与学科小组，告诉我们你想一起学哪门课。</strong></p>
-<footer>考期幸福班 · 学科小组<span>这个考期见！</span></footer>
-</section>
-</main>
-</html>
+</main></html>
