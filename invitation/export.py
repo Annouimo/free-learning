@@ -6,7 +6,7 @@ out = Path('dist')
 out.mkdir(exist_ok=True)
 html = Path('index.html').read_text()
 data = base64.b64encode(Path('campus.png').read_bytes()).decode()
-file = out / 'invite.html'
+file = out / 'invite-v2.html'
 file.write_text(html.replace('campus.png', 'data:image/png;base64,' + data))
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     for width in [320, 360, 430, 1280, 390]:
         page.set_viewport_size(dict(width=width, height=844))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth && document.images[0].naturalWidth > 0')
-    page.screenshot(path=out/'invite.jpg', full_page=True, quality=93)
+    page.screenshot(path=out/'invite-v2.jpg', full_page=True, quality=93)
     page.set_viewport_size(dict(width=480,height=850))
-    page.pdf(path=out/'invite.pdf', prefer_css_page_size=True, print_background=True)
+    page.pdf(path=out/'invite-v2.pdf', prefer_css_page_size=True, print_background=True)
     browser.close()
