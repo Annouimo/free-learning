@@ -52,7 +52,7 @@ for(const offline of [false,true]){
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>自由学习 · 学科带头人启动会</title>
  <style>${read('dist/site/vendor/reveal.css')}${assets}${read('src/leaders.css')}</style>
- <div class="reveal"><div class="slides">${read('src/leaders.html').replace('assets/contrasts.png',offline?'data:image/png;base64,'+base64('src/assets/contrasts.png'):'assets/contrasts.png')}</div></div>
+ <div class="reveal"><div class="slides">${read('src/leaders.html').replace(/assets\/\w+\.png/g,file=>offline?'data:image/png;base64,'+base64('src/'+file):file)}</div></div>
  <script>${read('dist/site/vendor/reveal.js')}</script>
  <script>${read('src/leaders.js')}</script></html>`;
  writeFileSync(offline?'dist/leaders.html':'dist/site/leaders.html',html);
