@@ -19,7 +19,7 @@ Reveal.initialize({
  plugins:window.RevealNotes?[RevealNotes]:[],
  width:1600,height:900,margin:0.008,center:false,controls:false,progress:true,
  transition:'fade',transitionSpeed:'fast',backgroundTransition:'none',
- hash:true,fragmentInURL:true,scrollActivationWidth:null,touch:true,
+ hash:window.self===window.top,fragmentInURL:true,scrollActivationWidth:null,touch:true,
  keyboardCondition:e=>{
   if(Reveal.isOverview()||Reveal.isPaused())return true;
   if(!e.shiftKey&&['ArrowRight','PageDown',' ','n'].includes(e.key)&&current()?.finish?.()){

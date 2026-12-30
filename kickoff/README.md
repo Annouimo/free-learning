@@ -21,3 +21,9 @@ npm run build
 - 构建生成的文件及第三方库不提交。dev 推送后 GitHub Actions 自动更新 Pages。
 - 稳定版本的两个产物经确认后复制到个人网站仓库的 `src/public/assets/research/free-learning/`，同时记录来源提交（`source-version.txt`）；无需个人网站执行本仓库构建。
 - `启动会原稿.md` 及 `drafts/` 为历史讨论材料，不是现行讲稿。最终演示内容以 `src/slides/` 为准；不另维护一套重复讲稿。
+
+## 学科带头人版
+
+同一次构建生成五页主线的 dist/site/leaders.html 和独立离线文件 dist/leaders.html。旧版入口保持不变。正文按钮直接进入案例，E 打开目录，Esc 或左上角按钮返回。浏览器全屏时可用按钮避免退出全屏。
+
+src/algebra.html 来自 [线性代数知识体系](https://github.com/Annouimo-Atlas/research/blob/main/线性代数/知识体系.html)，Git blob 为 50fd510af2196ea1201c1e0f802f258ebed1eb53。更新时核对场景 7 及初始化调用，构建时才插入跳转逻辑。
