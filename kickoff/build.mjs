@@ -60,7 +60,7 @@ for(const offline of [false,true]){
  const html=`<!doctype html><html lang="zh-CN"><meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>自由学习 · 学科带头人启动会</title>
- <style>${read('dist/site/vendor/reveal.css')}${assets}${read('src/leaders.css')}</style>
+ <style>${read('dist/site/vendor/reveal.css')}${assets}${read('src/leaders.css').replace('assets/cart.png',offline?'data:image/png;base64,'+base64('src/assets/cart.png'):'assets/cart.png')}</style>
  <div class="reveal"><div class="slides">${read('src/leaders.html')}</div></div>
  <button id="examples" data-case="">案例 · E</button>
  <dialog><button>← 返回启动会</button><nav>
