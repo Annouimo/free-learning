@@ -5,36 +5,4 @@
 .brief dl{display:grid;grid-template-columns:245px 1fr;margin:44px 0 32px}
 .brief dt,.brief dd{padding:22px 0;border-top:1px solid #c9c6b9}
 .brief dt,.brief strong{color:#126359;font-size:32px;font-weight:700}
-button{cursor:pointer}
-.brief button,dialog button,#examples{border:0;background:#164f4b;color:white;font:26px/1.4 sans-serif;border-radius:9px;padding:14px 24px;margin-right:15px}
-#examples,dialog button{font-size:17px;padding:9px 16px}
-#examples{position:fixed;right:1vw;bottom:3vh;z-index:20}
-button:hover{filter:brightness(1.25)}
-dialog{padding:18px;border:none;background:#faf7ed;border-radius:10px}
-dialog::backdrop{background:#07181de0}
-dialog nav{display:grid;gap:12px;margin-top:18px}
-dialog:has(iframe){box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;padding:0;background:#13252c}
-dialog:has(iframe) nav{display:none}
-dialog iframe{display:block;width:100%;height:calc(100% - 44px);border:none}
-
-.inquiry.page{padding:38px 64px;background:#fff6df;color:#102e39}
-.inquiry article{display:none}
-.inquiry:not(:has(.visible)) article:first-of-type,
-.inquiry:has(i.visible):not(:has(i+i.visible)) article:nth-of-type(2),
-.inquiry:has(i+i.visible) article:last-of-type{display:block}
-.inquiry header{font:bold 24px/36px sans-serif;letter-spacing:3px;color:#a14323}
-.inquiry header span{float:right;color:#425d61}
-.inquiry h1,.inquiry h2{font:800 56px/1.4 "Noto Serif CJK SC",serif;margin:17px 0 26px}
-.inquiry .strip{height:320px;background:url(assets/cart.png) center top/100% auto no-repeat}
-.inquiry article:nth-of-type(2) .strip{background-position:center}
-.inquiry article:last-of-type .strip{background-position:center bottom}
-.inquiry .captions{display:flex;background:#102e39;color:#fff3d7;padding:15px 0}
-.inquiry .captions b{flex:1;text-align:center;font:600 29px/1.4 sans-serif}
-.inquiry .captions b+b{border-left:1px solid #ffffff55}
-.inquiry p{font-size:32px;margin:38px 0 0}
-.inquiry p b{color:#ac401f;border-bottom:3px solid}
-.inquiry h2{font-size:44px;margin-top:10px}
-.inquiry footer{position:absolute;bottom:26px;left:64px;right:360px;border-top:1px solid #baa990;padding-top:12px;display:flex;gap:18px}
-.inquiry button{font:23px sans-serif;background:none;color:#23605c;border:0;padding:4px 10px}
-.inquiry button:first-child{margin-right:auto}
-.inquiry button:hover{background:#eddfbe}
+.reveal .slides img.contrasts{display:block;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;object-fit:contain;background:white}

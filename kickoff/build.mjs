@@ -46,27 +46,14 @@ writeFileSync('dist/site/index.html',build(false));
 
 // Keep the original presentation and build the leaders' edition alongside it.
 for(const offline of [false,true]){
- const cases={
-  algebra:read('src/algebra.html').replace('selectScene(0,true);',"selectScene(window.name==='rank'?order.findIndex(s=>s.id===7):0,true);")
- };
- for(const id of ['squares','ai'])cases[id]=build(offline,read('src/slides/'+id+'.html'),id);
- let sources='';
- for(const [id,html] of Object.entries(cases)){
-  if(offline)sources+='<script type="text/plain" id="'+id+'-source">'+Buffer.from(html).toString('base64')+'</script>';
-  else writeFileSync('dist/site/'+id+'.html',html);
- }
  const assets=read('src/theme.css').replace(/"(assets\/\w+\.webp)"/g,(match,file)=>
   offline&&file==='assets/cover.webp'?'"data:image/webp;base64,'+base64('src/'+file)+'"':match);
  const html=`<!doctype html><html lang="zh-CN"><meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>自由学习 · 学科带头人启动会</title>
- <style>${read('dist/site/vendor/reveal.css')}${assets}${read('src/leaders.css').replace('assets/cart.png',offline?'data:image/png;base64,'+base64('src/assets/cart.png'):'assets/cart.png')}</style>
- <div class="reveal"><div class="slides">${read('src/leaders.html')}</div></div>
- <button id="examples" data-case="">案例 · E</button>
- <dialog><button>← 返回启动会</button><nav>
- <button data-case="squares">平方和公式</button><button data-case="ai">AI 辅助学习</button>
- <button data-case="algebra">线性代数知识体系</button></nav></dialog>
- ${sources}<script>${read('dist/site/vendor/reveal.js')}</script>
+ <style>${read('dist/site/vendor/reveal.css')}${assets}${read('src/leaders.css')}</style>
+ <div class="reveal"><div class="slides">${read('src/leaders.html').replace('assets/contrasts.png',offline?'data:image/png;base64,'+base64('src/assets/contrasts.png'):'assets/contrasts.png')}</div></div>
+ <script>${read('dist/site/vendor/reveal.js')}</script>
  <script>${read('src/leaders.js')}</script></html>`;
  writeFileSync(offline?'dist/leaders.html':'dist/site/leaders.html',html);
 }

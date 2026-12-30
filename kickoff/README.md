@@ -24,6 +24,6 @@ npm run build
 
 ## 学科带头人版
 
-同一次构建生成五页主线的 dist/site/leaders.html 和独立离线文件 dist/leaders.html。旧版入口保持不变。正文按钮直接进入案例，E 打开目录，Esc 或左上角按钮返回。浏览器全屏时可用按钮避免退出全屏。
+同一次构建生成五页主线的 dist/site/leaders.html 和独立离线文件 dist/leaders.html。旧版入口保持不变。当前预览隐藏所有案例入口，使用方向键、空格或滑动翻页。
 
-src/algebra.html 来自 [线性代数知识体系](https://github.com/Annouimo-Atlas/research/blob/main/线性代数/知识体系.html)，Git blob 为 50fd510af2196ea1201c1e0f802f258ebed1eb53。更新时核对场景 7 及初始化调用，构建时才插入跳转逻辑。
+src/algebra.html 来自 [线性代数知识体系](https://github.com/Annouimo-Atlas/research/blob/main/线性代数/知识体系.html)，Git blob 为 50fd510af2196ea1201c1e0f802f258ebed1eb53。保留供后续选用。
