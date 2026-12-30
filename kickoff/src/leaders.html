@@ -2,15 +2,67 @@
 <section id="cart" aria-label="AI 让原有学习方式的局限更加突出">
 <img class="contrasts" src="assets/contrasts.png" alt="教材保留单摆周期公式，猜想和试验的过程容易被省略。老师进入下一章时，学生还想看图、弄懂用途或补上推导。函数、向量、力学分开学，怎样一起解释投篮？过去只有一人答对，另一人借助 AI 也能答对时，只比答案的竞争优势缩小了。除了答对题，我们还学会了什么？">
 </section>
-<section><div class="page brief">
-<small>02　／　AI 带来的机会</small>
-<h1>第一次没听懂，下一步可以自己选</h1>
-<p>比如，学行列式时卡在了逆序数。我们可以先弄清行列式究竟在衡量什么。</p>
-<dl>
-<dt>快速补缺</dt><dd>看懂一个二维例子，最少需要哪些预备知识？</dd>
-<dt>换个角度</dt><dd>请 AI 画出单位正方形经过矩阵变换后的样子，看看面积怎么变。</dd>
-<dt>检验猜想</dt><dd>如果两列向量指向同一方向，面积会怎样？先预测，再改参数验证。</dd>
-</dl>
+<section id="explore"><div class="page freedom">
+<h1><em>AI</em> 让我们有条件重新选择<span>怎样学习</span></h1>
+<main>
+<article>
+<h2>从好奇心出发</h2>
+<p>“我只学过高中物理，能理解<br>运动的钟为什么会变慢吗？”</p>
+<h4>请 AI 用勾股定理讲光钟</h4>
+<svg viewBox="0 0 460 240" role="img" aria-label="以地面为参照，两面镜子间距相同，运动光钟的光路更长">
+<rect width="460" height="240" rx="18" fill="#123954"/>
+<g fill="#fff" font-size="23" text-anchor="middle"><text x="80" y="35">静止的钟</text><text x="290" y="35">向右运动的钟 →</text></g>
+<path d="M45 64h70M45 184h70" stroke="#adedef" stroke-width="9"/>
+<path d="M80 184V64 M200 184L290 64 380 184" fill="none" stroke="#ffca64" stroke-width="4"/>
+<path d="M200 184H380M290 184V64" stroke="#b3dcea" stroke-width="2" stroke-dasharray="6 5"/>
+<g fill="white" font-size="16"><text x="300" y="145">120</text><text x="239" y="177">90</text><text x="213" y="111">150</text></g><g stroke="#adedef" stroke-width="9"><path d="M-32 64H32M-32 184H32"/><animateTransform attributeName="transform" type="translate" values="200 0;380 0" dur="3s" repeatCount="indefinite"/></g>
+<g fill="#fff7c6" stroke="#ff9a20" stroke-width="4">
+<circle r="8"><animateMotion path="M80 184V64V184" dur="2.4s" repeatCount="indefinite"/></circle>
+<circle r="8"><animateMotion path="M200 184L290 64 380 184" dur="3s" repeatCount="indefinite"/></circle></g>
+<g fill="#ffda86" font-size="22" text-anchor="middle"><text x="80" y="222">往返 240</text><text x="290" y="222">往返 300</text></g></svg>
+<div class="note">从地面看，光速相同，斜着走的光路更长。运动钟走一格，地面钟走 <b>1.25</b> 格。</div>
+</article>
+<article>
+<h2>同一个知识，换条路学</h2>
+<p>“矩阵乘向量，到底在做什么？”</p>
+<h4>让 AI 按你的疑问换一种讲法</h4>
+<div class="paths" data-prevent-swipe>
+<button>先看图</button><button>看用途</button><button>补基础</button>
+</div>
+<svg id="gridDemo" viewBox="0 0 460 202" aria-label="剪切变换把正方形变为平行四边形">
+<g stroke="#98bdb3" fill="none" id="mesh"></g>
+<path d="M12 165H450M135 193V6" stroke="#33655e" stroke-width="2"/>
+<g id="shear"><use href="#mesh" stroke-width="1.8"/>
+<rect x="135" y="65" width="100" height="100" fill="#efbd3550" stroke="#de600c" stroke-width="4"/>
+<path id="glyph" d="M155 147V83H214V99H174V111H204V126H174V147Z" fill="#12594b"/>
+<path id="basis" d="M135 165V65l-7 12m7-12 7 12M135 165H235l-12 -7m12 7-12 7" stroke="#006995" fill="none" stroke-width="6"/></g></svg>
+<div id="matrixText" class="note" aria-live="polite"></div>
+</article>
+<article>
+<h2>把猜想变成实验</h2>
+<p>“投篮时，45° 出手需要的<br>初速度最小吗？”</p>
+<h4>请 AI 做模拟，自己改条件</h4>
+<svg id="court" viewBox="0 -52 460 237" height="183" aria-label="投篮轨迹与篮筐">
+<rect y="-52" width="460" height="237" rx="16" fill="#e1f3f7"/>
+<path d="M0 175H460" stroke="#d59250" stroke-width="14"/>
+<path d="M404 170V44H325V88" fill="none" stroke="#36546b" stroke-width="5"/>
+<path d="M298 82L304 102H316L322 82" fill="white" stroke="#70919c" stroke-width="2"/>
+<path d="M295 82H325" stroke="#c34110" stroke-width="5"/>
+<text x="340" y="121" font-size="20">3.05 m</text>
+<path id="best" fill="none" stroke="#00766e" stroke-width="3" stroke-dasharray="7 6"/>
+<path id="actual" fill="none" stroke="#df540e" stroke-width="4"/>
+<circle id="ball" r="7" fill="#ee7c17" stroke="#78381e" stroke-width="2"/>
+</svg>
+<div id="sliders" data-prevent-swipe>
+<label>出手高度<input type="range" min="1.5" max="3.05" step=".05" value="2.05"><output></output></label>
+<label>出手角度<input type="range" min="30" max="60" value="45"><output></output></label>
+<label>初速度<input type="range" min="5" max="10.7" step=".01" value="10.38"><output></output></label>
+</div>
+<div id="optimum"></div>
+</article>
+</main>
+<footer><div>跟着课程走　　教材章节　→　课堂讲授　→　课后习题</div>
+<strong>从问题出发　　提出疑问　→　按需学习　→　动手验证　→　再追问 ↺</strong></footer>
 </div></section>
 <section><div class="page brief">
 <small>03　／　我们的愿景</small>
